@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B2244">
 <title>KI-Coach – Lerncoaching ZH</title>
+<link rel="manifest" href="coach.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/app/icon-32.png">
+<link rel="apple-touch-icon" href="assets/app/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KI-Coach">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -121,6 +128,10 @@
   .md pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.7rem;overflow-x:auto;margin:0 0 .6rem;}
   .md pre code{border:0;padding:0;background:none;}
   .md strong{color:var(--navy);}
+  .md .tabelle{overflow-x:auto;margin:0 0 .6rem;}
+  .md table{border-collapse:collapse;font-size:.92rem;min-width:60%;}
+  .md th,.md td{border:1px solid var(--border);padding:.35rem .6rem;text-align:left;vertical-align:top;}
+  .md th{background:var(--teal-light);font-weight:600;}
   .msg-actions{margin:.35rem 0 0 .2rem;font-size:.78rem;}
   .msg-actions button{color:var(--muted);font-weight:600;padding:.2rem .1rem;margin-right:1rem;}
   .msg-actions button:hover{color:var(--teal-mid);}
@@ -232,7 +243,7 @@
       <button class="btn btn-primary btn-block" id="btn-login" type="submit">Anmelden</button>
     </form>
     <div class="ai-box"><b>Du schreibst mit einer KI, nicht mit einem Menschen.</b> Der Coach gibt dir Tipps statt fertiger Lösungen und kann Fehler machen. Gib keine persönlichen Daten ein.</div>
-    <p class="login-links"><button type="button" class="link" data-open="m-regeln">Tipps &amp; Regeln</button><button type="button" class="link" data-open="m-info">Datenschutz &amp; Sicherheit</button></p>
+    <p class="login-links"><button type="button" class="link" data-open="m-regeln">Tipps &amp; Regeln</button><button type="button" class="link" data-open="m-info">Datenschutz &amp; Sicherheit</button><button type="button" class="link" data-app hidden>App installieren</button></p>
     <p class="login-foot">Noch keinen Code? Frag das Team von Lerncoaching ZH. · <a href="https://lerncoaching-zh.ch/">Zur Website</a></p>
     <div class="demo" id="demo-hinweis" hidden><b>Vorschau:</b> Noch nicht mit dem Server verbunden. Zum Ausprobieren <code>DEMO</code> (Schüler) oder <code>DEMO-LP</code> (Lehrperson) eingeben.</div>
   </div>
@@ -248,7 +259,7 @@
       <img src="logo.png" alt="Lerncoaching ZH" data-logo>
       <span class="brand-text" hidden>Lerncoaching <b>ZH</b></span>
     </a>
-    <span class="pill">KI-Coach</span>
+    <span class="pill" id="modus-pill">KI-Coach</span>
     <span class="spacer"></span>
     <div class="meter" id="meter" aria-live="polite">
       <span id="meter-text"></span>
@@ -263,6 +274,7 @@
       <p class="side-label">Deine Chats</p>
       <ul id="chatliste"></ul>
       <div class="side-foot">
+        <button type="button" class="link" data-app hidden>App installieren</button>
         <button type="button" class="link" data-open="m-regeln">Tipps &amp; Regeln</button>
         <button type="button" class="link" data-open="m-info">Datenschutz &amp; Sicherheit</button>
         <p class="who"><b id="who-name"></b><span id="who-rolle"></span></p>
@@ -300,7 +312,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
             </button>
           </div>
-          <p class="composer-note">Du schreibst mit einer KI. Sie kann Fehler machen, prüfe Wichtiges mit deiner Lehrperson.</p>
+          <p class="composer-note" id="composer-note">Du schreibst mit einer KI. Sie kann Fehler machen, prüfe Wichtiges mit deiner Lehrperson.</p>
         </div>
       </form>
     </main>
@@ -342,13 +354,13 @@
     <h3>Verantwortlich</h3>
     <p>Josef El Korany, handelnd unter Lerncoaching ZH, Dörflistrasse 67, 8050 Zürich, <a href="mailto:zhlerncoaching@gmail.com">zhlerncoaching@gmail.com</a>, +41 76 282 92 44.</p>
     <h3>Was ist der KI-Coach?</h3>
-    <p>Ein Lernhelfer auf Basis des KI-Modells Claude der Firma Anthropic. Du schreibst mit einer KI, nicht mit einem Menschen. Den Coach nutzen nur Schüler:innen und Lehrpersonen von Lerncoaching ZH mit persönlichem Code. Kinder und Jugendliche nutzen ihn nur mit dem Einverständnis ihrer Eltern.</p>
+    <p>Ein Lernhelfer auf Basis des KI-Modells Claude der Firma Anthropic. Du schreibst mit einer KI, nicht mit einem Menschen. Den Coach nutzen nur Schüler:innen und Lehrpersonen von Lerncoaching ZH mit persönlichem Code. Kinder und Jugendliche nutzen ihn nur mit dem Einverständnis ihrer Eltern. Lehrpersonen erhalten mit ihrem Code den allgemeinen Claude-Assistenten ohne Coaching.</p>
     <h3>Welche Daten wir bearbeiten</h3>
     <p>Deinen Code, deinen Namen und deine Stufe (bei Lerncoaching ZH hinterlegt), das gewählte Fach, deine Nachrichten und Anhänge (Foto oder PDF) sowie die Antworten. Dazu Zeitpunkt und Anzahl der Nachrichten für die Limits.</p>
     <h3>Wohin die Daten gehen</h3>
     <p>Die Anfragen laufen über Google Apps Script. Nachrichtentexte und Antworten werden in einem passwortgeschützten Google Sheet von Lerncoaching ZH protokolliert (Google LLC, USA); die Foto- und PDF-Dateien werden dort nicht gespeichert. Für die Antwort gehen Nachricht, Foto oder PDF, Stufe und Fach an Anthropic (USA). Anhänge bleiben für Folgefragen nur im Speicher dieser geöffneten Seite und werden dafür erneut übertragen. <b>Dein Name geht nicht an Anthropic.</b> Anthropic verwendet diese Daten nicht zum Trainieren seiner KI und löscht sie in der Regel innerhalb von 30 Tagen. Ausnahme: Inhalte, die Anthropics Sicherheitssysteme markieren, können bis zu zwei Jahre aufbewahrt werden.</p>
     <h3>Wie lange wir speichern</h3>
-    <p>Fragen und Antworten speichern wir zur Sicherheit und Qualitätskontrolle höchstens <span data-tage>30</span> Tage, dann werden sie automatisch gelöscht. Markierte oder gemeldete Nachrichten bewahren wir bis zu 180 Tage auf. Einsicht hat nur die Leitung von Lerncoaching ZH. Deine Chatliste speichert nur dein Browser auf diesem Gerät. Du kannst sie jederzeit löschen.</p>
+    <p>Fragen und Antworten speichern wir zur Sicherheit und Qualitätskontrolle höchstens <span data-tage>30</span> Tage, dann werden sie automatisch gelöscht. Markierte oder gemeldete Nachrichten bewahren wir bis zu 180 Tage auf. Einsicht hat nur die Leitung von Lerncoaching ZH. Bei Lehrpersonen speichern wir keine Fragen und Antworten, sondern nur Zeitpunkt und Verbrauch, ausser eine Antwort wird gemeldet. Deine Chatliste speichert nur dein Browser auf diesem Gerät. Du kannst sie jederzeit löschen.</p>
     <h3>Schutz für Kinder und Jugendliche</h3>
     <ul>
       <li>Der Coach folgt altersgerechten Regeln und lenkt bei ungeeigneten Themen aufs Lernen zurück.</li>
@@ -360,6 +372,24 @@
     <p>Du kannst Auskunft, Berichtigung und Löschung deiner Daten verlangen (Art. 25 DSG): <a href="mailto:zhlerncoaching@gmail.com">zhlerncoaching@gmail.com</a>.</p>
     <h3>Grundlagen</h3>
     <p>Lerncoaching ZH betreibt den KI-Coach nach dem Schweizer Datenschutzgesetz (DSG, SR 235.1), den Vorschriften zum Schutz von Kindern und Jugendlichen und den Vorgaben von Anthropic für Angebote, die Minderjährige nutzen.</p>
+  </div>
+</div>
+
+<!-- ========== Fenster: App installieren ========== -->
+<div class="modal" id="m-app" role="dialog" aria-modal="true" aria-labelledby="m-app-t" hidden>
+  <div class="modal-box klein">
+    <button type="button" class="modal-x" data-close aria-label="Schliessen">×</button>
+    <h2 id="m-app-t">Als App installieren</h2>
+    <p>Der KI-Coach lässt sich wie eine App auf den Startbildschirm oder ins Dock legen. Er öffnet sich dann im eigenen Fenster.</p>
+    <h3>iPhone und iPad (Safari)</h3>
+    <p>Auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben), dann <b>«Zum Home-Bildschirm»</b>.</p>
+    <h3>Android (Chrome)</h3>
+    <p>Oben rechts auf <b>⋮</b> tippen, dann <b>«App installieren»</b> oder <b>«Zum Startbildschirm hinzufügen»</b>.</p>
+    <h3>Windows und Mac (Chrome oder Edge)</h3>
+    <p>In der Adressleiste rechts auf das Symbol <b>Installieren</b> klicken. Oder das Menü öffnen und <b>«App installieren»</b> beziehungsweise <b>«Seite als App installieren»</b> wählen.</p>
+    <h3>Mac (Safari)</h3>
+    <p>Im Menü <b>Ablage</b> auf <b>«Zum Dock hinzufügen»</b> klicken.</p>
+    <p>Danach meldest du dich in der App einmal mit deinem Code an.</p>
   </div>
 </div>
 
@@ -433,10 +463,10 @@
       { t: 'Frag mich Wörter ab.', z: 'Frag mich bitte Wörter ab. Ich lerne gerade diese Wörter: …' }
     ],
     'Lehrperson': [
+      { t: 'Text überarbeiten oder kürzen', z: 'Bitte überarbeite diesen Text: klarer, kürzer und ohne Fehler.\n\n…' },
+      { t: 'E-Mail oder Nachricht formulieren', z: 'Formuliere eine kurze, freundliche Nachricht an … wegen …' },
       { t: 'Übungen mit Lösungen erstellen', z: 'Erstelle 6 Übungen zu … für die … Klasse, mit Lösungen und steigender Schwierigkeit.' },
-      { t: 'Doppellektion planen', z: 'Plane eine Doppellektion (2 × 45 Min.) zum Thema … für eine gemischte Samstagsgruppe (…).' },
-      { t: 'Rückmeldung an Eltern formulieren', z: 'Formuliere eine kurze, freundliche Rückmeldung an Eltern: Schüler A hat diesen Samstag …' },
-      { t: 'Thema einfach erklären', z: 'Wie erkläre ich … einem Kind der … Klasse einfach und anschaulich?' }
+      { t: 'Etwas erklären lassen', z: 'Erklär mir … verständlich und mit einem Beispiel.' }
     ]
   };
 
@@ -526,6 +556,14 @@
     return '#5A6F8A';
   }
   function istLp() { return S.nutzer && S.nutzer.rolle === 'Lehrperson'; }
+  // Lehrpersonen: allgemeiner Claude-Assistent ohne Coaching. Schüler:innen: KI-Coach.
+  function modusName() { return istLp() ? 'Claude' : 'KI-Coach'; }
+  function zeigeModus() {
+    $('modus-pill').textContent = modusName();
+    $('composer-note').textContent = istLp()
+      ? 'Claude ist eine KI und kann Fehler machen. Prüfe wichtige Angaben.'
+      : 'Du schreibst mit einer KI. Sie kann Fehler machen, prüfe Wichtiges mit deiner Lehrperson.';
+  }
   function istTouch() { return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0); }
   function scrolleNachUnten(sanft) {
     var el = $('verlauf');
@@ -633,10 +671,25 @@
     var zeilen = t.split('\n'), html = '', liste = '', absatz = [];
     function absatzEnde() { if (absatz.length) { html += '<p>' + absatz.join('<br>') + '</p>'; absatz = []; } }
     function listeEnde() { if (liste) { html += '</' + liste + '>'; liste = ''; } }
+    function istTabellenZeile(s) { return /^\s*\|.*\|\s*$/.test(s || ''); }
+    function zellen(s) { return s.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (x) { return inline(x.trim()); }); }
     for (var i = 0; i < zeilen.length; i++) {
       var z = zeilen[i], m;
       if (/^\s*$/.test(z)) { absatzEnde(); listeEnde(); continue; }
       if ((m = z.match(/^\u0000(\d+)\u0000$/))) { absatzEnde(); listeEnde(); html += bloecke[+m[1]]; continue; }
+      // Tabellen im Markdown-Format (Kopfzeile, Trennzeile |---|---|, Zeilen)
+      if (istTabellenZeile(z) && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(zeilen[i + 1] || '')) {
+        absatzEnde(); listeEnde();
+        var tabelle = '<div class="tabelle"><table><thead><tr>' + zellen(z).map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+        i += 2;
+        while (i < zeilen.length && istTabellenZeile(zeilen[i])) {
+          tabelle += '<tr>' + zellen(zeilen[i]).map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>';
+          i++;
+        }
+        i--;
+        html += tabelle + '</tbody></table></div>';
+        continue;
+      }
       if ((m = z.match(/^\s{0,3}#{1,4}\s+(.*)$/))) { absatzEnde(); listeEnde(); html += '<h4>' + inline(m[1]) + '</h4>'; continue; }
       if ((m = z.match(/^\s*[-*•]\s+(.*)$/))) { absatzEnde(); if (liste !== 'ul') { listeEnde(); html += '<ul>'; liste = 'ul'; } html += '<li>' + inline(m[1]) + '</li>'; continue; }
       if ((m = z.match(/^\s*(\d{1,2})[.)]\s+(.*)$/))) { absatzEnde(); if (liste !== 'ol') { listeEnde(); html += '<ol start="' + m[1] + '">'; liste = 'ol'; } html += '<li>' + inline(m[2]) + '</li>'; continue; }
@@ -663,10 +716,11 @@
     S.aktivId = null; S.entwurf = null;
     var letztesFach = S.chats.length ? S.chats[0].fach : '';
     var fachErlaubt = FAECHER.some(function (f) { return f.n === letztesFach && (istLp() || !f.lp); });
-    S.fachWahl = fachErlaubt ? letztesFach : (istLp() ? 'Unterrichtsvorbereitung' : 'Allgemein');
+    S.fachWahl = fachErlaubt ? letztesFach : 'Allgemein';
     $('who-name').textContent = nutzer.name;
     $('who-rolle').textContent = nutzer.rolle + (nutzer.stufe ? ' · ' + nutzer.stufe : '');
     $('eingabe').placeholder = istLp() ? 'Was brauchst du?' : 'Schreib deine Frage …';
+    zeigeModus();
     $('v-login').hidden = true;
     $('v-chat').hidden = false;
     neuerChat();
@@ -686,6 +740,7 @@
     S.verbrauch = null; S.zuletztFokus = null; S.fachWahl = 'Allgemein';
     $('verlauf-in').innerHTML = ''; $('who-name').textContent = ''; $('who-rolle').textContent = '';
     $('chat-title').textContent = ''; $('fach-badge').innerHTML = '';
+    zeigeModus();
     $('chatliste').innerHTML = ''; $('meter-text').textContent = ''; $('meter-kurz').textContent = ''; $('meter-fill').style.width = '0%';
     $('meter-bar').title = '';
     $('code').value = '';
@@ -799,12 +854,12 @@
         if (kontext && kontext.anfrageId === m.anfrageId && !m.pdf) foto = kontext.dateien.map(function (a) { return '<img class="foto-mini" src="' + a.vorschau + '" alt="Gesendetes Foto">'; }).join('');
         return '<div class="msg msg-user"><div class="bubble">' + foto + esc(m.text) + '</div></div>';
       }
-      return '<div class="msg msg-ai"><div class="msg-label">KI-Coach<span class="ki">KI</span></div>' +
+      return '<div class="msg msg-ai"><div class="msg-label">' + modusName() + '<span class="ki">KI</span></div>' +
         '<div class="bubble md">' + md(m.text) + (m.gekuerzt ? '<span class="gekuerzt">Die Antwort wurde gekürzt. Schreib «weiter», wenn du mehr willst.</span>' : '') + '</div>' +
         '<div class="msg-actions">' + (m.gemeldet ? '<span class="gemeldet">Gemeldet ✓</span>' : '<button type="button" data-melden="' + i + '">Antwort melden</button>') +
         (istLp() ? '<button type="button" data-kopieren="' + i + '">Kopieren</button>' : '') + '</div></div>';
     }).join('');
-    if (S.laeuft) html += '<div class="msg msg-ai" id="tippt"><div class="msg-label">KI-Coach<span class="ki">KI</span></div><div class="bubble tippt" aria-label="Der KI-Coach schreibt"><i></i><i></i><i></i><small id="tippt-lang" hidden>Dauert etwas länger …</small></div></div>';
+    if (S.laeuft) html += '<div class="msg msg-ai" id="tippt"><div class="msg-label">' + modusName() + '<span class="ki">KI</span></div><div class="bubble tippt" aria-label="' + (istLp() ? 'Claude schreibt' : 'Der KI-Coach schreibt') + '"><i></i><i></i><i></i><small id="tippt-lang" hidden>Dauert etwas länger …</small></div></div>';
     box.innerHTML = html;
   }
 
@@ -817,9 +872,9 @@
     var vor = (VORSCHLAEGE[lp ? 'Lehrperson' : 'Schüler'] || []).map(function (v, i) {
       return '<button type="button" class="vorschlag" data-vorschlag="' + i + '"><b>' + (v.foto ? '📷' : '→') + '</b>' + esc(v.t) + '</button>';
     }).join('');
-    return '<div class="leer"><h2>Hallo ' + esc(vorname) + '! <span>' + (lp ? 'Woran arbeitest du?' : 'Wobei kann ich helfen?') + '</span></h2>' +
-      '<p>' + (lp ? 'Wähl ein Thema und beschreib, was du brauchst. Vollständige Lösungen sind für Lehrpersonen erlaubt.' : 'Wähl zuerst dein Fach. Dann schreib deine Frage oder schick ein Foto oder PDF deiner Aufgabe.') + '</p>' +
-      '<p class="leer-label">' + (lp ? 'Thema' : 'Fach') + '</p><div role="group" aria-label="Fach wählen">' + chips + '</div>' +
+    return '<div class="leer"><h2>Hallo ' + esc(vorname) + '! <span>' + (lp ? 'Was kann ich für dich tun?' : 'Wobei kann ich helfen?') + '</span></h2>' +
+      '<p>' + (lp ? 'Frag mich alles: Unterricht, Texte, E-Mails, Planung, Studium oder Alltag. Du bekommst direkte, vollständige Antworten. Fotos und PDFs kann ich auch lesen.' : 'Wähl zuerst dein Fach. Dann schreib deine Frage oder schick ein Foto oder PDF deiner Aufgabe.') + '</p>' +
+      '<p class="leer-label">' + (lp ? 'Thema (optional, nur zur Ordnung deiner Chats)' : 'Fach') + '</p><div role="group" aria-label="' + (lp ? 'Thema wählen' : 'Fach wählen') + '">' + chips + '</div>' +
       '<p class="leer-label">Zum Beispiel</p>' + vor +
       (lp ? '' : '<p class="leer-tipp">Ich gebe dir Tipps und Leitfragen, damit du selbst auf die Lösung kommst. So bleibt es auch in der Prüfung hängen.</p>') +
       '</div>';
@@ -1253,10 +1308,40 @@
     });
   }
 
+  /* ===== Installierbare App ===== */
+  var installEreignis = null;
+  function istInstalliert() {
+    try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch (e) {}
+    return !!(window.navigator && window.navigator.standalone);
+  }
+  function renderAppKnopf() {
+    var zeigen = !istInstalliert();
+    alle('[data-app]').forEach(function (el) { el.hidden = !zeigen; });
+  }
+  function installieren() {
+    var ereignis = installEreignis;
+    if (!ereignis) { oeffne('m-app'); return; }
+    installEreignis = null;
+    try { ereignis.prompt(); } catch (e) { oeffne('m-app'); return; }
+    if (ereignis.userChoice && ereignis.userChoice.then) ereignis.userChoice.then(renderAppKnopf, function () {});
+  }
+  function bereiteAppVor() {
+    alle('[data-app]').forEach(function (el) { el.addEventListener('click', installieren); });
+    window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); installEreignis = ev; renderAppKnopf(); });
+    window.addEventListener('appinstalled', function () { installEreignis = null; renderAppKnopf(); });
+    renderAppKnopf();
+    // Service Worker nur für diese Seite: Start ohne Netz; Serveranfragen laufen nie über den Speicher.
+    var nav = window.navigator, ort = window.location;
+    if (nav && nav.serviceWorker && ort && ort.protocol === 'https:') {
+      try { nav.serviceWorker.register('coach-sw.js', { scope: './coach.html' }).catch(function () {}); } catch (e) {}
+    }
+  }
+
   /* ===== Start ===== */
   function start() {
     alle('[data-tage]').forEach(function (el) { el.textContent = String(KONFIG.PROTOKOLL_TAGE); });
     verbinde();
+    bereiteAppVor();
     setzeVh();
     stelleSitzungWiederHer();
     // Auch eine aus dem Browser-Seitencache wieder geöffnete Ansicht neu prüfen.

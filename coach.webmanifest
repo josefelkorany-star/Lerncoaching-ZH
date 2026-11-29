@@ -1,0 +1,18 @@
+{
+  "id": "/coach.html",
+  "name": "KI-Coach – Lerncoaching ZH",
+  "short_name": "KI-Coach",
+  "description": "Lerncoach für Schüler:innen und Claude-Assistent für Lehrpersonen von Lerncoaching ZH.",
+  "lang": "de-CH",
+  "dir": "ltr",
+  "start_url": "/coach.html",
+  "scope": "/coach.html",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#0B2244",
+  "icons": [
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
