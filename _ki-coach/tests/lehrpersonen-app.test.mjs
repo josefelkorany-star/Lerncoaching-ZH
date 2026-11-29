@@ -24,6 +24,24 @@ test('Teacher codes get the general Claude assistant without coaching rules or t
   assert.equal(body.max_tokens, 2000);
 });
 
+test('Up-front thinking is switched off where the model allows it, so thinking cannot use up max_tokens', () => {
+  const e = createBackend();
+  assert.equal(e.chat().ok, true);
+  assert.deepEqual(e.requests[0].body.thinking, { type: 'between_tools' });
+  e.advance();
+  assert.equal(teacherChat(e).ok, true);
+  assert.deepEqual(e.requests[1].body.thinking, { type: 'between_tools' });
+  assert.equal(e.countRequests[0].body.thinking, undefined);
+  const h = createBackend();
+  h.settings({ modellS: 'claude-haiku-5-5' });
+  assert.equal(h.chat().ok, true);
+  assert.deepEqual(h.requests[0].body.thinking, { type: 'disabled' });
+  const o = createBackend();
+  o.settings({ modellS: 'claude-opus-5-5' });
+  assert.equal(o.chat().ok, true);
+  assert.equal(o.requests[0].body.thinking, undefined);
+});
+
 test('Student codes keep the unchanged coach including the add-on instruction', () => {
   const e = createBackend();
   e.settings({ zusatz: 'Erfundene Zusatzanweisung für Kinder' });

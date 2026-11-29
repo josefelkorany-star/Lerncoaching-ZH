@@ -6,6 +6,7 @@ Von Josef ausdrücklich freigegeben und zur Veröffentlichung beauftragt:
 
 - **Lehrpersonen** (Rolle «Lehrperson» im Blatt «Zugänge») erhalten den allgemeinen Claude-Assistenten ohne Coaching, auch für Themen ausserhalb von Lerncoaching ZH. Eigene Systemanweisung mit Datum, längere Texte (30’000 Zeichen pro Nachricht, 120’000 im Verlauf), Tabellen in der Anzeige, keine automatische Markierung. Chatinhalte von Lehrpersonen werden standardmässig nicht protokolliert (neue Einstellung «Chatinhalte Lehrpersonen speichern», Standard «Nein»); Zeitpunkt, Tokens und Kosten weiterhin.
 - **Schüler:innen** behalten den Lerncoach unverändert, inklusive Zusatzanweisung, Limits, Markierung und Protokoll.
+- **Fehlerbehebung Denken**: Sonnet 5.5 denkt standardmässig vor der Antwort, und diese Tokens zählen zu `max_tokens`. Im Live-Test vom 29.11. verbrauchte das Denken bei einer längeren Aufgabe alle 2000 Tokens, und es kam keine Antwort. Jetzt wird vorgängiges Denken ausgeschaltet, wo das Modell es zulässt (Sonnet 5.5: `thinking: between_tools`, Haiku 5.5: `disabled`; Opus 5.5 lässt sich nicht abschalten). Gilt für beide Rollen.
 - **Installierbare App** für Handy, Windows und Mac: `coach.webmanifest`, `coach-sw.js` (nur für `coach.html`, nur eigene GET-Dateien, nie Serveranfragen) und Icons unter `assets/app/`. Link «App installieren» mit Anleitung pro Gerät.
 - Tests: `tests/lehrpersonen-app.test.mjs`; die Erhaltungstests prüfen weiterhin, dass alles für Schüler:innen dem Original entspricht.
 

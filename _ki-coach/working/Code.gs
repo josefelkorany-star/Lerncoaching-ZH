@@ -269,17 +269,30 @@ function systemAnweisung_(nutzer, fach, einst) {
   return text;
 }
 
+// Die 5.5-Modelle denken standardmässig vor der Antwort. Diese Denk-Tokens zählen zu max_tokens:
+// Bei längeren Aufgaben blieb so keine Antwort übrig (beobachtet am 29.11.2026), und Apps Script
+// bricht Abrufe nach etwa 60 Sekunden ab. Darum vorgängiges Denken ausschalten, wo das Modell es erlaubt.
+// Sonnet 5.5: «between_tools» (ohne Werkzeuge = kein Denken). Haiku 5.5: «disabled». Opus 5.5: nicht abschaltbar.
+function denkModus_(modell) {
+  if (/^claude-sonnet-5/.test(modell)) return { type: 'between_tools' };
+  if (/^claude-haiku-5/.test(modell)) return { type: 'disabled' };
+  return null;
+}
+
 function rufeClaude_(modell, system, nachrichten, maxTok, reserviert) {
   if (!reserviert || !reserviert.neu || reserviert.gesendet) return fehler_('RESERVIERUNG', 'Der Verbindungstest benötigt eine reservierte Anfrage. Bitte mit deinem persönlichen Code eine Frage senden.');
   reserviert.gesendet = true;
   var key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
   if (!key) return fehler_('KEY', 'Der KI-Coach ist noch nicht fertig eingerichtet (API-Key fehlt).');
   maxTok = Math.max(50, Math.min(8000, Math.round(Number(maxTok) || 900)));
+  var anfrage = { model: modell, max_tokens: maxTok, system: system, messages: nachrichten };
+  var denken = denkModus_(modell);
+  if (denken) anfrage.thinking = denken;
   var params = {
     method: 'post',
     contentType: 'application/json',
     headers: { 'x-api-key': key, 'anthropic-version': KONFIG.API_VERSION },
-    payload: JSON.stringify({ model: modell, max_tokens: maxTok, system: system, messages: nachrichten }),
+    payload: JSON.stringify(anfrage),
     followRedirects: false,
     muteHttpExceptions: true
   };
