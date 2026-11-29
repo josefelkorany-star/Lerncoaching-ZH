@@ -20,8 +20,11 @@ test('Working copy preserves original roles, learning examples and published inp
  assert.match(workingHtml,/#eingabe\{[^}]*min-height:44px;max-height:160px/);
  assert.match(inlineScript,/if \(!t.scrollHeight\) \{ t.style.height = ''; return; \}/);
  assert.equal(workingHtml,await fs.readFile(new URL('../../coach.html',import.meta.url),'utf8'));
- const suggestions=source=>source.match(/var VORSCHLAEGE = ([\s\S]*?);\s*var SITZUNG/)[1];
- assert.equal(suggestions(workingHtml),suggestions(original));
+ // Freigabe vom 29.11.2026: Die Beispiele für Lehrpersonen wurden für den allgemeinen Assistenten erneuert.
+ // Die Lernbeispiele der Schüler:innen bleiben exakt wie im Original.
+ const suggestions=(source,rolle)=>source.match(/var VORSCHLAEGE = ([\s\S]*?);\s*var SITZUNG/)[1].match(new RegExp("'"+rolle+"': \\[([\\s\\S]*?)\\]"))[1];
+ assert.equal(suggestions(workingHtml,'Schüler'),suggestions(original,'Schüler'));
+ assert.match(suggestions(workingHtml,'Lehrperson'),/Text überarbeiten/);
  for(const code of ['DEMO','DEMO-LP']){const h=harness();await demoWithAnswer(h,code);assert.equal(h.calls.length,0);assert.equal(h.coach.S.nutzer.rolle,code==='DEMO'?'Schüler':'Lehrperson');assert.equal(h.coach.aktuellerChat().nachrichten.length,2);assert.match(h.coach.aktuellerChat().nachrichten[1].text,/Vorschau-Modus/);}
 });
 test('Logout and direct code change clear inputs, live announcement, report, photo, pending request and hidden personal views',async()=>{

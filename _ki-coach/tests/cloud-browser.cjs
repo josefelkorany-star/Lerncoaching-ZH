@@ -10,7 +10,9 @@ if(process.env.GITHUB_ACTIONS!=='true'||process.env.RUNNER_ENVIRONMENT!=='github
 const {chromium}=createRequire(path.join(process.env.COACH_DEPENDENCY_ROOT,'package.json'))('playwright');
 const PDF=require('../../assets/vendor/pdf-lib-1.17.1.min.js');
 const root=path.resolve(__dirname,'../..');
-const allowed=new Map([['/coach.html',['coach.html','text/html']],['/logo.png',['logo.png','image/png']],['/assets/vendor/pdf-lib-1.17.1.min.js',['assets/vendor/pdf-lib-1.17.1.min.js','text/javascript']]]);
+const allowed=new Map([['/coach.html',['coach.html','text/html']],['/logo.png',['logo.png','image/png']],['/assets/vendor/pdf-lib-1.17.1.min.js',['assets/vendor/pdf-lib-1.17.1.min.js','text/javascript']],
+ ['/coach.webmanifest',['coach.webmanifest','application/manifest+json']],['/assets/app/icon-32.png',['assets/app/icon-32.png','image/png']],['/assets/app/icon-180.png',['assets/app/icon-180.png','image/png']],
+ ['/assets/app/icon-192.png',['assets/app/icon-192.png','image/png']],['/assets/app/icon-512.png',['assets/app/icon-512.png','image/png']],['/assets/app/icon-maskable-512.png',['assets/app/icon-maskable-512.png','image/png']]]);
 const api='https://script.google.com/macros/s/AKfycbzRvUzoLAwWCO9ZO2shz78o599LLZqpXctwPD95GIiuv6sg6yFcYFjui27mOJvxSg20/exec';
 const server=http.createServer(async(req,res)=>{const entry=allowed.get(req.url);if(!entry){res.writeHead(404).end();return;}res.writeHead(200,{'Content-Type':entry[1]});res.end(await fs.readFile(path.join(root,entry[0])));});
 const pause=ms=>new Promise(r=>setTimeout(r,ms));

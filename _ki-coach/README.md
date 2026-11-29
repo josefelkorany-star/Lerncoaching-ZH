@@ -1,5 +1,14 @@
 # KI-Coach – Originalbasis und korrigierte Arbeitsfassung
 
+## Änderung vom 29.11.2026: Lehrpersonen-Modus und App
+
+Von Josef ausdrücklich freigegeben und zur Veröffentlichung beauftragt:
+
+- **Lehrpersonen** (Rolle «Lehrperson» im Blatt «Zugänge») erhalten den allgemeinen Claude-Assistenten ohne Coaching, auch für Themen ausserhalb von Lerncoaching ZH. Eigene Systemanweisung mit Datum, längere Texte (30’000 Zeichen pro Nachricht, 120’000 im Verlauf), Tabellen in der Anzeige, keine automatische Markierung. Chatinhalte von Lehrpersonen werden standardmässig nicht protokolliert (neue Einstellung «Chatinhalte Lehrpersonen speichern», Standard «Nein»); Zeitpunkt, Tokens und Kosten weiterhin.
+- **Schüler:innen** behalten den Lerncoach unverändert, inklusive Zusatzanweisung, Limits, Markierung und Protokoll.
+- **Installierbare App** für Handy, Windows und Mac: `coach.webmanifest`, `coach-sw.js` (nur für `coach.html`, nur eigene GET-Dateien, nie Serveranfragen) und Icons unter `assets/app/`. Link «App installieren» mit Anleitung pro Gerät.
+- Tests: `tests/lehrpersonen-app.test.mjs`; die Erhaltungstests prüfen weiterhin, dass alles für Schüler:innen dem Original entspricht.
+
 Aktueller Stand: PDF-/Anhangsauftrag auf `codex/ki-coach-pdf-20261117`, ausgehend von veröffentlichtem PR #16. Der vollständige Coach bleibt erhalten. Die nachstehenden älteren Prüfberichte dokumentieren die ursprünglichen Entwurfsphasen; sie sind kein aktueller Veröffentlichungsnachweis. Aktuelle Änderungen und Prüfung: [PDF und Anhänge](review/PDF-ANHAENGE.md).
 
 ## Zwei getrennte Fassungen
