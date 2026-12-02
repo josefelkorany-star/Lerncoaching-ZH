@@ -157,6 +157,19 @@
   .vorschlag{display:block;width:100%;text-align:left;margin-bottom:.5rem;padding:.75rem 1rem;border:1px solid var(--border);border-radius:12px;background:#fff;font-size:.92rem;color:var(--navy);}
   .vorschlag:hover{border-color:var(--teal);background:#FBFEFD;}
   .vorschlag b{color:var(--teal-mid);margin-right:.35rem;}
+  .projekt-leiste .side-label{margin-top:1rem;}
+  .projekt-zeile{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;}
+  .projekt-zeile select,.chat-projekt{-webkit-appearance:none;appearance:none;min-height:40px;padding:.45rem 2rem .45rem .7rem;border:1.5px solid rgba(11,34,68,0.18);border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235A6F8A' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .7rem center;font:inherit;font-size:.9rem;color:var(--navy);}
+  .projekt-zeile select{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;width:100%;}
+  .projekt-zeile .icon-btn{margin-left:.4rem;-webkit-flex-shrink:0;flex-shrink:0;}
+  .chat-projekt{margin-left:auto;max-width:44%;min-height:34px;font-size:.8rem;padding:.3rem 1.8rem .3rem .6rem;}
+  .foto-btn{display:block;padding:0;margin:0 0 0 auto;background:none;border:0;cursor:pointer;-webkit-appearance:none;}
+  button.foto-chip{color:inherit;border:0;cursor:pointer;margin-right:.3rem;-webkit-appearance:none;font:inherit;font-size:.8rem;}
+  .laedt{color:var(--muted);text-align:center;padding:2rem 0;}
+  .leer-hinweis{margin-top:.8rem;font-size:.8rem !important;color:var(--muted) !important;}
+  .text-input{display:block;width:100%;min-height:46px;padding:.6rem .8rem;border:1.5px solid rgba(11,34,68,0.2);border-radius:10px;background:#fff;font:inherit;font-size:1rem;-webkit-appearance:none;}
+  .btn.sicher{background:var(--rot);color:#fff;border-color:var(--rot);}
+  .datei-bild{display:block;max-width:100%;max-height:70vh;margin:.6rem auto 1rem;border-radius:10px;}
   .leer-tipp{margin-top:1rem;font-size:.85rem !important;background:var(--teal-light);color:var(--navy) !important;border-radius:10px;padding:.7rem .9rem;}
 
   /* Eingabe */
@@ -242,7 +255,7 @@
       <p class="err" id="login-err" role="alert"></p>
       <button class="btn btn-primary btn-block" id="btn-login" type="submit">Anmelden</button>
     </form>
-    <div class="ai-box"><b>Du schreibst mit einer KI, nicht mit einem Menschen.</b> Der Coach gibt dir Tipps statt fertiger Lösungen und kann Fehler machen. Gib keine persönlichen Daten ein.</div>
+    <div class="ai-box"><b>Du schreibst mit einer KI, nicht mit einem Menschen.</b> Der Coach gibt dir Tipps statt fertiger Lösungen und kann Fehler machen. Gib keine persönlichen Daten ein. <b>Deine Chats, Fotos und PDFs werden gespeichert und sind für das Team von Lerncoaching ZH einsehbar.</b> Lehrpersonen: Das gilt auch für euch, nutzt den Zugang nicht für Privates.</div>
     <p class="login-links"><button type="button" class="link" data-open="m-regeln">Tipps &amp; Regeln</button><button type="button" class="link" data-open="m-info">Datenschutz &amp; Sicherheit</button><button type="button" class="link" data-app hidden>App installieren</button></p>
     <p class="login-foot">Noch keinen Code? Frag das Team von Lerncoaching ZH. · <a href="https://lerncoaching-zh.ch/">Zur Website</a></p>
     <div class="demo" id="demo-hinweis" hidden><b>Vorschau:</b> Noch nicht mit dem Server verbunden. Zum Ausprobieren <code>DEMO</code> (Schüler) oder <code>DEMO-LP</code> (Lehrperson) eingeben.</div>
@@ -271,6 +284,13 @@
   <div class="layout">
     <aside id="sidebar" aria-label="Deine Chats">
       <button type="button" class="btn btn-primary btn-block" id="btn-neu">+ Neuer Chat</button>
+      <div class="projekt-leiste" id="projekt-leiste" hidden>
+        <label class="side-label" for="projekt-wahl">Projekt</label>
+        <div class="projekt-zeile">
+          <select id="projekt-wahl"><option value="">Alle Chats</option></select>
+          <button type="button" class="icon-btn" id="btn-projekt-bearbeiten" aria-label="Projekt umbenennen oder löschen" title="Projekt umbenennen oder löschen" hidden>✎</button>
+        </div>
+      </div>
       <p class="side-label">Deine Chats</p>
       <ul id="chatliste"></ul>
       <div class="side-foot">
@@ -287,6 +307,8 @@
       <div class="chat-head">
         <span class="fach-badge" id="fach-badge"></span>
         <span class="chat-title" id="chat-title"></span>
+        <label class="sr" for="chat-projekt">Projekt dieses Chats</label>
+        <select id="chat-projekt" class="chat-projekt" hidden></select>
       </div>
       <div class="verlauf" id="verlauf" aria-label="Chatverlauf">
         <div class="verlauf-in" id="verlauf-in"></div>
@@ -328,7 +350,8 @@
     <ul>
       <li>Sag, worum es geht: Fach, Aufgabe und was du schon versucht hast.</li>
       <li>Schick ein Foto oder PDF der Aufgabe, wenn das Abtippen lange dauert. Möglich sind bis zu fünf Fotos oder ein PDF bis 3.5 MB und 20 Seiten. Bitte nur die Seiten mit der Aufgabe schicken.</li>
-      <li>Der letzte Anhang bleibt für Folgefragen in diesem Chat verfügbar, solange diese Seite geöffnet ist. Nach dem Neuladen oder Abmelden musst du ihn erneut hinzufügen.</li>
+      <li>Deine Chats, Fotos und PDFs werden gespeichert. Der letzte Anhang eines Chats steht für Folgefragen wieder zur Verfügung, auch später oder auf einem anderen Gerät.</li>
+      <li>Ordne zusammengehörige Chats in Projekten, zum Beispiel «Prüfung Brüche». Ein neues Thema? Starte einen neuen Chat, dann reicht dein Guthaben länger.</li>
       <li>Rechne und schreib selbst mit. Der Coach gibt dir Tipps und Leitfragen statt fertiger Lösungen, damit du es wirklich verstehst.</li>
       <li>Frag nach, wenn du etwas nicht verstehst. Du kannst auch schreiben: «Erklär es einfacher.»</li>
     </ul>
@@ -336,6 +359,7 @@
     <ul>
       <li>Du schreibst mit einer KI, nicht mit einem Menschen. Sie kann Fehler machen. Prüfe wichtige Antworten mit deiner Lehrperson.</li>
       <li>Gib keine persönlichen Daten ein: keinen vollen Namen, keine Adresse, Telefonnummer, Passwörter oder Fotos von Personen.</li>
+      <li>Alles, was du hier schreibst und hochlädst, kann das Team von Lerncoaching ZH sehen. Nutze den Coach nur für Schule und Lernen.</li>
       <li>Nicht schummeln: In Prüfungen hilft dir der Coach nicht.</li>
       <li>Dein Code ist persönlich. Gib ihn nicht weiter.</li>
       <li>Stimmt eine Antwort nicht oder ist sie unpassend? Klick darunter auf «Antwort melden».</li>
@@ -354,13 +378,15 @@
     <h3>Verantwortlich</h3>
     <p>Josef El Korany, handelnd unter Lerncoaching ZH, Dörflistrasse 67, 8050 Zürich, <a href="mailto:zhlerncoaching@gmail.com">zhlerncoaching@gmail.com</a>, +41 76 282 92 44.</p>
     <h3>Was ist der KI-Coach?</h3>
-    <p>Ein Lernhelfer auf Basis des KI-Modells Claude der Firma Anthropic. Du schreibst mit einer KI, nicht mit einem Menschen. Den Coach nutzen nur Schüler:innen und Lehrpersonen von Lerncoaching ZH mit persönlichem Code. Kinder und Jugendliche nutzen ihn nur mit dem Einverständnis ihrer Eltern. Lehrpersonen erhalten mit ihrem Code den allgemeinen Claude-Assistenten ohne Coaching.</p>
+    <p>Ein Lernhelfer auf Basis eines KI-Sprachmodells. Du schreibst mit einer KI, nicht mit einem Menschen. Den Coach nutzen nur Schüler:innen und Lehrpersonen von Lerncoaching ZH mit persönlichem Code. Kinder und Jugendliche nutzen ihn nur mit dem Einverständnis ihrer Eltern. Lehrpersonen erhalten mit ihrem Code einen allgemeinen KI-Assistenten ohne Coaching.</p>
     <h3>Welche Daten wir bearbeiten</h3>
     <p>Deinen Code, deinen Namen und deine Stufe (bei Lerncoaching ZH hinterlegt), das gewählte Fach, deine Nachrichten und Anhänge (Foto oder PDF) sowie die Antworten. Dazu Zeitpunkt und Anzahl der Nachrichten für die Limits.</p>
     <h3>Wohin die Daten gehen</h3>
-    <p>Die Anfragen laufen über Google Apps Script. Nachrichtentexte und Antworten werden in einem passwortgeschützten Google Sheet von Lerncoaching ZH protokolliert (Google LLC, USA); die Foto- und PDF-Dateien werden dort nicht gespeichert. Für die Antwort gehen Nachricht, Foto oder PDF, Stufe und Fach an Anthropic (USA). Anhänge bleiben für Folgefragen nur im Speicher dieser geöffneten Seite und werden dafür erneut übertragen. <b>Dein Name geht nicht an Anthropic.</b> Anthropic verwendet diese Daten nicht zum Trainieren seiner KI und löscht sie in der Regel innerhalb von 30 Tagen. Ausnahme: Inhalte, die Anthropics Sicherheitssysteme markieren, können bis zu zwei Jahre aufbewahrt werden.</p>
+    <p>Die Anfragen laufen über Google Apps Script. Deine Projekte, Chats, Fotos und PDFs speichern wir im passwortgeschützten Google-Konto von Lerncoaching ZH (Google Drive und Google Sheets, Google LLC, USA). Für die Antwort gehen Nachricht, Foto oder PDF, Stufe und Fach an einen spezialisierten KI-Anbieter in den USA. Für Folgefragen wird der letzte Anhang eines Chats erneut übertragen. <b>Dein Name geht nicht an den KI-Anbieter.</b> Der KI-Anbieter verwendet diese Daten nicht zum Trainieren seiner KI und löscht sie in der Regel innert 30 Tagen. Ausnahme: Inhalte, die seine Sicherheitssysteme markieren, können bis zu zwei Jahre aufbewahrt werden.</p>
     <h3>Wie lange wir speichern</h3>
-    <p>Fragen und Antworten speichern wir zur Sicherheit und Qualitätskontrolle höchstens <span data-tage>30</span> Tage, dann werden sie automatisch gelöscht. Markierte oder gemeldete Nachrichten bewahren wir bis zu 180 Tage auf. Einsicht hat nur die Leitung von Lerncoaching ZH. Bei Lehrpersonen speichern wir keine Fragen und Antworten, sondern nur Zeitpunkt und Verbrauch, ausser eine Antwort wird gemeldet. Deine Chatliste speichert nur dein Browser auf diesem Gerät. Du kannst sie jederzeit löschen.</p>
+    <p><b>Chats, Projekte, Fotos und PDFs</b> bleiben gespeichert, bis du sie löschst, damit du jederzeit und auf jedem Gerät weiterarbeiten kannst. Gelöschtes entfernen wir endgültig nach spätestens 30 Tagen. Endet die Zusammenarbeit mit Lerncoaching ZH, löschen wir die Ablage innert 6 Monaten, ausser du verlangst sie vorher.</p>
+    <p><b>Einsicht:</b> Der KI-Coach ist für Schule, Lernen und die Arbeit bei Lerncoaching ZH gedacht. Die Leitung von Lerncoaching ZH (Josef El Korany) kann alle gespeicherten Inhalte einsehen. Wir nutzen sie, um Schüler:innen gezielt zu fördern, Lernstände auszuwerten, den Unterricht zu planen und die Qualität des Coaches zu verbessern. Das gilt auch für Lehrpersonen. <b>Gib deshalb nichts Privates ein.</b></p>
+    <p>Zusätzlich führen wir ein Sicherheitsprotokoll mit Zeitpunkt und Verbrauch, bei Schüler:innen auch mit Frage und Antwort. Es wird nach <span data-tage>30</span> Tagen automatisch gelöscht, markierte oder gemeldete Nachrichten nach 180 Tagen. Auf deinem Gerät liegt nur eine Kopie deiner Chats, die du beim Abmelden löschen kannst.</p>
     <h3>Schutz für Kinder und Jugendliche</h3>
     <ul>
       <li>Der Coach folgt altersgerechten Regeln und lenkt bei ungeeigneten Themen aufs Lernen zurück.</li>
@@ -369,9 +395,9 @@
       <li>Jede Antwort lässt sich melden. Limits pro Tag und Monat verhindern übermässige Nutzung.</li>
     </ul>
     <h3>Deine Rechte</h3>
-    <p>Du kannst Auskunft, Berichtigung und Löschung deiner Daten verlangen (Art. 25 DSG): <a href="mailto:zhlerncoaching@gmail.com">zhlerncoaching@gmail.com</a>.</p>
+    <p>Du kannst Auskunft, Berichtigung und Löschung deiner Daten verlangen (Art. 25 und 32 DSG): <a href="mailto:zhlerncoaching@gmail.com">zhlerncoaching@gmail.com</a>. Einzelne Chats und Projekte löschst du selbst direkt im Coach.</p>
     <h3>Grundlagen</h3>
-    <p>Lerncoaching ZH betreibt den KI-Coach nach dem Schweizer Datenschutzgesetz (DSG, SR 235.1), den Vorschriften zum Schutz von Kindern und Jugendlichen und den Vorgaben von Anthropic für Angebote, die Minderjährige nutzen.</p>
+    <p>Lerncoaching ZH betreibt den KI-Coach nach dem Schweizer Datenschutzgesetz (DSG, SR 235.1), den Vorschriften zum Schutz von Kindern und Jugendlichen und den Vorgaben des KI-Anbieters für Angebote, die Minderjährige nutzen.</p>
   </div>
 </div>
 
@@ -411,14 +437,38 @@
   </div>
 </div>
 
+<!-- ========== Fenster: Projekt ========== -->
+<div class="modal" id="m-projekt" role="dialog" aria-modal="true" aria-labelledby="m-projekt-t" hidden>
+  <div class="modal-box klein">
+    <button type="button" class="modal-x" data-close aria-label="Schliessen">×</button>
+    <h2 id="m-projekt-t">Neues Projekt</h2>
+    <p>Ein Projekt ist ein Ordner für zusammengehörige Chats, zum Beispiel «Prüfung Brüche» oder «Vorbereitung Samstag».</p>
+    <label class="feld" for="projekt-name">Name</label>
+    <input id="projekt-name" class="text-input" type="text" maxlength="60" autocomplete="off" placeholder="z.B. Prüfung Brüche">
+    <button type="button" class="btn btn-primary btn-block" id="btn-projekt-ok" style="margin-top:.8rem">Speichern</button>
+    <button type="button" class="btn btn-ghost btn-block" id="btn-projekt-loeschen" style="margin-top:.6rem" hidden>Projekt löschen</button>
+    <p class="err" id="projekt-status" role="status"></p>
+  </div>
+</div>
+
+<!-- ========== Fenster: Gespeicherte Datei ========== -->
+<div class="modal" id="m-datei" role="dialog" aria-modal="true" aria-labelledby="datei-titel" hidden>
+  <div class="modal-box">
+    <button type="button" class="modal-x" data-close aria-label="Schliessen">×</button>
+    <h2 id="datei-titel">Datei</h2>
+    <img id="datei-bild" class="datei-bild" alt="Gespeichertes Foto" hidden>
+    <a id="datei-link" class="btn btn-primary btn-block" target="_blank" rel="noopener" hidden>Herunterladen</a>
+  </div>
+</div>
+
 <!-- ========== Fenster: Abmelden ========== -->
 <div class="modal" id="m-logout" role="dialog" aria-modal="true" aria-labelledby="m-logout-t" hidden>
   <div class="modal-box klein">
     <button type="button" class="modal-x" data-close aria-label="Schliessen">×</button>
     <h2 id="m-logout-t">Abmelden</h2>
-    <p>Deine Chats bleiben auf diesem Gerät gespeichert, bis du sie löschst. Benutzt noch jemand dieses Gerät? Dann lösch sie beim Abmelden.</p>
+    <p>Deine Chats, Projekte, Fotos und PDFs bleiben in deinem Konto gespeichert, bis du sie löschst. Nach der nächsten Anmeldung sind sie wieder da, auch auf einem anderen Gerät. Benutzt noch jemand dieses Gerät? Dann lösch beim Abmelden die Kopie auf diesem Gerät.</p>
     <button type="button" class="btn btn-primary btn-block" id="btn-abmelden">Abmelden</button>
-    <button type="button" class="btn btn-ghost btn-block" id="btn-abmelden-loeschen" style="margin-top:.6rem">Abmelden und Chats auf diesem Gerät löschen</button>
+    <button type="button" class="btn btn-ghost btn-block" id="btn-abmelden-loeschen" style="margin-top:.6rem">Abmelden und Kopie auf diesem Gerät löschen</button>
   </div>
 </div>
 
@@ -476,6 +526,7 @@
   var S = {
     code: '', nutzer: null, verbrauch: null, dauerhaft: true,
     chats: [], aktivId: null, entwurf: null, fachWahl: 'Allgemein',
+    server: false, projekte: [], projekt: '', projektBearbeiten: null,
     laeuft: false, bild: null, anhaenge: [], anhaengeLaden: false, letzteAnfrage: null, meldenIdx: -1, zuletztFokus: null
   };
   // Ausschliesslich Arbeitsspeicher: niemals Teil der gespeicherten Chats/Sitzung.
@@ -556,12 +607,13 @@
     return '#5A6F8A';
   }
   function istLp() { return S.nutzer && S.nutzer.rolle === 'Lehrperson'; }
-  // Lehrpersonen: allgemeiner Claude-Assistent ohne Coaching. Schüler:innen: KI-Coach.
-  function modusName() { return istLp() ? 'Claude' : 'KI-Coach'; }
+  // Lehrpersonen: allgemeiner KI-Assistent ohne Coaching. Schüler:innen: KI-Coach. Kein Anbieter- oder Modellname.
+  function modusName() { return istLp() ? 'KI' : 'KI-Coach'; }
+  function kiMarke() { return istLp() ? '' : '<span class="ki">KI</span>'; }
   function zeigeModus() {
     $('modus-pill').textContent = modusName();
     $('composer-note').textContent = istLp()
-      ? 'Claude ist eine KI und kann Fehler machen. Prüfe wichtige Angaben.'
+      ? 'Du schreibst mit einer KI. Sie kann Fehler machen, prüfe wichtige Angaben.'
       : 'Du schreibst mit einer KI. Sie kann Fehler machen, prüfe Wichtiges mit deiner Lehrperson.';
   }
   function istTouch() { return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0); }
@@ -592,10 +644,15 @@
   }
   function speichereChats() {
     S.chats.sort(function (a, b) { return b.geaendert - a.geaendert; });
-    if (S.chats.length > KONFIG.MAX_CHATS) S.chats.length = KONFIG.MAX_CHATS;
-    var sauber = S.chats.map(function (c) {
-      return { id: c.id, fach: c.fach, titel: c.titel, erstellt: c.erstellt, geaendert: c.geaendert,
-        nachrichten: c.nachrichten.map(function (m) { return { rolle: m.rolle, text: m.text, zeit: m.zeit, bild: !!m.bild, pdf: !!m.pdf, bildAnzahl: m.bildAnzahl || 0, gemeldet: !!m.gemeldet, gekuerzt: !!m.gekuerzt, anfrageId: m.anfrageId }; }) };
+    // Ohne Server-Ablage bleibt die bisherige Obergrenze; mit Ablage ist dies nur eine Kopie auf dem Gerät.
+    if (!S.server && S.chats.length > KONFIG.MAX_CHATS) S.chats.length = KONFIG.MAX_CHATS;
+    var sauber = S.chats.slice(0, KONFIG.MAX_CHATS).map(function (c) {
+      return { id: c.id, fach: c.fach, titel: c.titel, erstellt: c.erstellt, geaendert: c.geaendert, projekt: c.projekt || '',
+        nachrichten: c.nachrichten.map(function (m) {
+          var n = { rolle: m.rolle, text: m.text, zeit: m.zeit, bild: !!m.bild, pdf: !!m.pdf, bildAnzahl: m.bildAnzahl || 0, gemeldet: !!m.gemeldet, gekuerzt: !!m.gekuerzt, anfrageId: m.anfrageId };
+          if (m.dateien) n.dateien = m.dateien;
+          return n;
+        }) };
     });
     var ok = schreib(chatKey(), sauber, S.dauerhaft);
     while (!ok && sauber.length > 1) { sauber.length = Math.ceil(sauber.length / 2); ok = schreib(chatKey(), sauber, S.dauerhaft); }
@@ -649,8 +706,8 @@
         } else if (d.aktion === 'chat') {
           demoZaehler++; verbrauch.heute = demoZaehler;
           resolve({ ok: true, anfrageId: d.anfrageId, verbrauch: verbrauch, antwort: lp
-            ? '**Vorschau-Modus:** Hier antwortet bald Claude.\n\nSo könnte eine Antwort aussehen:\n\n**Übung 1** (selbst erstellt)\nBerechne 15 % von 80.\n\n**Lösung**\n10 % von 80 = 8\n5 % von 80 = 4\n15 % von 80 = 8 + 4 = **12**'
-            : '**Vorschau-Modus:** Hier antwortet bald Claude.\n\nSo könnte eine Coach-Antwort aussehen:\n\nGuter Start! Bevor ich dir die Lösung zeige, probier es kurz selbst:\n1. Was ist der gemeinsame Nenner von 3/4 und 1/8?\n2. Wie schreibst du 3/4 mit diesem Nenner?\n\nSchreib mir deinen Rechenweg, dann schauen wir ihn zusammen an. 💪' });
+            ? '**Vorschau-Modus:** Hier antwortet bald die KI.\n\nSo könnte eine Antwort aussehen:\n\n**Übung 1** (selbst erstellt)\nBerechne 15 % von 80.\n\n**Lösung**\n10 % von 80 = 8\n5 % von 80 = 4\n15 % von 80 = 8 + 4 = **12**'
+            : '**Vorschau-Modus:** Hier antwortet bald die KI.\n\nSo könnte eine Coach-Antwort aussehen:\n\nGuter Start! Bevor ich dir die Lösung zeige, probier es kurz selbst:\n1. Was ist der gemeinsame Nenner von 3/4 und 1/8?\n2. Wie schreibst du 3/4 mit diesem Nenner?\n\nSchreib mir deinen Rechenweg, dann schauen wir ihn zusammen an. 💪' });
         } else {
           resolve({ ok: true, gespeichert: true, meldungId: d.meldungId });
         }
@@ -708,9 +765,10 @@
     try { $('code').focus(); } catch (e) {}
   }
 
-  function anmelden(code, nutzer, verbrauch) {
+  function anmelden(code, nutzer, verbrauch, ablage) {
     verwerfeSitzungsarbeit();
     S.code = code; S.nutzer = nutzer; S.verbrauch = verbrauch || null;
+    S.server = !!ablage; S.projekte = []; S.projekt = '';
     ladeChats();
     S.chats.sort(function (a, b) { return b.geaendert - a.geaendert; });
     S.aktivId = null; S.entwurf = null;
@@ -725,7 +783,9 @@
     $('v-chat').hidden = false;
     neuerChat();
     renderMeter();
+    renderProjekte();
     setzeVh();
+    if (S.server) ladeAblage();
   }
 
   function abmelden(loeschen, meldung) {
@@ -737,6 +797,7 @@
   function sperreChatAnsicht(meldung) {
     verwerfeSitzungsarbeit();
     S.code = ''; S.nutzer = null; S.chats = []; S.aktivId = null; S.entwurf = null; S.bild = null; S.laeuft = false;
+    S.server = false; S.projekte = []; S.projekt = ''; S.projektBearbeiten = null;
     S.verbrauch = null; S.zuletztFokus = null; S.fachWahl = 'Allgemein';
     $('verlauf-in').innerHTML = ''; $('who-name').textContent = ''; $('who-rolle').textContent = '';
     $('chat-title').textContent = ''; $('fach-badge').innerHTML = '';
@@ -744,6 +805,7 @@
     $('chatliste').innerHTML = ''; $('meter-text').textContent = ''; $('meter-kurz').textContent = ''; $('meter-fill').style.width = '0%';
     $('meter-bar').title = '';
     $('code').value = '';
+    renderProjekte();
     schliesseAlle();
     schliesseSidebar();
     zeigeHinweis('');
@@ -767,7 +829,7 @@
         return;
       }
       S.dauerhaft = dauerhaft;
-      anmelden(code, d.nutzer, d.verbrauch);
+      anmelden(code, d.nutzer, d.verbrauch, d.ablage === true);
       speichereSitzung();
       if (d.status === 'PAUSE') zeigeHinweis('Der KI-Coach ist gerade pausiert. Bitte versuche es später nochmals.', 'info');
     }).catch(function (e) {
@@ -794,7 +856,7 @@
 
   function neuerChat() {
     S.aktivId = null;
-    S.entwurf = { id: neueId(), fach: S.fachWahl, titel: '', erstellt: Date.now(), geaendert: Date.now(), nachrichten: [] };
+    S.entwurf = { id: neueId(), fach: S.fachWahl, titel: '', erstellt: Date.now(), geaendert: Date.now(), nachrichten: [], projekt: S.projekt || '', geladen: true };
     entferneBild();
     zeigeHinweis('');
     renderListe(); renderChat();
@@ -809,6 +871,8 @@
     renderListe(); renderChat();
     schliesseSidebar();
     scrolleNachUnten(false);
+    var c = aktuellerChat();
+    if (c && S.server) ladeChatVomServer(c);
   }
 
   function renderMeter() {
@@ -817,12 +881,10 @@
     box.hidden = false;
     var rest = Math.max(0, v.tagesLimit - v.heute);
     var prozent = Math.max(0, Math.min(100, v.monatProzent || 0));
-    $('meter-text').textContent = istLp()
-      ? 'Monat: ' + Number(v.monatUsd || 0).toFixed(2) + ' von ' + v.monatBudget + ' USD'
-      : 'Heute noch ' + rest + (rest === 1 ? ' Nachricht' : ' Nachrichten');
-    $('meter-kurz').textContent = istLp()
-      ? Number(v.monatUsd || 0).toFixed(2) + ' / ' + v.monatBudget + ' USD'
-      : rest + ' übrig heute';
+    // Nur Prozent, keine Beträge: wie viel vom eigenen Monatsguthaben gebraucht ist.
+    var knapp = rest <= 5 ? ' · heute noch ' + rest + (rest === 1 ? ' Nachricht' : ' Nachrichten') : '';
+    $('meter-text').textContent = 'Monat: ' + prozent + ' % gebraucht' + knapp;
+    $('meter-kurz').textContent = prozent + ' %' + (rest <= 5 ? ' · ' + rest + ' heute' : '');
     $('meter-fill').style.width = prozent + '%';
     $('meter-bar').title = 'Monatsguthaben zu ' + prozent + ' % gebraucht';
     box.className = 'meter' + (prozent >= 100 || rest === 0 ? ' voll' : (prozent >= 80 ? ' warn' : ''));
@@ -830,8 +892,9 @@
 
   function renderListe() {
     var ul = $('chatliste');
-    if (!S.chats.length) { ul.innerHTML = '<li class="liste-leer">Noch keine Chats. Stell einfach deine erste Frage.</li>'; return; }
-    ul.innerHTML = S.chats.map(function (c) {
+    var liste = S.projekt ? S.chats.filter(function (c) { return (c.projekt || '') === S.projekt; }) : S.chats;
+    if (!liste.length) { ul.innerHTML = '<li class="liste-leer">' + (S.projekt ? 'Noch keine Chats in diesem Projekt. Stell einfach deine erste Frage.' : 'Noch keine Chats. Stell einfach deine erste Frage.') + '</li>'; return; }
+    ul.innerHTML = liste.map(function (c) {
       return '<li><button type="button" class="chat-item' + (c.id === S.aktivId ? ' aktiv' : '') + '" data-chat="' + esc(c.id) + '">' +
         '<span class="t">' + esc(c.titel || 'Neuer Chat') + '</span>' +
         '<span class="m"><span class="dot" style="background:' + fachFarbe(c.fach) + '"></span>' + esc(c.fach) + ' · ' + zeitText(c.geaendert) + '</span></button>' +
@@ -845,21 +908,31 @@
     var badge = $('fach-badge');
     badge.innerHTML = '<span class="dot" style="background:' + fachFarbe(c.fach) + '"></span>' + esc(c.fach);
     $('chat-title').textContent = c.titel || 'Neuer Chat';
+    renderChatProjekt(c);
     var box = $('verlauf-in');
+    if (c.laedt && !c.nachrichten.length) { box.innerHTML = '<p class="laedt">Chat wird geladen …</p>'; return; }
     if (!c.nachrichten.length) { box.innerHTML = leerAnsicht(c); return; }
     var html = c.nachrichten.map(function (m, i) {
       if (m.rolle === 'user') {
         var foto = m.pdf ? '<span class="foto-chip">📄 PDF</span>\n' : (m.bild ? '<span class="foto-chip">📷 ' + (m.bildAnzahl > 1 ? m.bildAnzahl + ' Fotos' : 'Foto') + '</span>\n' : '');
         var kontext = chatAnhaenge[c.id];
         if (kontext && kontext.anfrageId === m.anfrageId && !m.pdf) foto = kontext.dateien.map(function (a) { return '<img class="foto-mini" src="' + a.vorschau + '" alt="Gesendetes Foto">'; }).join('');
+        if (m.dateien && m.dateien.length) {
+          // Gespeicherte Dateien: antippen öffnet das Original aus der Ablage.
+          foto = m.dateien.map(function (f, k) {
+            var vorschau = m.vorschauen && m.vorschauen[k];
+            if (f.typ !== 'application/pdf' && vorschau) return '<button type="button" class="foto-btn" data-datei="' + esc(f.id) + '" aria-label="Foto öffnen"><img class="foto-mini" src="' + esc(vorschau) + '" alt="Gespeichertes Foto"></button>';
+            return '<button type="button" class="foto-chip" data-datei="' + esc(f.id) + '">' + (f.typ === 'application/pdf' ? '📄 ' : '📷 ') + esc(f.name || (f.typ === 'application/pdf' ? 'PDF' : 'Foto')) + '</button>';
+          }).join('') + '\n';
+        }
         return '<div class="msg msg-user"><div class="bubble">' + foto + esc(m.text) + '</div></div>';
       }
-      return '<div class="msg msg-ai"><div class="msg-label">' + modusName() + '<span class="ki">KI</span></div>' +
+      return '<div class="msg msg-ai"><div class="msg-label">' + modusName() + kiMarke() + '</div>' +
         '<div class="bubble md">' + md(m.text) + (m.gekuerzt ? '<span class="gekuerzt">Die Antwort wurde gekürzt. Schreib «weiter», wenn du mehr willst.</span>' : '') + '</div>' +
         '<div class="msg-actions">' + (m.gemeldet ? '<span class="gemeldet">Gemeldet ✓</span>' : '<button type="button" data-melden="' + i + '">Antwort melden</button>') +
         (istLp() ? '<button type="button" data-kopieren="' + i + '">Kopieren</button>' : '') + '</div></div>';
     }).join('');
-    if (S.laeuft) html += '<div class="msg msg-ai" id="tippt"><div class="msg-label">' + modusName() + '<span class="ki">KI</span></div><div class="bubble tippt" aria-label="' + (istLp() ? 'Claude schreibt' : 'Der KI-Coach schreibt') + '"><i></i><i></i><i></i><small id="tippt-lang" hidden>Dauert etwas länger …</small></div></div>';
+    if (S.laeuft) html += '<div class="msg msg-ai" id="tippt"><div class="msg-label">' + modusName() + kiMarke() + '</div><div class="bubble tippt" aria-label="' + (istLp() ? 'Die KI schreibt' : 'Der KI-Coach schreibt') + '"><i></i><i></i><i></i><small id="tippt-lang" hidden>Dauert etwas länger …</small></div></div>';
     box.innerHTML = html;
   }
 
@@ -877,6 +950,7 @@
       '<p class="leer-label">' + (lp ? 'Thema (optional, nur zur Ordnung deiner Chats)' : 'Fach') + '</p><div role="group" aria-label="' + (lp ? 'Thema wählen' : 'Fach wählen') + '">' + chips + '</div>' +
       '<p class="leer-label">Zum Beispiel</p>' + vor +
       (lp ? '' : '<p class="leer-tipp">Ich gebe dir Tipps und Leitfragen, damit du selbst auf die Lösung kommst. So bleibt es auch in der Prüfung hängen.</p>') +
+      (S.server ? '<p class="leer-hinweis">Deine Chats werden gespeichert und sind für das Team von Lerncoaching ZH einsehbar.' + (lp ? ' Bitte nichts Privates eingeben.' : '') + '</p>' : '') +
       '</div>';
   }
 
@@ -923,6 +997,11 @@
     var nachricht = { rolle: 'user', text: text.trim(), zeit: Date.now(), bild: !!S.anhaenge.length && !pdf, pdf: !!pdf, bildAnzahl: pdf ? 0 : S.anhaenge.length, anfrageId: neueVorgangsId() };
     c.nachrichten.push(nachricht);
     if (S.anhaenge.length) chatAnhaenge[c.id] = { anfrageId: nachricht.anfrageId, dateien: S.anhaenge.slice() };
+    if (S.server && S.anhaenge.length) {
+      // Nur im Arbeitsspeicher bis zum Hochladen in die Ablage; nie im Browserspeicher.
+      nachricht.offeneDateien = S.anhaenge.map(function (a) { return { typ: a.typ, daten: a.daten, name: a.name || '' }; });
+      if (!pdf) nachricht.vorschauen = S.anhaenge.map(function (a) { return a.vorschau; }).filter(function (v) { return /^data:image\/jpeg;base64,/.test(v || ''); });
+    }
     if (!c.titel) c.titel = (text.trim() || (pdf ? 'PDF einer Aufgabe' : 'Foto einer Aufgabe')).replace(/\s+/g, ' ').slice(0, 50);
     c.geaendert = Date.now();
     var anfrage = { aktion: 'chat', anfrageId: nachricht.anfrageId, code: S.code, fach: c.fach, nachrichten: verlaufFuerServer(c) };
@@ -957,6 +1036,7 @@
         S.letzteAnfrage = null;
         if (d.verbrauch) { S.verbrauch = d.verbrauch; speichereSitzung(); renderMeter(); }
         speichereChats();
+        speichereAufServer(c);
         renderListe(); renderChat(); scrolleNachUnten(true);
         return;
       }
@@ -987,7 +1067,234 @@
     schicke(c, l.anfrage);
   }
 
-  /* ===== Anhänge (ausschliesslich im Arbeitsspeicher) ===== */
+  /* ===== Dauerhafte Ablage: Projekte, Chats, Fotos und PDFs ===== */
+  function ablageAufruf(daten) {
+    var generation = sitzungsGeneration;
+    daten.code = S.code;
+    return api(daten).then(function (d) {
+      if (generation !== sitzungsGeneration) throw new Error('SITZUNG');
+      if (!d || d.ok !== true) {
+        if (d && d.fehler === 'CODE') { abmelden(false, 'Dein Code ist nicht mehr aktiv. Frag das Team von Lerncoaching ZH.'); throw new Error('SITZUNG'); }
+        var e = new Error((d && d.meldung) || 'ABLAGE'); e.ablage = d; throw e;
+      }
+      return d;
+    });
+  }
+  function projektVon(id) {
+    for (var i = 0; i < S.projekte.length; i++) if (S.projekte[i].id === id) return S.projekte[i];
+    return null;
+  }
+  function ladeAblage() {
+    var generation = sitzungsGeneration;
+    ablageAufruf({ aktion: 'ablage_laden' }).then(function (d) {
+      S.projekte = Array.isArray(d.projekte) ? d.projekte : [];
+      var lokal = Object.create(null);
+      S.chats.forEach(function (c) { lokal[c.id] = c; });
+      var neu = [], aufServer = Object.create(null);
+      (d.chats || []).forEach(function (m) {
+        aufServer[m.id] = true;
+        var l = lokal[m.id];
+        if (l && l.geaendert > m.geaendert) { l.offen = true; neu.push(l); return; }
+        // Dasselbe Objekt weiterverwenden: Eine laufende Anfrage schreibt ihre Antwort sonst ins Leere.
+        var c = l || { id: m.id, nachrichten: [] };
+        c.projekt = m.projekt || ''; c.fach = m.fach; c.titel = m.titel; c.erstellt = m.erstellt; c.geaendert = m.geaendert; c.geladen = false;
+        neu.push(c);
+      });
+      // Chats, die bisher nur auf diesem Gerät lagen, einmalig in die Ablage übernehmen.
+      S.chats.forEach(function (c) { if (!aufServer[c.id]) { c.offen = true; c.projekt = c.projekt || ''; neu.push(c); } });
+      var aktiv = S.aktivId;
+      S.chats = neu;
+      if (aktiv && !S.chats.some(function (c) { return c.id === aktiv; })) S.aktivId = null;
+      speichereChats();
+      renderProjekte(); renderListe();
+      if (S.aktivId) { var c = aktuellerChat(); if (c) { renderChat(); ladeChatVomServer(c); } }
+      S.chats.forEach(function (c) { if (c.offen) speichereAufServer(c); });
+    }).catch(function (e) {
+      if (generation !== sitzungsGeneration || (e && e.message === 'SITZUNG')) return;
+      // Ältere Server ohne Ablage: wie bisher nur auf diesem Gerät.
+      if (e && e.ablage && e.ablage.fehler === 'UNBEKANNT') { S.server = false; renderProjekte(); return; }
+      zeigeHinweis('Deine gespeicherten Chats konnten nicht geladen werden. Bitte die Seite später neu laden.', 'info');
+    });
+  }
+  function ladeChatVomServer(c) {
+    if (!S.server || c.geladen !== false || c.laedt) return;
+    var generation = sitzungsGeneration;
+    c.laedt = true; renderChat();
+    ablageAufruf({ aktion: 'chat_laden', chatId: c.id }).then(function (d) {
+      c.laedt = false;
+      var laufend = S.laeuft && S.letzteAnfrage && S.letzteAnfrage.chatId === c.id;
+      if (!c.offen && !laufend && d.chat && Array.isArray(d.chat.nachrichten)) { c.nachrichten = d.chat.nachrichten; c.fach = d.chat.fach || c.fach; c.titel = d.chat.titel || c.titel; }
+      c.geladen = true;
+      speichereChats();
+      if (aktuellerChat() === c) { renderChat(); scrolleNachUnten(false); }
+      stelleAnhangWiederHer(c);
+    }).catch(function (e) {
+      c.laedt = false;
+      if (generation !== sitzungsGeneration || (e && e.message === 'SITZUNG')) return;
+      if (aktuellerChat() === c) { renderChat(); zeigeHinweis((e && e.ablage && e.ablage.meldung) || 'Dieser Chat konnte nicht geladen werden.', 'info'); }
+    });
+  }
+  // Der letzte gespeicherte Anhang steht für Folgefragen wieder zur Verfügung, auch nach Neuladen oder auf einem anderen Gerät.
+  function stelleAnhangWiederHer(c) {
+    if (chatAnhaenge[c.id]) return;
+    var m = null;
+    for (var i = c.nachrichten.length - 1; i >= 0; i--) if (c.nachrichten[i].rolle === 'user' && c.nachrichten[i].dateien && c.nachrichten[i].dateien.length) { m = c.nachrichten[i]; break; }
+    if (!m || !m.anfrageId) return;
+    var generation = sitzungsGeneration;
+    Promise.all(m.dateien.map(function (f) { return ablageAufruf({ aktion: 'datei_laden', dateiId: f.id }); })).then(function (liste) {
+      if (generation !== sitzungsGeneration || chatAnhaenge[c.id]) return;
+      chatAnhaenge[c.id] = { anfrageId: m.anfrageId, dateien: liste.map(function (d, k) {
+        return { typ: d.typ, daten: d.daten, name: d.name, vorschau: (m.vorschauen && m.vorschauen[k]) || ('data:' + d.typ + ';base64,' + d.daten) };
+      }) };
+      if (aktuellerChat() === c) renderAnhangKontext(c);
+    }).catch(function () {});
+  }
+  var speicherKette = Promise.resolve();
+  function speichereAufServer(c) {
+    if (!S.server) return;
+    c.offen = true;
+    var generation = sitzungsGeneration;
+    speicherKette = speicherKette.then(function () {
+      if (generation !== sitzungsGeneration || !c.offen) return;
+      var hochladen = [];
+      c.nachrichten.forEach(function (m) {
+        (m.offeneDateien || []).forEach(function (f, k) { hochladen.push({ m: m, f: f, k: k }); });
+      });
+      var schritt = Promise.resolve();
+      hochladen.forEach(function (h) {
+        schritt = schritt.then(function () {
+          if (h.f.id) return;
+          return ablageAufruf({ aktion: 'datei_speichern', chatId: c.id, typ: h.f.typ, daten: h.f.daten, name: h.f.name }).then(function (d) {
+            h.f.id = d.id; h.f.name = d.name;
+          });
+        });
+      });
+      return schritt.then(function () {
+        c.nachrichten.forEach(function (m) {
+          if (!m.offeneDateien) return;
+          m.dateien = m.offeneDateien.map(function (f) { return { id: f.id, typ: f.typ, name: f.name }; });
+          delete m.offeneDateien;
+        });
+        var nachrichten = c.nachrichten.map(function (m) {
+          var n = { rolle: m.rolle, text: m.text, zeit: m.zeit, bild: !!m.bild, pdf: !!m.pdf, bildAnzahl: m.bildAnzahl || 0, gemeldet: !!m.gemeldet, gekuerzt: !!m.gekuerzt, anfrageId: m.anfrageId };
+          if (m.dateien) n.dateien = m.dateien;
+          if (m.vorschauen && m.vorschauen.length) n.vorschauen = m.vorschauen;
+          return n;
+        });
+        return ablageAufruf({ aktion: 'chat_speichern', chat: { id: c.id, projekt: c.projekt || '', fach: c.fach, titel: c.titel, erstellt: c.erstellt, geaendert: c.geaendert, nachrichten: nachrichten } });
+      }).then(function () {
+        c.offen = false; c.geladen = true;
+        speichereChats();
+      });
+    }).catch(function (e) {
+      if (generation !== sitzungsGeneration || (e && e.message === 'SITZUNG')) return;
+      zeigeHinweis((e && e.ablage && e.ablage.meldung) || 'Der Chat konnte noch nicht in deinem Konto gespeichert werden. Er wird beim nächsten Mal nachgeholt.', 'info');
+    });
+  }
+  function renderProjekte() {
+    var leiste = $('projekt-leiste'), wahl = $('projekt-wahl');
+    leiste.hidden = !S.server;
+    if (S.projekt && !projektVon(S.projekt)) S.projekt = '';
+    function opt(wert, text) { return '<option value="' + esc(wert) + '"' + (wert === S.projekt ? ' selected' : '') + '>' + text + '</option>'; }
+    wahl.innerHTML = opt('', 'Alle Chats') + S.projekte.map(function (p) { return opt(p.id, '📁 ' + esc(p.name)); }).join('') + opt('__neu', '+ Neues Projekt …');
+    $('btn-projekt-bearbeiten').hidden = !S.projekt;
+    var c = aktuellerChat();
+    if (c) renderChatProjekt(c);
+  }
+  function renderChatProjekt(c) {
+    var feld = $('chat-projekt');
+    feld.hidden = !S.server || !S.projekte.length;
+    if (feld.hidden) return;
+    var aktuell = projektVon(c.projekt) ? c.projekt : '';
+    feld.innerHTML = '<option value=""' + (aktuell ? '' : ' selected') + '>Kein Projekt</option>' + S.projekte.map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (p.id === aktuell ? ' selected' : '') + '>📁 ' + esc(p.name) + '</option>';
+    }).join('');
+  }
+  function oeffneProjektDialog(p) {
+    S.projektBearbeiten = p ? p.id : null;
+    $('m-projekt-t').textContent = p ? 'Projekt bearbeiten' : 'Neues Projekt';
+    $('projekt-name').value = p ? p.name : '';
+    $('projekt-status').textContent = '';
+    var loeschen = $('btn-projekt-loeschen');
+    loeschen.hidden = !p; loeschen.className = 'btn btn-ghost btn-block'; loeschen.textContent = 'Projekt löschen';
+    oeffne('m-projekt');
+    try { $('projekt-name').focus(); } catch (e) {}
+  }
+  function speichereProjekt() {
+    var name = $('projekt-name').value.replace(/\s+/g, ' ').trim();
+    if (!name) { $('projekt-status').textContent = 'Bitte gib dem Projekt einen Namen.'; return; }
+    var id = S.projektBearbeiten || neueId();
+    var knopf = $('btn-projekt-ok');
+    knopf.disabled = true;
+    ablageAufruf({ aktion: 'projekt_speichern', projekt: { id: id, name: name } }).then(function (d) {
+      knopf.disabled = false;
+      S.projekte = d.projekte || S.projekte;
+      if (!S.projektBearbeiten) {
+        S.projekt = id;
+        var c = aktuellerChat();
+        if (c && !S.aktivId) c.projekt = id;
+      }
+      renderProjekte(); renderListe();
+      schliesse($('m-projekt'));
+    }).catch(function (e) {
+      knopf.disabled = false;
+      if (e && e.message === 'SITZUNG') return;
+      $('projekt-status').textContent = (e && e.ablage && e.ablage.meldung) || netzMeldung(e);
+    });
+  }
+  function loescheProjekt() {
+    var knopf = $('btn-projekt-loeschen'), id = S.projektBearbeiten;
+    if (!id) return;
+    var anzahl = S.chats.filter(function (c) { return c.projekt === id; }).length;
+    if (knopf.className.indexOf('sicher') < 0) {
+      knopf.className = 'btn btn-ghost btn-block sicher';
+      knopf.textContent = anzahl ? 'Wirklich löschen? ' + anzahl + (anzahl === 1 ? ' Chat wird' : ' Chats werden') + ' mitgelöscht.' : 'Wirklich löschen?';
+      return;
+    }
+    knopf.disabled = true;
+    ablageAufruf({ aktion: 'projekt_loeschen', projektId: id }).then(function (d) {
+      knopf.disabled = false;
+      S.projekte = d.projekte || [];
+      S.chats = S.chats.filter(function (c) { if (c.projekt === id) { delete chatAnhaenge[c.id]; return false; } return true; });
+      if (S.aktivId && !S.chats.some(function (c) { return c.id === S.aktivId; })) S.aktivId = null;
+      S.projekt = '';
+      speichereChats();
+      schliesse($('m-projekt'));
+      if (!S.aktivId) neuerChat();
+      renderProjekte(); renderListe();
+    }).catch(function (e) {
+      knopf.disabled = false;
+      if (e && e.message === 'SITZUNG') return;
+      $('projekt-status').textContent = (e && e.ablage && e.ablage.meldung) || netzMeldung(e);
+    });
+  }
+  function zeigeDatei(id) {
+    $('datei-titel').textContent = 'Datei wird geladen …';
+    $('datei-bild').hidden = true; $('datei-bild').removeAttribute('src');
+    $('datei-link').hidden = true;
+    oeffne('m-datei');
+    var generation = sitzungsGeneration;
+    ablageAufruf({ aktion: 'datei_laden', dateiId: id }).then(function (d) {
+      if (generation !== sitzungsGeneration) return;
+      $('datei-titel').textContent = d.name || (d.typ === 'application/pdf' ? 'PDF' : 'Foto');
+      var url = 'data:' + d.typ + ';base64,' + d.daten;
+      if (d.typ !== 'application/pdf') { $('datei-bild').src = url; $('datei-bild').hidden = false; }
+      try {
+        var roh = atob(d.daten), bytes = new Uint8Array(roh.length);
+        for (var i = 0; i < roh.length; i++) bytes[i] = roh.charCodeAt(i);
+        var URLx = window.URL || window.webkitURL;
+        url = URLx.createObjectURL(new Blob([bytes], { type: d.typ }));
+      } catch (e) {}
+      var link = $('datei-link');
+      link.href = url; link.setAttribute('download', d.name || 'Datei'); link.hidden = false;
+      link.textContent = d.typ === 'application/pdf' ? 'PDF öffnen oder herunterladen' : 'Foto herunterladen';
+    }).catch(function (e) {
+      if (e && e.message === 'SITZUNG') return;
+      $('datei-titel').textContent = (e && e.ablage && e.ablage.meldung) || netzMeldung(e);
+    });
+  }
+
+  /* ===== Anhänge (im Arbeitsspeicher; mit Ablage zusätzlich in deinem Konto gespeichert) ===== */
   function istPdf(datei) { return datei && (datei.type === 'application/pdf' || /\.pdf$/i.test(datei.name || '')); }
   function pdfVorbereiten(datei) {
     if (!datei || !datei.size || datei.size > KONFIG.MAX_PDF_BYTES) return Promise.reject(new Error('PDF_GROESSE'));
@@ -1024,7 +1331,7 @@
   function renderAnhangKontext(c) {
     var kontext = c && chatAnhaenge[c.id], el = $('anhang-kontext');
     el.hidden = !kontext;
-    el.textContent = kontext ? (kontext.dateien[0].typ === 'application/pdf' ? '📄 PDF' : '📷 ' + kontext.dateien.length + (kontext.dateien.length === 1 ? ' Foto' : ' Fotos')) + ' für Folgefragen in diesem Chat verfügbar (bis zum Neuladen oder Abmelden).' : '';
+    el.textContent = kontext ? (kontext.dateien[0].typ === 'application/pdf' ? '📄 PDF' : '📷 ' + kontext.dateien.length + (kontext.dateien.length === 1 ? ' Foto' : ' Fotos')) + ' für Folgefragen in diesem Chat verfügbar' + (S.server ? '.' : ' (bis zum Neuladen oder Abmelden).') : '';
   }
   function renderAnhangVorschau() {
     var a = S.anhaenge[0];
@@ -1192,6 +1499,28 @@
     });
     $('bild-weg').addEventListener('click', entferneBild);
     $('btn-neu').addEventListener('click', neuerChat);
+    $('projekt-wahl').addEventListener('change', function () {
+      var v = this.value;
+      if (v === '__neu') { renderProjekte(); oeffneProjektDialog(null); return; }
+      S.projekt = v;
+      renderProjekte(); renderListe();
+      var c = aktuellerChat();
+      if (c && !c.nachrichten.length && !S.aktivId) { c.projekt = S.projekt; renderChatProjekt(c); }
+    });
+    $('btn-projekt-bearbeiten').addEventListener('click', function () {
+      var p = projektVon(S.projekt);
+      if (p) oeffneProjektDialog(p);
+    });
+    $('chat-projekt').addEventListener('change', function () {
+      var c = aktuellerChat();
+      if (!c) return;
+      c.projekt = this.value;
+      if (S.aktivId) { speichereChats(); speichereAufServer(c); }
+      renderListe();
+    });
+    $('btn-projekt-ok').addEventListener('click', speichereProjekt);
+    $('projekt-name').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); speichereProjekt(); } });
+    $('btn-projekt-loeschen').addEventListener('click', loescheProjekt);
     $('btn-menu').addEventListener('click', function () { if ($('sidebar').className === 'offen') schliesseSidebar(); else oeffneSidebar(); });
     $('scrim').addEventListener('click', schliesseSidebar);
     $('btn-abmelden').addEventListener('click', function () { abmelden(false); });
@@ -1243,13 +1572,14 @@
       var el = ev.target;
       while (el && el !== document && !(el.getAttribute && (el.hasAttribute('data-open') || el.hasAttribute('data-close') || el.hasAttribute('data-chat') ||
         el.hasAttribute('data-del') || el.hasAttribute('data-fach') || el.hasAttribute('data-vorschlag') || el.hasAttribute('data-melden') ||
-        el.hasAttribute('data-kopieren') || el.id === 'btn-nochmals' || (el.className === 'modal' && el === ev.target)))) el = el.parentNode;
+        el.hasAttribute('data-kopieren') || el.hasAttribute('data-datei') || el.id === 'btn-nochmals' || (el.className === 'modal' && el === ev.target)))) el = el.parentNode;
       if (!el || el === document) return;
       if (el.id === 'btn-nochmals') { nochmals(); return; }
       if (el.className === 'modal') { schliesse(el); return; }
       if (el.hasAttribute('data-open')) { oeffne(el.getAttribute('data-open')); return; }
       if (el.hasAttribute('data-close')) { var m = el; while (m && m.className !== 'modal') m = m.parentNode; if (m) schliesse(m); return; }
       if (el.hasAttribute('data-chat')) { oeffneChat(el.getAttribute('data-chat')); return; }
+      if (el.hasAttribute('data-datei')) { zeigeDatei(el.getAttribute('data-datei')); return; }
       if (el.hasAttribute('data-del')) {
         if (el.className.indexOf('sicher') < 0) {
           el.className = 'chat-del sicher'; el.textContent = 'Löschen?';
@@ -1260,6 +1590,7 @@
         delete chatAnhaenge[id];
         S.chats = S.chats.filter(function (c) { return c.id !== id; });
         speichereChats();
+        if (S.server) ablageAufruf({ aktion: 'chat_loeschen', chatId: id }).catch(function () { zeigeHinweis('Der Chat konnte in der Ablage nicht gelöscht werden. Bitte später nochmals versuchen.'); });
         if (S.aktivId === id) neuerChat(); else renderListe();
         return;
       }
