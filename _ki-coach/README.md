@@ -1,5 +1,18 @@
 # KI-Coach – Originalbasis und korrigierte Arbeitsfassung
 
+## Änderung vom 2.12.2026: Projekte, dauerhafte Ablage, Verbrauch in Prozent
+
+Von Josef ausdrücklich gewünscht (Veröffentlichung erst nach seinem Ja):
+
+- **Dauerhafte Ablage** (Server 1.2): Chats, Projekte, Fotos und PDFs werden im Google Drive des Kontos gespeichert, unter dem der Coach läuft (Ordner «Lerncoaching ZH – KI-Coach Ablage», pro Person ein Unterordner mit `index.json`, einer Datei pro Chat und den Originaldateien). Zugriff nur mit dem aktiven Code der Person; niemand sieht die Ablage einer anderen Person. Löschen verschiebt in den Drive-Papierkorb. Neue Aktionen: `ablage_laden`, `chat_laden`, `chat_speichern`, `chat_loeschen`, `projekt_speichern`, `projekt_loeschen`, `datei_speichern`, `datei_laden`. Grenzen pro Person: 300 MB, 1500 Dateien, 1000 Chats, 100 Projekte.
+- **Seite**: Projektauswahl in der Seitenleiste, Projekt pro Chat wählbar, Chats erscheinen auf jedem Gerät, Fotos und PDFs lassen sich wieder öffnen, der letzte Anhang eines Chats steht für Folgefragen wieder zur Verfügung. Bisher nur lokal gespeicherte Chats werden beim ersten Login einmalig übernommen. Ohne Server 1.2 bleibt alles wie bisher nur auf dem Gerät. Fotobytes kommen nie in den Browserspeicher.
+- **Verbrauch** oben rechts nur noch in Prozent des eigenen Monatsguthabens, für alle Rollen.
+- **Transparenz**: Login-Hinweis, Datenschutztext und Tipps sagen klar, dass Inhalte gespeichert und für die Leitung einsehbar sind, auch bei Lehrpersonen.
+- **Budget**: Standard für Schüler:innen im Sheet auf 4 USD gesetzt (Code-Standard bleibt 3, gilt nur ohne Sheet-Zeile).
+- **Einrichtung**: Der Server braucht neu Zugriff auf Google Drive. Nach dem Einfügen des Codes einmal im Editor eine Funktion ausführen und die Berechtigung bestätigen, dann neue Version bereitstellen.
+- Tests: `tests/ablage.test.mjs` (Backend mit nachgebildetem Drive, Seite gegen echten Servercode).
+- **Kein Anbietername**: Seite, Manifest, Fehlermeldungen und Systemanweisungen nennen weder Anbieter noch Modell, nur «KI». Der Assistent sagt weiterhin immer, dass er eine KI ist. Datenschutz nennt die Empfängerkategorie «spezialisierter KI-Anbieter in den USA» (Art. 19 DSG). Gesamtbudget 100 USD, Kinder 5 USD, Lehrpersonen 13 USD.
+
 ## Änderung vom 29.11.2026: Lehrpersonen-Modus und App
 
 Von Josef ausdrücklich freigegeben und zur Veröffentlichung beauftragt:

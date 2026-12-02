@@ -10,12 +10,14 @@ const root = new URL('../../', import.meta.url);
 const teacherChat = (e, patch = {}) => e.chat({ code: e.teacher, fach: 'Allgemein', ...patch });
 const pngSize = bytes => [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
 
-test('Teacher codes get the general Claude assistant without coaching rules or the student add-on', () => {
+test('Teacher codes get the general KI assistant without coaching rules, provider name or the student add-on', () => {
   const e = createBackend();
   e.settings({ zusatz: 'Erfundene Zusatzanweisung für Kinder' });
   assert.equal(teacherChat(e, { nachrichten: [{ rolle: 'user', text: 'Schreib ein kurzes Gedicht über den Herbst.' }] }).ok, true);
   const body = e.requests[0].body;
-  assert.match(body.system, /Du bist Claude/);
+  assert.match(body.system, /Du bist der KI-Assistent von Lerncoaching ZH/);
+  assert.match(body.system, /Nenne keinen KI-Anbieter/);
+  assert.doesNotMatch(body.system, /Claude|Anthropic/);
   assert.match(body.system, /kein Lerncoach/);
   assert.match(body.system, /Heute ist der \d\d\.\d\d\.\d{4}\./);
   assert.match(body.system, /keinen Internetzugang/);
@@ -86,16 +88,18 @@ test('Teacher chat contents are not stored by default and never auto-flagged; st
   assert.ok(s.sheets.get('Meldungen').rows.length >= 2);
 });
 
-test('Teacher view shows Claude mode, general examples and «Allgemein» as default topic; student view unchanged', async () => {
+test('Teacher view shows the neutral KI mode, general examples and «Allgemein» as default topic; student view unchanged', async () => {
   const h = harness();
   await h.login('DEMO-LP');
-  assert.equal(h.document.getElementById('modus-pill').textContent, 'Claude');
+  assert.equal(h.document.getElementById('modus-pill').textContent, 'KI');
   assert.equal(h.coach.aktuellerChat().fach, 'Allgemein');
   assert.match(h.document.getElementById('verlauf-in').textContent, /Frag mich alles/);
   assert.match(h.document.getElementById('verlauf-in').textContent, /Text überarbeiten/);
-  assert.match(h.document.getElementById('composer-note').textContent, /Claude ist eine KI/);
+  assert.match(h.document.getElementById('composer-note').textContent, /Du schreibst mit einer KI/);
+  assert.doesNotMatch(h.document.body.textContent, /Claude|Anthropic/);
   await h.send('Nur erfundene Testfrage');
-  assert.match(h.document.querySelector('.msg-ai .msg-label').textContent, /^Claude/);
+  assert.equal(h.document.querySelector('.msg-ai .msg-label').textContent, 'KI');
+  assert.doesNotMatch(h.document.getElementById('verlauf-in').textContent, /Claude|Anthropic/);
   h.coach.abmelden(false);
   assert.equal(h.document.getElementById('modus-pill').textContent, 'KI-Coach');
   await h.login('DEMO');
@@ -128,6 +132,13 @@ test('Install link opens the instructions, or the browser prompt when one is off
   h.event(knopf, 'click');
   assert.equal(angeboten, 1);
   assert.equal(h.document.getElementById('m-app').hidden, true);
+});
+
+test('Served coach files never name the AI provider or a model', async () => {
+  for (const datei of ['coach.html', 'coach-sw.js', 'coach.webmanifest']) {
+    const text = await fs.readFile(new URL(datei, root), 'utf8');
+    assert.doesNotMatch(text, /claude|anthropic|sonnet|haiku|opus/i, datei);
+  }
 });
 
 test('Installable app: manifest, icons and links are complete; the worker never handles server or POST requests', async () => {

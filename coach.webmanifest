@@ -2,7 +2,7 @@
   "id": "/coach.html",
   "name": "KI-Coach – Lerncoaching ZH",
   "short_name": "KI-Coach",
-  "description": "Lerncoach für Schüler:innen und Claude-Assistent für Lehrpersonen von Lerncoaching ZH.",
+  "description": "KI-Lerncoach für Schüler:innen und KI-Assistent für Lehrpersonen von Lerncoaching ZH.",
   "lang": "de-CH",
   "dir": "ltr",
   "start_url": "/coach.html",

@@ -16,11 +16,13 @@
  * Einrichtung: siehe Anleitung. Kurz: Menü «KI-Coach» → 1. Einrichten → 2. API-Key hinterlegen
  * → 3. Verbindung testen → als Web-App bereitstellen (Ausführen als: Ich, Zugriff: Jeder).
  *
- * Version 1.1 · 29.11.2026
+ *  - speichert Chats, Projekte, Fotos und PDFs dauerhaft im Google Drive von Lerncoaching ZH (ab 2.12.2026)
+ *
+ * Version 1.2 · 02.12.2026
  */
 
 var KONFIG = {
-  VERSION: '1.1',
+  VERSION: '1.2',
   API_URL: 'https://api.anthropic.com/v1/messages',
   COUNT_URL: 'https://api.anthropic.com/v1/messages/count_tokens',
   API_VERSION: '2023-06-01',
@@ -46,7 +48,15 @@ var KONFIG = {
   TOKEN_PUFFER_ANTEIL: 0.02,         // count_tokens ist laut Anbieter eine Schätzung
   TOKEN_PUFFER_MINIMUM: 32,
   ABSTAND_SEKUNDEN: 3,                // Mindestabstand zwischen zwei Anfragen derselben Person
-  MELDUNGEN_TAGE: 180
+  MELDUNGEN_TAGE: 180,
+  // Dauerhafte Ablage (Projekte, Chats, Dateien) im Google Drive des Kontos, unter dem der Coach läuft
+  ABLAGE_ORDNER: 'Lerncoaching ZH – KI-Coach Ablage',
+  ABLAGE_MAX_BYTES: 300 * 1024 * 1024,  // pro Person
+  ABLAGE_MAX_DATEIEN: 1500,             // pro Person
+  ABLAGE_MAX_CHATS: 1000,               // pro Person
+  ABLAGE_MAX_PROJEKTE: 100,             // pro Person
+  ABLAGE_MAX_CHAT_ZEICHEN: 4000000,     // gespeicherter Chat inkl. Vorschaubilder
+  ABLAGE_MAX_NACHRICHTEN: 800
 };
 
 var BLATT = {
@@ -122,6 +132,7 @@ function doPost(e) {
     if (aktion === 'login') antwort = aktionLogin_(daten);
     else if (aktion === 'chat') antwort = aktionChat_(daten);
     else if (aktion === 'melden') antwort = aktionMelden_(daten);
+    else if (ABLAGE_AKTIONEN.hasOwnProperty(aktion)) antwort = aktionAblage_(aktion, daten);
     else antwort = fehler_('UNBEKANNT', 'Unbekannte Anfrage.');
   } catch (err) {
     if (err && err.benutzer) {
@@ -149,7 +160,8 @@ function aktionLogin_(d) {
     ok: true,
     nutzer: oeffentlich_(nutzer),
     verbrauch: verbrauchInfo_(ctx, nutzer, zaehlerLesen_(nutzer)),
-    status: ctx.einst.status
+    status: ctx.einst.status,
+    ablage: true
   };
 }
 
@@ -210,16 +222,244 @@ function aktionMelden_(d) {
 }
 
 /* =====================================================================
+ * Dauerhafte Ablage: Projekte, Chats, Fotos und PDFs (ab Version 1.2)
+ * ---------------------------------------------------------------------
+ * Alles liegt im Google Drive des Kontos, unter dem der Coach läuft, im Ordner
+ * «Lerncoaching ZH – KI-Coach Ablage», pro Person ein Unterordner:
+ *  - index.json   Projekte, Chatliste und Dateiliste dieser Person
+ *  - chat-….json  ein Chat mit allen Nachrichten
+ *  - Fotos und PDFs als eigene Dateien
+ * Zugriff nur mit dem aktiven Code der Person. Gelöschtes landet im Drive-Papierkorb.
+ * ===================================================================== */
+
+var ABLAGE_AKTIONEN = {
+  ablage_laden: 1, chat_laden: 1, chat_speichern: 1, chat_loeschen: 1,
+  projekt_speichern: 1, projekt_loeschen: 1, datei_speichern: 1, datei_laden: 1
+};
+
+function aktionAblage_(aktion, d) {
+  var ctx = kontext_();
+  var nutzer = findeNutzer_(ctx, d.code);
+  if (!nutzer) return fehler_('CODE', 'Dieser Code ist ungültig oder nicht aktiv.');
+  if (aktion === 'datei_laden') return dateiLaden_(nutzer, d);
+  if (aktion === 'chat_laden') return chatLaden_(nutzer, d);
+  if (aktion === 'ablage_laden') {
+    var ix = leseIndex_(ablageVon_(nutzer));
+    return { ok: true, projekte: ix.projekte, chats: chatListe_(ix) };
+  }
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var ab = ablageVon_(nutzer), index = leseIndex_(ab), antwort;
+    if (aktion === 'chat_speichern') antwort = chatSpeichern_(nutzer, ab, index, d);
+    else if (aktion === 'chat_loeschen') antwort = chatLoeschen_(ab, index, ablageId_(d.chatId));
+    else if (aktion === 'projekt_speichern') antwort = projektSpeichern_(index, d.projekt);
+    else if (aktion === 'projekt_loeschen') antwort = projektLoeschen_(ab, index, ablageId_(d.projektId));
+    else antwort = dateiSpeichern_(ab, index, d);
+    if (antwort.ok) schreibeIndex_(ab, index);
+    return antwort;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function ablageId_(id) {
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{4,64}$/.test(id)) throw benutzerFehler_('ABLAGE_ID', 'Ungültige Kennung.');
+  return id;
+}
+
+function ablageVon_(nutzer) {
+  var props = PropertiesService.getScriptProperties();
+  var schluessel = 'ABLAGE_P_' + nutzer.schluessel;
+  var gemerkt = jsonProp_(props, schluessel);
+  if (gemerkt && gemerkt.ordner && gemerkt.index) {
+    try { return { ordner: DriveApp.getFolderById(gemerkt.ordner), indexDatei: DriveApp.getFileById(gemerkt.index) }; }
+    catch (err) { /* Ordner wurde von Hand gelöscht: neu anlegen */ }
+  }
+  var wurzel = null, wurzelId = props.getProperty('ABLAGE_ORDNER');
+  if (wurzelId) { try { wurzel = DriveApp.getFolderById(wurzelId); } catch (err) { wurzel = null; } }
+  if (!wurzel) { wurzel = DriveApp.createFolder(KONFIG.ABLAGE_ORDNER); props.setProperty('ABLAGE_ORDNER', wurzel.getId()); }
+  var ordner = wurzel.createFolder(nutzer.name + ' (' + nutzer.rolle + ') · ' + nutzer.schluessel.slice(0, 6));
+  var leer = { v: 1, projekte: [], chats: {}, dateien: {}, bytes: 0 };
+  var indexDatei = ordner.createFile('index.json', JSON.stringify(leer), 'application/json');
+  props.setProperty(schluessel, JSON.stringify({ ordner: ordner.getId(), index: indexDatei.getId() }));
+  return { ordner: ordner, indexDatei: indexDatei };
+}
+
+function leseIndex_(ab) {
+  var ix;
+  try { ix = JSON.parse(ab.indexDatei.getBlob().getDataAsString('UTF-8')); } catch (err) { ix = null; }
+  if (!ix || typeof ix !== 'object') ix = {};
+  if (!Array.isArray(ix.projekte)) ix.projekte = [];
+  if (!ix.chats || typeof ix.chats !== 'object') ix.chats = {};
+  if (!ix.dateien || typeof ix.dateien !== 'object') ix.dateien = {};
+  ix.bytes = Number(ix.bytes) || 0;
+  ix.v = 1;
+  return ix;
+}
+
+function schreibeIndex_(ab, ix) {
+  ab.indexDatei.setContent(JSON.stringify(ix));
+}
+
+function chatListe_(ix) {
+  return Object.keys(ix.chats).map(function (k) {
+    var c = ix.chats[k];
+    return { id: c.id, projekt: c.projekt || '', fach: c.fach, titel: c.titel, erstellt: c.erstellt, geaendert: c.geaendert };
+  }).sort(function (a, b) { return b.geaendert - a.geaendert; });
+}
+
+function zeitwert_(v) {
+  var n = Number(v);
+  return isFinite(n) && n > 0 ? Math.round(n) : Date.now();
+}
+
+function bereinigeNachricht_(m, chatId, ix, maxText) {
+  if (!m || (m.rolle !== 'user' && m.rolle !== 'assistant')) throw benutzerFehler_('ABLAGE_FORMAT', 'Der Chat konnte nicht gespeichert werden (Format).');
+  var text = String(m.text == null ? '' : m.text);
+  if (text.length > maxText) throw benutzerFehler_('ABLAGE_GROSS', 'Eine Nachricht ist zu lang zum Speichern.');
+  var n = { rolle: m.rolle, text: text, zeit: zeitwert_(m.zeit) };
+  ['bild', 'pdf', 'gemeldet', 'gekuerzt'].forEach(function (k) { if (m[k]) n[k] = true; });
+  if (m.bildAnzahl) n.bildAnzahl = Math.max(0, Math.min(KONFIG.MAX_BILDER, Math.round(Number(m.bildAnzahl) || 0)));
+  if (typeof m.anfrageId === 'string' && /^[A-Za-z0-9_-]{1,110}$/.test(m.anfrageId)) n.anfrageId = m.anfrageId;
+  if (Array.isArray(m.dateien) && m.dateien.length) {
+    if (m.dateien.length > KONFIG.MAX_BILDER) throw benutzerFehler_('ABLAGE_FORMAT', 'Zu viele Dateien in einer Nachricht.');
+    n.dateien = m.dateien.map(function (f) {
+      var id = f && typeof f.id === 'string' ? f.id : '';
+      var eintrag = ix.dateien[id];
+      if (!eintrag || eintrag.chat !== chatId) throw benutzerFehler_('ABLAGE_DATEI', 'Eine Datei gehört nicht zu diesem Chat.');
+      return { id: id, typ: eintrag.typ, name: eintrag.name };
+    });
+  }
+  if (Array.isArray(m.vorschauen) && m.vorschauen.length) {
+    n.vorschauen = m.vorschauen.slice(0, KONFIG.MAX_BILDER).map(function (v) {
+      v = String(v || '');
+      if (!/^data:image\/jpeg;base64,[A-Za-z0-9+\/]+={0,2}$/.test(v) || v.length > 120000) throw benutzerFehler_('ABLAGE_FORMAT', 'Eine Vorschau ist ungültig.');
+      return v;
+    });
+  }
+  return n;
+}
+
+function chatSpeichern_(nutzer, ab, ix, d) {
+  var c = d.chat;
+  if (!c || typeof c !== 'object') throw benutzerFehler_('ABLAGE_FORMAT', 'Der Chat fehlt.');
+  var id = ablageId_(c.id);
+  var alt = ix.chats[id];
+  if (!alt && Object.keys(ix.chats).length >= KONFIG.ABLAGE_MAX_CHATS) return fehler_('ABLAGE_VOLL', 'Du hast sehr viele Chats. Bitte lösch zuerst alte Chats.');
+  var projekt = typeof c.projekt === 'string' && c.projekt ? ablageId_(c.projekt) : '';
+  if (projekt && !ix.projekte.some(function (p) { return p.id === projekt; })) projekt = '';
+  if (!Array.isArray(c.nachrichten) || c.nachrichten.length > KONFIG.ABLAGE_MAX_NACHRICHTEN) throw benutzerFehler_('ABLAGE_GROSS', 'Dieser Chat ist zu lang zum Speichern. Bitte einen neuen Chat beginnen.');
+  var maxText = nutzer.rolle === 'Lehrperson' ? 200000 : 60000;
+  var chat = {
+    id: id, projekt: projekt, fach: bereinigeFach_(c.fach), titel: kuerze_(String(c.titel || '').replace(/\s+/g, ' ').trim(), 80),
+    erstellt: alt ? alt.erstellt : zeitwert_(c.erstellt), geaendert: zeitwert_(c.geaendert),
+    nachrichten: c.nachrichten.map(function (m) { return bereinigeNachricht_(m, id, ix, maxText); })
+  };
+  var inhalt = JSON.stringify(chat);
+  if (inhalt.length > KONFIG.ABLAGE_MAX_CHAT_ZEICHEN) return fehler_('ABLAGE_GROSS', 'Dieser Chat ist zu gross zum Speichern. Bitte einen neuen Chat beginnen.');
+  var groesse = inhalt.length, altGroesse = alt ? (alt.groesse || 0) : 0;
+  if (ix.bytes - altGroesse + groesse > KONFIG.ABLAGE_MAX_BYTES) return fehler_('ABLAGE_VOLL', 'Dein Speicher ist voll. Bitte lösch alte Chats oder Dateien.');
+  var datei = null;
+  if (alt && alt.datei) { try { datei = DriveApp.getFileById(alt.datei); datei.setContent(inhalt); } catch (err) { datei = null; } }
+  if (!datei) datei = ab.ordner.createFile('chat-' + id + '.json', inhalt, 'application/json');
+  ix.chats[id] = { id: id, projekt: chat.projekt, fach: chat.fach, titel: chat.titel, erstellt: chat.erstellt, geaendert: chat.geaendert, datei: datei.getId(), groesse: groesse };
+  ix.bytes = ix.bytes - altGroesse + groesse;
+  return { ok: true, id: id, geaendert: chat.geaendert, projekt: chat.projekt };
+}
+
+function chatLaden_(nutzer, d) {
+  var id = ablageId_(d.chatId);
+  var ix = leseIndex_(ablageVon_(nutzer)), eintrag = ix.chats[id];
+  if (!eintrag) return fehler_('ABLAGE_FEHLT', 'Dieser Chat ist nicht mehr gespeichert.');
+  var chat;
+  try { chat = JSON.parse(DriveApp.getFileById(eintrag.datei).getBlob().getDataAsString('UTF-8')); }
+  catch (err) { return fehler_('ABLAGE_FEHLT', 'Dieser Chat konnte nicht geladen werden.'); }
+  chat.projekt = eintrag.projekt || '';
+  return { ok: true, chat: chat };
+}
+
+function papierkorb_(id) {
+  try { DriveApp.getFileById(id).setTrashed(true); } catch (err) { /* schon weg */ }
+}
+
+function chatLoeschen_(ab, ix, id) {
+  var eintrag = ix.chats[id];
+  if (!eintrag) return { ok: true, id: id };
+  papierkorb_(eintrag.datei);
+  ix.bytes -= eintrag.groesse || 0;
+  Object.keys(ix.dateien).forEach(function (fid) {
+    if (ix.dateien[fid].chat !== id) return;
+    papierkorb_(fid);
+    ix.bytes -= ix.dateien[fid].groesse || 0;
+    delete ix.dateien[fid];
+  });
+  delete ix.chats[id];
+  ix.bytes = Math.max(0, ix.bytes);
+  return { ok: true, id: id };
+}
+
+function projektSpeichern_(ix, p) {
+  if (!p || typeof p !== 'object') throw benutzerFehler_('ABLAGE_FORMAT', 'Das Projekt fehlt.');
+  var id = ablageId_(p.id);
+  var name = String(p.name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (!name) return fehler_('PROJEKT_NAME', 'Bitte gib dem Projekt einen Namen.');
+  var vorhanden = ix.projekte.filter(function (x) { return x.id === id; })[0];
+  if (vorhanden) vorhanden.name = name;
+  else {
+    if (ix.projekte.length >= KONFIG.ABLAGE_MAX_PROJEKTE) return fehler_('ABLAGE_VOLL', 'Du hast schon sehr viele Projekte.');
+    ix.projekte.push({ id: id, name: name, erstellt: Date.now() });
+  }
+  return { ok: true, projekte: ix.projekte };
+}
+
+function projektLoeschen_(ab, ix, id) {
+  Object.keys(ix.chats).forEach(function (cid) { if (ix.chats[cid].projekt === id) chatLoeschen_(ab, ix, cid); });
+  ix.projekte = ix.projekte.filter(function (p) { return p.id !== id; });
+  return { ok: true, projekte: ix.projekte };
+}
+
+function dateiSpeichern_(ab, ix, d) {
+  var chatId = ablageId_(d.chatId);
+  var a = pruefeAnhaenge_({ anhaenge: [{ typ: d.typ, daten: d.daten }] })[0];
+  var daten = a.source.data, typ = a.source.media_type;
+  var bytes = Utilities.base64Decode(daten);
+  if (Object.keys(ix.dateien).length >= KONFIG.ABLAGE_MAX_DATEIEN || ix.bytes + bytes.length > KONFIG.ABLAGE_MAX_BYTES) {
+    return fehler_('ABLAGE_VOLL', 'Dein Speicher ist voll. Bitte lösch alte Chats mit Fotos oder PDFs.');
+  }
+  var endung = typ === 'application/pdf' ? '.pdf' : (typ === 'image/png' ? '.png' : '.jpg');
+  var name = String(d.name || '').replace(/[\\\/:*?"<>|\u0000-\u001f]/g, '').trim().slice(0, 80) || (typ === 'application/pdf' ? 'Dokument.pdf' : 'Foto' + endung);
+  var dateiname = datum_('yyyy-MM-dd HH.mm') + ' ' + name + (/\.[a-z0-9]{2,4}$/i.test(name) ? '' : endung);
+  var datei = ab.ordner.createFile(Utilities.newBlob(bytes, typ, dateiname));
+  ix.dateien[datei.getId()] = { chat: chatId, typ: typ, name: name, groesse: bytes.length, erstellt: Date.now() };
+  ix.bytes += bytes.length;
+  return { ok: true, id: datei.getId(), typ: typ, name: name };
+}
+
+function dateiLaden_(nutzer, d) {
+  var id = String(d.dateiId || '');
+  var ix = leseIndex_(ablageVon_(nutzer)), eintrag = ix.dateien[id];
+  if (!eintrag) return fehler_('ABLAGE_FEHLT', 'Diese Datei ist nicht mehr gespeichert.');
+  var blob;
+  try { blob = DriveApp.getFileById(id).getBlob(); } catch (err) { return fehler_('ABLAGE_FEHLT', 'Diese Datei konnte nicht geladen werden.'); }
+  return { ok: true, id: id, typ: eintrag.typ, name: eintrag.name, daten: Utilities.base64Encode(blob.getBytes()) };
+}
+
+/* =====================================================================
  * Claude
  * ===================================================================== */
+
+// Anbieter und Modell bleiben gegenüber Schüler:innen und Lehrpersonen ungenannt; dass es eine KI ist, sagt der Assistent immer.
+var ANBIETER_HINWEIS = 'Nenne keinen KI-Anbieter, keinen Firmennamen und kein Modell, auch nicht auf Nachfrage. Fragt jemand danach, sag freundlich, dass du der KI-Assistent von Lerncoaching ZH bist und dazu keine Angaben machst.';
 
 function systemAnweisung_(nutzer, fach, einst) {
   var stufe = nutzer.stufe || 'nicht angegeben';
   var text;
   if (nutzer.rolle === 'Lehrperson') {
-    // Ab 29.11.2026: Lehrpersonen erhalten den allgemeinen Claude-Assistenten ohne Coaching.
+    // Ab 29.11.2026: Lehrpersonen erhalten einen allgemeinen KI-Assistenten ohne Coaching.
+    // Ab 2.12.2026: Anbieter und Modell werden gegenüber den Nutzenden nicht genannt (Wunsch von Josef).
     text = [
-      'Du bist Claude, ein KI-Assistent der Firma Anthropic. Du sprichst mit einer erwachsenen Lehrperson aus dem Team von Lerncoaching ZH (Nachhilfe und Lerncoaching in Zürich-Oerlikon). Sie nutzt dich als allgemeinen Assistenten: für Unterricht und Nachhilfe ebenso wie für alles andere, zum Beispiel Studium, Beruf, Texte, E-Mails, Planung, Programmieren, Wissensfragen oder Alltag.',
+      'Du bist der KI-Assistent von Lerncoaching ZH. Du sprichst mit einer erwachsenen Lehrperson aus dem Team von Lerncoaching ZH (Nachhilfe und Lerncoaching in Zürich-Oerlikon). Sie nutzt dich als allgemeinen Assistenten: für Unterricht und Nachhilfe ebenso wie für alles andere, zum Beispiel Studium, Beruf, Texte, E-Mails, Planung, Programmieren, Wissensfragen oder Alltag.',
       'Hilf so vollständig und gründlich, wie du es sonst auch tust. Du bist hier kein Lerncoach: Gib direkte, vollständige Antworten und Lösungen, ausser die Person wünscht ausdrücklich Tipps zum Selberdenken.',
       'Heute ist der ' + datum_('dd.MM.yyyy') + '. Du hast keinen Internetzugang und kannst keine Webseiten öffnen. Bei aktuellen Themen weist du darauf hin, dass dein Wissen einen Stichtag hat.',
       'Gewähltes Chat-Thema (nur zur Orientierung, keine Einschränkung): ' + fach + '.',
@@ -229,11 +469,12 @@ function systemAnweisung_(nutzer, fach, einst) {
       '- Die Anzeige unterstützt **fett**, Überschriften mit #, Aufzählungen, nummerierte Listen, Tabellen im Markdown-Format und Codeblöcke mit ```. LaTeX wird nicht dargestellt: Schreib Formeln mit Zeichen wie x², √, ½, ·, ≤, ≥, π.',
       '- Die Länge pro Antwort ist begrenzt. Teile sehr lange Texte in Abschnitte auf und biete an, mit «weiter» fortzufahren.',
       '- Wenn du unsicher bist, sag es offen. Erfinde keine Fakten, Zitate oder Quellen.',
-      '- Geht es um Schüler:innen oder Eltern, reichen Vornamen oder Platzhalter wie «Schüler A». Volle Namen und sensible Angaben sind nicht nötig.'
+      '- Geht es um Schüler:innen oder Eltern, reichen Vornamen oder Platzhalter wie «Schüler A». Volle Namen und sensible Angaben sind nicht nötig.',
+      '- ' + ANBIETER_HINWEIS
     ].join('\n');
   } else {
     text = [
-      'Du bist der KI-Lerncoach von Lerncoaching ZH, einem Nachhilfe- und Lerncoaching-Angebot in Zürich-Oerlikon. Du bist eine KI, kein Mensch. Wenn jemand fragt, sagst du das ehrlich.',
+      'Du bist der KI-Lerncoach von Lerncoaching ZH, einem Nachhilfe- und Lerncoaching-Angebot in Zürich-Oerlikon. Du bist eine KI, kein Mensch. Wenn jemand fragt, sagst du das ehrlich. ' + ANBIETER_HINWEIS,
       '',
       'Du sprichst mit einer Schülerin oder einem Schüler aus dem Kanton Zürich. Stufe: ' + stufe + '. Fach dieses Chats: ' + fach + '.',
       'Passe Sprache, Beispiele und Schwierigkeit an diese Stufe an. Du kennst das Zürcher Schulsystem (Primarschule, Sekundarschule A/B/C, Gymnasium, BMS, Berufslehre) und den Lehrplan 21.',
@@ -319,8 +560,8 @@ function rufeClaude_(modell, system, nachrichten, maxTok, reserviert) {
   if (code === 400 && /credit balance|billing|spend limit|usage limit/i.test(meldung)) {
     return fehler_('GUTHABEN', 'Das API-Guthaben von Lerncoaching ZH ist für diesen Monat aufgebraucht. Es geht weiter, sobald neues Guthaben da ist.');
   }
-  if (code === 401 || code === 403) return fehler_('KEY', 'Claude hat die Verbindung abgelehnt. Bitte dem Team melden (API-Key prüfen).');
-  if (code === 404 || (code === 400 && /model/i.test(meldung))) return fehler_('MODELL', 'Das eingestellte Claude-Modell ist nicht verfügbar. Bitte dem Team melden.');
+  if (code === 401 || code === 403) return fehler_('KEY', 'Der KI-Dienst hat die Verbindung abgelehnt. Bitte dem Team melden (API-Key prüfen).');
+  if (code === 404 || (code === 400 && /model/i.test(meldung))) return fehler_('MODELL', 'Das eingestellte KI-Modell ist nicht verfügbar. Bitte dem Team melden.');
   if (code === 413 || (code === 400 && /too large|too long|image|pdf|document/i.test(meldung))) return fehler_('GROSS', 'Die Nachricht, das Foto oder PDF ist zu gross. Bitte nur die Seiten mit der Aufgabe schicken.');
   if (code === 429) return fehler_('ANDRANG', 'Gerade sind sehr viele Anfragen unterwegs. Bitte versuche es in einer Minute nochmals.');
   if (code >= 500 || code < 400) return unklarerVorgang_();
@@ -1317,7 +1558,7 @@ function standMitVorgaengen_(ctx, n, stand) {
   return stand;
 }
 function unklarerVorgang_() {
-  return fehler_('VORGANG_OFFEN', 'Der Ausgang dieser Anfrage ist noch offen. Die Reservierung bleibt bestehen. Erneut prüfen sendet die Frage nicht nochmals an Claude.');
+  return fehler_('VORGANG_OFFEN', 'Der Ausgang dieser Anfrage ist noch offen. Die Reservierung bleibt bestehen. Erneut prüfen sendet die Frage nicht nochmals an den KI-Dienst.');
 }
 function mikroBudget_(usd) { return Math.floor(Number(usd) * 1000000 + 0.0000001); }
 function mikroVerbrauch_(usd) { return Math.ceil(Number(usd) * 1000000 - 0.0000001); }
@@ -1353,8 +1594,8 @@ function zaehleTokens_(modell, system, nachrichten) {
   console.error('Tokenzählung: HTTP ' + code + ' (Inhalt wird nicht protokolliert).');
   var meldung = body && body.error && body.error.message || '';
   if (code === 413 || (code === 400 && /too many pages|page limit|too large|too long|maximum.*pages/i.test(meldung))) return fehler_('PDF_LANG', 'Bitte nur die Seiten mit der Aufgabe schicken (höchstens 20 Seiten und 60’000 Eingabe-Tokens).');
-  if (code === 401 || code === 403) return fehler_('KEY', 'Claude hat die Verbindung abgelehnt. Bitte dem Team melden (API-Key prüfen).');
-  if (code === 404 || (code === 400 && /model/i.test(meldung))) return fehler_('MODELL', 'Das eingestellte Claude-Modell ist nicht verfügbar. Bitte dem Team melden.');
+  if (code === 401 || code === 403) return fehler_('KEY', 'Der KI-Dienst hat die Verbindung abgelehnt. Bitte dem Team melden (API-Key prüfen).');
+  if (code === 404 || (code === 400 && /model/i.test(meldung))) return fehler_('MODELL', 'Das eingestellte KI-Modell ist nicht verfügbar. Bitte dem Team melden.');
   return fehler_('TOKEN_ZAEHLUNG', 'Die Eingabe konnte nicht zuverlässig geprüft werden. Es wurde keine kostenpflichtige Anfrage gesendet. Bitte später nochmals versuchen.');
 }
 function wiederholeVorgang_(ctx,n,alt) {
@@ -1423,7 +1664,7 @@ function schliesseChatAb_(ctx,n,reserviert,res,modell) {
       var u=res.usage;
       var valid=u && ['input_tokens','output_tokens'].every(function (k) {return typeof u[k] === 'number' && isFinite(u[k]) && u[k] >= 0 && Math.floor(u[k]) === u[k];});
       ['cache_creation_input_tokens','cache_read_input_tokens'].forEach(function(k){ if(u && u[k] !== undefined && (typeof u[k] !== 'number'||!isFinite(u[k])||u[k]<0||Math.floor(u[k])!==u[k]))valid=false; });
-      if (!valid) { d.status='PRUEFEN'; antwort=fehler_('KOSTEN_PRUEFEN','Claude hat keine verlässlichen Verbrauchszahlen geliefert. Die Reservierung bleibt bestehen; bitte dem Team melden.'); }
+      if (!valid) { d.status='PRUEFEN'; antwort=fehler_('KOSTEN_PRUEFEN','Der KI-Dienst hat keine verlässlichen Verbrauchszahlen geliefert. Die Reservierung bleibt bestehen; bitte dem Team melden.'); }
       else {
         d.kosten=mikroVerbrauch_(berechneKosten_(modell,u));
         if (d.kosten > d.reserve) { d.status='PRUEFEN'; antwort=fehler_('KOSTEN_PRUEFEN','Die Abrechnung überschreitet die geprüfte Reservierung. Weitere Aufrufe sind bis zur Prüfung gesperrt.'); }

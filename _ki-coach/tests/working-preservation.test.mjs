@@ -26,9 +26,11 @@ test('Working student learning instructions retain the original; teacher mode is
   const settings={zusatz:'Erfundener zusätzlicher Hinweis'};
   for(const fach of ['Mathematik','Französisch','Unterrichtsvorbereitung']) {
     const schueler={rolle:'Schüler',stufe:'5. Primar'};
-    assert.equal(working.context.systemAnweisung_(schueler,fach,settings),original.context.systemAnweisung_(schueler,fach,settings).replace('Kommt ein Foto einer Aufgabe:', 'Kommt ein Foto oder PDF einer Aufgabe:'));
+    // Freigabe 2.12.2026: einziger gewollter Zusatz ist, dass Anbieter und Modell nicht genannt werden.
+    assert.equal(working.context.systemAnweisung_(schueler,fach,settings),original.context.systemAnweisung_(schueler,fach,settings).replace('Kommt ein Foto einer Aufgabe:', 'Kommt ein Foto oder PDF einer Aufgabe:').replace('Wenn jemand fragt, sagst du das ehrlich.', 'Wenn jemand fragt, sagst du das ehrlich. '+working.context.ANBIETER_HINWEIS));
     const lp=working.context.systemAnweisung_({rolle:'Lehrperson',stufe:'Team'},fach,settings);
-    assert.match(lp,/Du bist Claude/);
+    assert.match(lp,/Du bist der KI-Assistent von Lerncoaching ZH/);
+    assert.doesNotMatch(lp,/Claude|Anthropic/);
     assert.match(lp,/kein Lerncoach/);
     assert.ok(lp.includes(fach));
     assert.doesNotMatch(lp,/zuerst einen Tipp|Hilfe zur Selbsthilfe|Erfundener zusätzlicher Hinweis/);
