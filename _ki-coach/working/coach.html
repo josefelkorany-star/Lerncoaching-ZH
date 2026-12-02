@@ -170,6 +170,7 @@
   .text-input{display:block;width:100%;min-height:46px;padding:.6rem .8rem;border:1.5px solid rgba(11,34,68,0.2);border-radius:10px;background:#fff;font:inherit;font-size:1rem;-webkit-appearance:none;}
   .btn.sicher{background:var(--rot);color:#fff;border-color:var(--rot);}
   .datei-bild{display:block;max-width:100%;max-height:70vh;margin:.6rem auto 1rem;border-radius:10px;}
+  .modal-box .stand{margin:-.2rem 0 .6rem;font-size:.82rem;color:var(--muted);}
   .leer-tipp{margin-top:1rem;font-size:.85rem !important;background:var(--teal-light);color:var(--navy) !important;border-radius:10px;padding:.7rem .9rem;}
 
   /* Eingabe */
@@ -375,29 +376,54 @@
   <div class="modal-box">
     <button type="button" class="modal-x" data-close aria-label="Schliessen">×</button>
     <h2 id="m-info-t">Datenschutz &amp; Sicherheit</h2>
+    <p class="stand">Stand: 2. Dezember 2026</p>
     <h3>Verantwortlich</h3>
     <p>Josef El Korany, handelnd unter Lerncoaching ZH, Dörflistrasse 67, 8050 Zürich, <a href="mailto:zhlerncoaching@gmail.com">zhlerncoaching@gmail.com</a>, +41 76 282 92 44.</p>
-    <h3>Was ist der KI-Coach?</h3>
-    <p>Ein Lernhelfer auf Basis eines KI-Sprachmodells. Du schreibst mit einer KI, nicht mit einem Menschen. Den Coach nutzen nur Schüler:innen und Lehrpersonen von Lerncoaching ZH mit persönlichem Code. Kinder und Jugendliche nutzen ihn nur mit dem Einverständnis ihrer Eltern. Lehrpersonen erhalten mit ihrem Code einen allgemeinen KI-Assistenten ohne Coaching.</p>
+    <h3>Worum es geht</h3>
+    <p>Die Lernapp von Lerncoaching ZH (KI-Coach) ist ein Lernhelfer auf Basis eines KI-Sprachmodells. Du schreibst mit einer KI, nicht mit einem Menschen. Nutzen dürfen sie nur Schüler:innen und Lehrpersonen von Lerncoaching ZH mit persönlichem Code. Kinder und Jugendliche nutzen sie nur mit dem Einverständnis ihrer Eltern. Lehrpersonen erhalten mit ihrem Code einen allgemeinen KI-Assistenten ohne Coaching. Die Lernapp ist ein freiwilliges, kostenloses Zusatzangebot und nicht Teil des Anmeldevertrags.</p>
     <h3>Welche Daten wir bearbeiten</h3>
-    <p>Deinen Code, deinen Namen und deine Stufe (bei Lerncoaching ZH hinterlegt), das gewählte Fach, deine Nachrichten und Anhänge (Foto oder PDF) sowie die Antworten. Dazu Zeitpunkt und Anzahl der Nachrichten für die Limits.</p>
+    <ul>
+      <li>Bei Lerncoaching ZH hinterlegt: Name, Rolle, Stufe und persönlicher Code.</li>
+      <li>Was du in der App eingibst: Nachrichten, Fotos und PDFs, das gewählte Fach und deine Projekte, dazu die Antworten der KI.</li>
+      <li>Nutzungsdaten: Zeitpunkt, Anzahl Nachrichten und Verbrauch für die Limits.</li>
+    </ul>
+    <h3>Wofür wir sie verwenden</h3>
+    <ul>
+      <li>Damit die Lernapp antworten kann und du später auf deine Chats zurückgreifen kannst, auf jedem Gerät.</li>
+      <li>Um Schüler:innen gezielt zu fördern, Lernstände auszuwerten und den Unterricht vorzubereiten.</li>
+      <li>Um die Lernapp laufend zu verbessern.</li>
+      <li>Für Sicherheit, Schutz vor Missbrauch und die Limits pro Tag und Monat.</li>
+    </ul>
     <h3>Wohin die Daten gehen</h3>
-    <p>Die Anfragen laufen über Google Apps Script. Deine Projekte, Chats, Fotos und PDFs speichern wir im passwortgeschützten Google-Konto von Lerncoaching ZH (Google Drive und Google Sheets, Google LLC, USA). Für die Antwort gehen Nachricht, Foto oder PDF, Stufe und Fach an einen spezialisierten KI-Anbieter in den USA. Für Folgefragen wird der letzte Anhang eines Chats erneut übertragen. <b>Dein Name geht nicht an den KI-Anbieter.</b> Der KI-Anbieter verwendet diese Daten nicht zum Trainieren seiner KI und löscht sie in der Regel innert 30 Tagen. Ausnahme: Inhalte, die seine Sicherheitssysteme markieren, können bis zu zwei Jahre aufbewahrt werden.</p>
+    <p>Die Anfragen laufen über Google Apps Script. Projekte, Chats, Fotos und PDFs speichern wir im passwortgeschützten Google-Konto von Lerncoaching ZH (Google Drive und Google Sheets, Google LLC, USA). Für die Antwort gehen Nachricht, Foto oder PDF, Stufe und Fach an einen spezialisierten KI-Anbieter in den USA. Für Folgefragen wird der letzte Anhang eines Chats erneut übertragen. <b>Dein Name geht nicht an den KI-Anbieter.</b> Der KI-Anbieter verwendet diese Daten nicht zum Trainieren seiner KI und löscht sie in der Regel innert 30 Tagen. Ausnahme: Inhalte, die seine Sicherheitssysteme markieren, können bis zu zwei Jahre aufbewahrt werden.</p>
+    <p>Die Bekanntgabe in die USA stützt sich auf die ausdrückliche Einwilligung (Art. 17 Abs. 1 Bst. a DSG), bei Kindern und Jugendlichen auf die Einwilligung der Eltern. Wir verkaufen keine Daten und geben sie nicht an weitere Dritte weiter, ausser wir sind gesetzlich dazu verpflichtet.</p>
+    <h3>Wer die Daten sieht</h3>
+    <p>Die Leitung von Lerncoaching ZH (Josef El Korany) kann alle gespeicherten Inhalte einsehen. Das gilt auch für Lehrpersonen. <b>Gib deshalb nichts Privates ein.</b> Andere Nutzer:innen sehen deine Chats nie.</p>
     <h3>Wie lange wir speichern</h3>
-    <p><b>Chats, Projekte, Fotos und PDFs</b> bleiben gespeichert, bis du sie löschst, damit du jederzeit und auf jedem Gerät weiterarbeiten kannst. Gelöschtes entfernen wir endgültig nach spätestens 30 Tagen. Endet die Zusammenarbeit mit Lerncoaching ZH, löschen wir die Ablage innert 6 Monaten, ausser du verlangst sie vorher.</p>
-    <p><b>Einsicht:</b> Der KI-Coach ist für Schule, Lernen und die Arbeit bei Lerncoaching ZH gedacht. Die Leitung von Lerncoaching ZH (Josef El Korany) kann alle gespeicherten Inhalte einsehen. Wir nutzen sie, um Schüler:innen gezielt zu fördern, Lernstände auszuwerten, den Unterricht zu planen und die Qualität des Coaches zu verbessern. Das gilt auch für Lehrpersonen. <b>Gib deshalb nichts Privates ein.</b></p>
-    <p>Zusätzlich führen wir ein Sicherheitsprotokoll mit Zeitpunkt und Verbrauch, bei Schüler:innen auch mit Frage und Antwort. Es wird nach <span data-tage>30</span> Tagen automatisch gelöscht, markierte oder gemeldete Nachrichten nach 180 Tagen. Auf deinem Gerät liegt nur eine Kopie deiner Chats, die du beim Abmelden löschen kannst.</p>
+    <ul>
+      <li>Chats, Projekte, Fotos und PDFs: bis du sie löschst. Gelöschtes entfernen wir endgültig nach spätestens 30 Tagen.</li>
+      <li>Name, Stufe und Code: solange du die Lernapp nutzt.</li>
+      <li>Sicherheitsprotokoll mit Zeitpunkt und Verbrauch, bei Schüler:innen auch mit Frage und Antwort: <span data-tage>30</span> Tage. Markierte oder gemeldete Nachrichten: 180 Tage.</li>
+      <li>Endet die Zusammenarbeit mit Lerncoaching ZH, löschen wir alles innert 6 Monaten, auf Wunsch früher.</li>
+      <li>Auf deinem Gerät liegt nur eine Kopie der Chattexte. Du kannst sie beim Abmelden löschen.</li>
+    </ul>
+    <h3>Sicherheit</h3>
+    <ul>
+      <li>Zugang nur mit persönlichem Code. Wir können Codes jederzeit sperren oder ersetzen.</li>
+      <li>Verschlüsselte Übertragung (HTTPS) und Speicherung in passwortgeschützten Konten.</li>
+      <li>Limits pro Tag und Monat verhindern eine übermässige Nutzung.</li>
+    </ul>
     <h3>Schutz für Kinder und Jugendliche</h3>
     <ul>
-      <li>Der Coach folgt altersgerechten Regeln und lenkt bei ungeeigneten Themen aufs Lernen zurück.</li>
-      <li>Er gibt Tipps statt fertiger Lösungen und weist auf Hilfsangebote hin, wenn jemand Sorgen hat.</li>
-      <li>Nachrichten mit Hinweisen auf eine Gefährdung werden automatisch markiert, damit die Leitung reagieren kann.</li>
-      <li>Jede Antwort lässt sich melden. Limits pro Tag und Monat verhindern übermässige Nutzung.</li>
+      <li>Die Lernapp folgt altersgerechten Regeln und lenkt bei ungeeigneten Themen aufs Lernen zurück.</li>
+      <li>Sie gibt Tipps statt fertiger Lösungen und weist auf Hilfsangebote hin, wenn jemand Sorgen hat.</li>
+      <li>Nachrichten mit Hinweisen auf eine Gefährdung werden automatisch markiert, damit die Leitung reagieren kann. Markierungen prüft immer ein Mensch, es gibt keine automatisierten Entscheidungen über dich.</li>
+      <li>Jede Antwort lässt sich melden.</li>
     </ul>
     <h3>Deine Rechte</h3>
-    <p>Du kannst Auskunft, Berichtigung und Löschung deiner Daten verlangen (Art. 25 und 32 DSG): <a href="mailto:zhlerncoaching@gmail.com">zhlerncoaching@gmail.com</a>. Einzelne Chats und Projekte löschst du selbst direkt im Coach.</p>
+    <p>Du und deine Eltern könnt jederzeit Auskunft, Berichtigung, Löschung oder Herausgabe der Daten verlangen und die Einwilligung widerrufen (Art. 25, 28 und 32 DSG): <a href="mailto:zhlerncoaching@gmail.com">zhlerncoaching@gmail.com</a>. Nach einem Widerruf sperren wir den Zugang sofort. Einzelne Chats und Projekte löschst du selbst direkt in der App. Bei Fragen oder Beschwerden könnt ihr euch auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden.</p>
     <h3>Grundlagen</h3>
-    <p>Lerncoaching ZH betreibt den KI-Coach nach dem Schweizer Datenschutzgesetz (DSG, SR 235.1), den Vorschriften zum Schutz von Kindern und Jugendlichen und den Vorgaben des KI-Anbieters für Angebote, die Minderjährige nutzen.</p>
+    <p>Lerncoaching ZH betreibt die Lernapp nach dem Schweizer Datenschutzgesetz (DSG, SR 235.1), den Vorschriften zum Schutz von Kindern und Jugendlichen und den Vorgaben des KI-Anbieters für Angebote, die Minderjährige nutzen.</p>
   </div>
 </div>
 
