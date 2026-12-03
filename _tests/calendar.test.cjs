@@ -233,3 +233,9 @@ test('production HTML has no preview dialog, demo notices or sample registration
   assert.ok(!/id="lc-review-dialog"|Nur die Vorschau|Zurück zur Vorschau|Vorschauhinweis|Beispiel-Anmeldung/.test(html));
   assert.match(html, /<section\b(?=[^>]*id="bewerten")(?=[^>]*\bhidden\b)[^>]*>/);
 });
+
+test('past 2026 months are shown openly and marked as held',()=>{
+ const src=require('fs').readFileSync(require('path').join(__dirname,'..','calendar.js'),'utf8');
+ assert.ok(!src.includes('lc-archive'));
+ assert.ok(src.includes('✓ Stattgefunden'));
+});

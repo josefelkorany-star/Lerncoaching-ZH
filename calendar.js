@@ -93,14 +93,14 @@
   const money = value => `CHF ${value}.–`;
   const shortDate = date => `${date.slice(8)}.${date.slice(5, 7)}.`;
   const timeLabel = `${data.startTime}–${data.endTime} Uhr`;
-  function monthCard(year, month) {
+  function monthCard(year, month, done = false) {
     const item = monthSummary(year, month);
     const monthName = months[month - 1];
     const free = item.freeDates.length
       ? `<p class="lc-free"><span>Kursfrei</span>${item.freeDates.map(day => `${shortDate(day.date)} ${escapeHTML(day.reason)}`).join('<br>')}</p>`
       : (Number(year) === 2027 ? '<p class="lc-free lc-all"><span>Durchgehend</span>Alle Samstage dieses Monats.</p>' : '');
-    return `<article class="lc-month" data-month="${year}-${pad(month)}" aria-labelledby="month-${year}-${month}">
-      <div class="lc-month-head"><h4 id="month-${year}-${month}">${monthName} <span>${year}</span></h4><span class="lc-count">${item.count} ${item.count === 1 ? 'Termin' : 'Termine'}</span></div>
+    return `<article class="lc-month${done ? ' lc-month-done' : ''}" data-month="${year}-${pad(month)}" aria-labelledby="month-${year}-${month}">
+      <div class="lc-month-head"><h4 id="month-${year}-${month}">${monthName} <span>${year}</span>${done ? ' <em class="lc-done">✓ Stattgefunden</em>' : ''}</h4><span class="lc-count">${item.count} ${item.count === 1 ? 'Termin' : 'Termine'}</span></div>
       <p class="lc-period">${item.quarter} · ${item.period}</p>
       <ul class="lc-days" aria-label="Kurssamstage ${monthName} ${year}">${item.dates.map(date => `<li><time datetime="${date}" aria-label="${formatDate(date)}">${date.slice(8)}<span>SA</span></time></li>`).join('')}</ul>
       ${free}<div class="lc-month-price"><div><span>1 Kind · Standardbeitrag</span><strong>${money(item.standardContributions[0])}</strong></div><details class="lc-family"><summary>Geschwisterpreise</summary><p>2 Kinder zusammen: <b>${money(item.standardContributions[1])}</b><br>3 Kinder zusammen: <b>${money(item.standardContributions[2])}</b></p></details></div>
@@ -128,7 +128,6 @@
     const yearDates = datesForYear(year);
     const monthNumbers = [...new Set(yearDates.map(date => +date.slice(5, 7)))];
     const archive = year === 2026 ? monthNumbers.filter(month => `${year}-${pad(month)}` < currentMonth) : [];
-    const visible = monthNumbers.filter(month => !archive.includes(month));
     const free = data.freeDates2027.filter(day => day.confirmedException && day.date.startsWith(`${year}-`));
     const panel = document.createElement('div');
     panel.className = 'lc-year-panel';
@@ -137,8 +136,7 @@
     panel.innerHTML = `<div class="lc-plan-title"><h3>${months[monthNumbers[0] - 1]} – ${months[monthNumbers.at(-1) - 1]} ${year}</h3><span>${yearDates.length} Kurssamstage</span></div>
       ${free.length ? `<div class="lc-free-banner"><span class="lc-holiday-icon" aria-hidden="true">☀</span><p><strong>Diese drei Samstage bleiben zusätzlich frei.</strong><span>${free.map(day => `${shortDate(day.date)}${year} · ${escapeHTML(day.reason)}`).join('<br>')}</span></p></div>` : ''}
       ${quarterOverview(year)}
-      ${visible.length ? `<div class="lc-months">${visible.map(month => monthCard(year, month)).join('')}</div>` : '<p>Alle veröffentlichten Kurstage dieses Jahres liegen zurück.</p>'}
-      ${archive.length ? `<details class="lc-archive"><summary>Frühere Kursmonate ${year} ansehen (${archive.length})</summary><div class="lc-months">${archive.map(month => monthCard(year, month)).join('')}</div></details>` : ''}`;
+      <div class="lc-months">${monthNumbers.map(month => monthCard(year, month, archive.includes(month))).join('')}</div>`;
     panels.append(panel);
   }
   document.querySelectorAll('[data-course-time]').forEach(element => { element.textContent = timeLabel; });
