@@ -18,7 +18,8 @@ test('inquiry copy changes while the exact iframe/direct link and processing ent
  assert.ok(!/<form\b|formular-vorschau|formular-gesperrt|_apps-script|portal\.html/i.test(html));
 });
 test('calendar, standard PDFs, flyer, domain and site configuration stay byte-identical',()=>{
- for(const file of ['course-data.js','calendar.js','calendar.css','site-config.js','CNAME','konzept.pdf','vertrag.pdf','vertrag_ersttermin.pdf','poster.jpg']){
+ // Freigabe vom 03.12.2026: calendar.js/calendar.css zeigen vergangene Kursmonate 2026 offen mit «✓ Stattgefunden».
+ for(const file of ['course-data.js','site-config.js','CNAME','konzept.pdf','vertrag.pdf','vertrag_ersttermin.pdf','poster.jpg']){
   const expected=execFileSync('git',['show',base+':'+file],{cwd:root,maxBuffer:8*1024*1024});
   assert.equal(sha(fs.readFileSync(path.join(root,file))),sha(expected),file);
  }
