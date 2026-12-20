@@ -234,3 +234,10 @@ test('Privacy and tips texts describe the local results; the API address is unch
   assert.match(workingHtml,/Blitzrechnen läuft ganz ohne KI/);
   assert.match(workingHtml,/API_URL: 'https:\/\/script\.google\.com\/macros\/s\/AKfycbzRvUzoLAwWCO9ZO2shz78o599LLZqpXctwPD95GIiuv6sg6yFcYFjui27mOJvxSg20\/exec'/);
 });
+
+test('Exercises are also recognised in a json block or without a line break after the language',async()=>{
+  const h=verbunden({antworten:['Hier:```quiz{"titel":"Eine Zeile","fragen":[{"f":"Erfundene Frage","a":["a","b"],"r":1}]}```','Und so:\n```json\n{"titel":"Als JSON","karten":[{"v":"vorne","h":"hinten"}]}\n```']});
+  await h.login('LCAB12CD34');
+  await h.send('Erfundene erste Frage');assert.match(verlauf(h),/Eine Zeile/);assert.equal($$(h,'.lz-opt').length,2);
+  await h.send('Erfundene zweite Frage');assert.ok($(h,'.lz-karte'));assert.match(verlauf(h),/Als JSON/);
+});

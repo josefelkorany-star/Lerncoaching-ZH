@@ -2421,7 +2421,7 @@
     return daten ? { typ: 'w', art: art, daten: daten } : { typ: 'kaputt', art: art };
   }
   function lzBloecke(text) {
-    var teile = [], t = String(text || ''), muster = /```[ \t]*([a-zA-Z]*)[ \t]*\r?\n([\s\S]*?)```/g, letzte = 0, m;
+    var teile = [], t = String(text || ''), muster = /```[ \t]*([a-zA-Z]*)[ \t]*\r?\n?([\s\S]*?)```/g, letzte = 0, m;
     while ((m = muster.exec(t))) {
       var block = lzErkenne(m[1].toLowerCase(), m[2]);
       if (!block) continue;
@@ -2429,7 +2429,7 @@
       teile.push(block);
       letzte = m.index + m[0].length;
     }
-    var rest = t.slice(letzte), offen = rest.match(/```[ \t]*(quiz|karten|luecken|aufgabe|plan)[ \t]*\r?\n[\s\S]*$/i);
+    var rest = t.slice(letzte), offen = rest.match(/```[ \t]*(quiz|karten|luecken|aufgabe|plan)[ \t]*\r?\n?[\s\S]*$/i);
     if (offen) {
       if (offen.index > 0) teile.push({ typ: 'text', text: rest.slice(0, offen.index) });
       teile.push({ typ: 'kaputt', art: offen[1].toLowerCase() });
