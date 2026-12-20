@@ -1870,24 +1870,25 @@
     });
 
     // Lernzentrale: Startseite, Fach-Seite und interaktive Übungen im Chatverlauf
-    $('verlauf-in').addEventListener('click', function (ev) {
+    var verlaufIn = $('verlauf-in'), blitzInhalt = $('blitz-inhalt');
+    verlaufIn.addEventListener('click', function (ev) {
       var el = ev.target;
-      while (el && el !== this && !(el.getAttribute && (el.hasAttribute('data-lz') || el.hasAttribute('data-wa')))) el = el.parentNode;
-      if (!el || el === this || el.disabled) return;
+      while (el && el !== verlaufIn && !(el.getAttribute && (el.hasAttribute('data-lz') || el.hasAttribute('data-wa')))) el = el.parentNode;
+      if (!el || el === verlaufIn || el.disabled) return;
       if (el.hasAttribute('data-wa')) lzWidgetAktion(el); else lzAktion(el);
     });
-    $('verlauf-in').addEventListener('input', function (ev) {
+    verlaufIn.addEventListener('input', function (ev) {
       var t = ev.target;
       if (!t || !t.getAttribute) return;
       if (t.id === 'lz-eigen') { S.eigenesThema = t.value; var f = $('lz-fehler'); if (f) f.textContent = ''; return; }
       if (t.id === 'lz-datum') { S.planDatum = t.value; return; }
       if (t.hasAttribute('data-wl')) lzEingabe(t);
     });
-    $('verlauf-in').addEventListener('change', function (ev) {
+    verlaufIn.addEventListener('change', function (ev) {
       var t = ev.target;
       if (t && t.id === 'lz-datum') S.planDatum = t.value;
     });
-    $('verlauf-in').addEventListener('keydown', function (ev) {
+    verlaufIn.addEventListener('keydown', function (ev) {
       var t = ev.target;
       if (ev.key !== 'Enter' || !t || !t.getAttribute || ev.isComposing) return;
       if (t.id === 'lz-eigen') { ev.preventDefault(); return; }
@@ -1895,14 +1896,14 @@
       ev.preventDefault();
       lzEingabe(t);
       var box = t;
-      while (box && box !== this && !(box.getAttribute && box.hasAttribute('data-w'))) box = box.parentNode;
-      var knopf = box && box !== this ? box.querySelector('[data-wa="l-pruefen"],[data-wa="a-pruefen"]') : null;
+      while (box && box !== verlaufIn && !(box.getAttribute && box.hasAttribute('data-w'))) box = box.parentNode;
+      var knopf = box && box !== verlaufIn ? box.querySelector('[data-wa="l-pruefen"],[data-wa="a-pruefen"]') : null;
       if (knopf) lzWidgetAktion(knopf);
     });
-    $('blitz-inhalt').addEventListener('click', function (ev) {
+    blitzInhalt.addEventListener('click', function (ev) {
       var el = ev.target;
-      while (el && el !== this && !(el.getAttribute && el.hasAttribute('data-bz'))) el = el.parentNode;
-      if (!el || el === this || !lzBlitz) return;
+      while (el && el !== blitzInhalt && !(el.getAttribute && el.hasAttribute('data-bz'))) el = el.parentNode;
+      if (!el || el === blitzInhalt || !lzBlitz) return;
       var a = el.getAttribute('data-bz'), x = el.getAttribute('data-x');
       if (a === 'modus') { lzBlitz.modus = x; lzBlitz.reihe = 0; lzBlitzZeigen(); }
       else if (a === 'reihe') { lzBlitz.reihe = +x; lzBlitzZeigen(); }
@@ -2184,7 +2185,7 @@
     }
     var inhalt = '<span class="lz-ficon" aria-hidden="true">' + esc(LZ_FACH[fach].icon) + '</span>' +
       (klein ? '<span><b>' + esc(n.name) + '</b><span class="t">' + esc(n.text) + '</span></span>' : '<b>' + esc(n.name) + '</b><span class="t">' + esc(n.text) + '</span>');
-    return '<button type="button" class="lz-fach" data-fach="' + esc(fach) + '" aria-pressed="false" style="' + lzFarbe(fach) + '">' + inhalt + badge + '</button>';
+    return '<button type="button" class="lz-fach" data-fach="' + esc(fach) + '" style="' + lzFarbe(fach) + '">' + inhalt + badge + '</button>';
   }
   function lzStartseite(c, info) {
     var vorname = (S.nutzer && S.nutzer.vorname) || '';

@@ -1,5 +1,19 @@
 # KI-Coach – Originalbasis und korrigierte Arbeitsfassung
 
+## Änderung vom 20.12.2026: Lernzentrale für Schüler:innen
+
+Von Josef beauftragt (Rückmeldung der Kinder: «es ist ja einfach ein Chat»). Nur die Seite ändert sich; `Code.gs` und die Systemanweisungen bleiben unverändert, es braucht keine neue Apps-Script-Bereitstellung.
+
+- **Startseite** statt leerem Chat: Begrüssung mit Stufe, «Heute für dich» (Vorschlag aus Lernstand und letztem Fach), Fach-Kacheln je Stufe (Französisch ab 5. Klasse, NMG in der Primarschule, Biologie, Chemie und Physik ab Sek II), Schnellstart (Foto, Blitzrechnen, freie Frage).
+- **Fach-Seite**: Themen nach Lehrplan 21 und Stufe (3./4. Klasse, 5./6. Klasse, Sek 1–3, Mittelschule/BMS, Berufsschule), eigenes Thema, Übungen: Quiz, Karteikarten, Lückentext, Knobelaufgabe, «Erklär’s mir» mit Kontrollfragen, Lernplan bis zur Prüfung, Foto, Blitzrechnen.
+- **Interaktive Übungen**: Die KI liefert einen JSON-Block (```quiz, ```karten, ```luecken, ```aufgabe, ```plan); die Seite prüft und begrenzt die Daten, maskiert alle Texte und stellt sie interaktiv dar. Ungültige oder abgeschnittene Blöcke zeigen einen Hinweis mit «Nochmals kürzer erstellen».
+- **Auftrag nur für eine Anfrage**: Die Formatanweisung hängt nur an der ausgehenden Nachricht. Im Chat und in der Ablage steht nur die kurze Zeile, z. B. «🎯 Quiz: Brüche». Eigene Nachrichten wie «frag mich ab» erhalten einen kurzen Formathinweis, normale Fragen nicht.
+- **Anpassung an Schwächen**: Nach einer Übung lassen sich die Fehler mit dem Coach besprechen; die nächste Anfrage zum selben Thema nennt das letzte Ergebnis (einfacher beginnen unter 70 %, anspruchsvoller ab 85 %).
+- **Lernstand nur auf dem Gerät** (`lcCoach.v1.lernstand.<Hash des Codes>`): Ergebnisse, Lerntage, Rekorde und abgehakte Lernpläne, pro Code getrennt, beim «Abmelden und Kopie löschen» entfernt. Nichts davon geht an den Server, ausser die Person schickt es selbst («Fehler besprechen»).
+- **Blitzrechnen** läuft ohne KI und ohne Guthaben (Einmaleins inkl. 11er/12er, Teilen, Dezimalzahlen, Bruchteile, negative Zahlen, Prozent, Gleichungen, Potenzen je nach Stufe).
+- Lehrpersonen-Modus unverändert. Datenschutz- und Tipps-Text nachgeführt (Stand 20.12.2026).
+- Tests: `tests/lernzentrale.test.mjs` (Stufen, Auftrag pro Anfrage, Quiz, Karten, Lückentext, Knobelaufgabe, Lernplan, Maskierung, abgeschnittene Blöcke, Lernstand pro Code, Blitzrechnen ohne Serveranfrage).
+
 ## Änderung vom 2.12.2026: Projekte, dauerhafte Ablage, Verbrauch in Prozent
 
 Von Josef ausdrücklich gewünscht (Veröffentlichung erst nach seinem Ja):
