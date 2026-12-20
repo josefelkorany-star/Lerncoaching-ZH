@@ -68,7 +68,7 @@ test('A quiz is requested with a one-turn instruction, stored as a short line an
   const anfrage=chatCalls(h)[0].payload,letzte=anfrage.nachrichten.at(-1).text;
   assert.equal(anfrage.fach,'Mathematik');
   assert.match(letzte,/^🎯 Quiz: Negative Zahlen\n\n---\nAuftrag der Lernapp/);
-  assert.match(letzte,/Stufe: 1\. Sek A/);assert.match(letzte,/```quiz/);assert.match(letzte,/5 Fragen/);
+  assert.match(letzte,/Stufe: 1\. Sek A/);assert.match(letzte,/```quiz/);assert.match(letzte,/5 Fragen/);assert.match(letzte,/richtige Antwort immer an erster Stelle/);
   const chat=h.coach.aktuellerChat();
   assert.equal(chat.titel,'Quiz: Negative Zahlen');assert.equal(chat.nachrichten[0].text,'🎯 Quiz: Negative Zahlen');
   assert.ok(!JSON.stringify(JSON.parse(h.local.getItem(h.coach.chatKey()))).includes('Auftrag der Lernapp'),'Auftrag nie im Speicher');
@@ -82,10 +82,13 @@ test('A quiz is requested with a one-turn instruction, stored as a short line an
   assert.deepEqual([erg.f,erg.t,erg.a,erg.r,erg.n],['Mathematik','Negative Zahlen','quiz',2,3]);
   // Fehler besprechen: Antworten gehen mit, der Auftrag nur in der Anfrage
   klick(h,'[data-wa="fehler"]');await h.flush();
+  // Im Chat lesbar, an die KI nur Nummern (keine Übungstexte, die eine Sicherheitsmeldung auslösen könnten)
   const zweite=chatCalls(h)[1].payload.nachrichten.at(-1).text;
-  assert.match(zweite,/^🔍 Fehler besprechen: Negative Zahlen\nIch hatte 2 von 3 richtig\. Falsch waren:\n• «Erfundene Frage 2» – ich: «falsch 3», richtig: «richtig 2»/);
-  assert.match(zweite,/```aufgabe/);
-  assert.equal(h.coach.aktuellerChat().nachrichten[2].text.includes('```'),false);
+  assert.match(zweite,/^🔍 Fehler besprechen: Negative Zahlen\nIch hatte 2 von 3 richtig\. Falsch waren \(Nummern wie in deiner Liste «a», ab 1 gezählt\): Frage 2: meine Antwort Nr\. 1, richtig Nr\. 2\./);
+  assert.doesNotMatch(zweite,/Erfundene Frage 2|falsch 3/);assert.match(zweite,/```aufgabe/);
+  const gespeichert=h.coach.aktuellerChat().nachrichten[2].text;
+  assert.match(gespeichert,/^🔍 Fehler besprechen: Negative Zahlen\nIch hatte 2 von 3 richtig\. Falsch waren:\n• «Erfundene Frage 2» – ich: «falsch 3», richtig: «richtig 2»/);
+  assert.equal(gespeichert.includes('```'),false);assert.match(verlauf(h),/ich: «falsch 3»/);
   // Nochmals spielen setzt die Übung lokal zurück, ohne Serveranfrage
   const vorher=chatCalls(h).length;klick(h,'[data-wa="q-nochmal"]');assert.match(verlauf(h),/Frage 1 von 3/);assert.equal(chatCalls(h).length,vorher);
 });
@@ -105,6 +108,7 @@ test('Exercise content is always escaped; broken or truncated exercises fall bac
   const kurz=chatCalls(h)[2].payload.nachrichten.at(-1).text;
   assert.match(kurz,/^🎯 Quiz: .+ \(kürzer\)/);assert.match(kurz,/3 Fragen/);
   assert.equal($$(h,'.lz-kaputt').length,2,'ungültiges JSON mit Abschluss wird ebenfalls abgefangen');
+  assert.match($$(h,'.lz-kaputt')[1].textContent,/konnte nicht angezeigt werden/);assert.match($$(h,'.lz-kaputt')[1].textContent,/Nochmals erstellen/);
   h.document.getElementById('eingabe').value='Zeig Code';h.event(h.document.getElementById('composer'),'submit');await h.flush();
   assert.ok($(h,'#verlauf-in pre code'));
   const lp=harness({fetch:async(_u,opt)=>{const d=JSON.parse(opt.body);return reply({ok:true,anfrageId:d.anfrageId,antwort:block('quiz',QUIZ)});}});
@@ -193,7 +197,8 @@ test('«Heute für dich» picks a weak topic and the next request adapts its dif
   klick(h,'.lz-heute');await h.flush();
   const anfrage=chatCalls(h)[0].payload;
   assert.equal(anfrage.fach,'Deutsch');
-  assert.match(anfrage.nachrichten.at(-1).text,/Beim letzten Mal hatte ich bei diesem Thema 1 von 4 richtig\. Fang einfacher an/);
+  assert.match(anfrage.nachrichten.at(-1).text,/Dieses Thema fiel mir beim letzten Mal noch schwer\. Fang einfacher an/);
+  assert.doesNotMatch(anfrage.nachrichten.at(-1).text,/1 von 4/,'keine Punktzahl an den Server');
 });
 
 test('Blitzrechnen runs locally without any server request and keeps a personal record',async()=>{
@@ -230,6 +235,7 @@ test('Results stay per code on the device and are deleted with «Abmelden und Ko
 test('Privacy and tips texts describe the local results; the API address is unchanged',()=>{
   assert.match(workingHtml,/Stand: 20\. Dezember 2026/);
   assert.match(workingHtml,/Übungsergebnisse \(zum Beispiel «4 von 5 richtig»\): nur auf deinem Gerät/);
+  assert.match(workingHtml,/höchstens einen kurzen Hinweis wie «einfacher anfangen» mit/);
   assert.match(workingHtml,/Auf deinem Gerät liegen nur eine Kopie der Chattexte und deine Übungsergebnisse/);
   assert.match(workingHtml,/Blitzrechnen läuft ganz ohne KI/);
   assert.match(workingHtml,/API_URL: 'https:\/\/script\.google\.com\/macros\/s\/AKfycbzRvUzoLAwWCO9ZO2shz78o599LLZqpXctwPD95GIiuv6sg6yFcYFjui27mOJvxSg20\/exec'/);
@@ -240,4 +246,66 @@ test('Exercises are also recognised in a json block or without a line break afte
   await h.login('LCAB12CD34');
   await h.send('Erfundene erste Frage');assert.match(verlauf(h),/Eine Zeile/);assert.equal($$(h,'.lz-opt').length,2);
   await h.send('Erfundene zweite Frage');assert.ok($(h,'.lz-karte'));assert.match(verlauf(h),/Als JSON/);
+});
+
+test('Level labels such as «8. Klasse», «1. Gymi», «2. Oberstufe» or «Gymivorbereitung» get fitting topics',async()=>{
+  for(const [stufe,thema,franz] of [['8. Klasse','Potenzen',true],['1. Gymi','Potenzen',true],['2. Oberstufe','Potenzen',true],['6. Klasse Gymivorbereitung','Brüche',true],['3. Klasse Gymnasium','Vektoren',true],['4. Klasse','Einmaleins',false]]){
+    const h=verbunden({stufe});await h.login('LCAB12CD34');
+    assert.equal(!!$(h,'.lz-fach[data-fach="Französisch"]'),franz,stufe);
+    klick(h,'.lz-fach[data-fach="Mathematik"]');assert.match(verlauf(h),new RegExp(thema),stufe);
+  }
+});
+
+test('Answer checks: several solutions, punctuation gaps, umlauts in German, single numbers in puzzle answers',async()=>{
+  const deutsch={titel:'Erfundene Zeichen',saetze:[{t:'Er kam___ sah und siegte.',l:[',']},{t:'___ Haus ist alt.',l:['Das','das']},{t:'Der ___ (Bär) brummt.',l:['Bär']}]};
+  const nurZeichen={titel:'Nur Zeichen',saetze:[{t:'Ja___ ich komme.',l:[',']},{t:'Komm her___',l:['!']}]};
+  const aufgabe={titel:'Erfundene Murmeln',aufgabe:'Erfundene Aufgabe',tipps:['Tipp'],loesung:'Weg',antwort:'16 Murmeln'};
+  const h=verbunden({antworten:[block('luecken',deutsch),block('luecken',nurZeichen),block('aufgabe',aufgabe)]});await h.login('LCAB12CD34');
+  klick(h,'.lz-fach[data-fach="Deutsch"]');klick(h,'.lz-art[data-x="luecken"]');await h.flush();
+  let felder=$$(h,'.lz-lu');tippe(h,felder[0],',');tippe(h,felder[1],'das');tippe(h,felder[2],'Bar');klick(h,'[data-wa="l-pruefen"]');
+  felder=$$(h,'.lz-lu');assert.ok(felder[0].className.includes(' ok'));assert.ok(felder[1].className.includes(' ok'));assert.ok(felder[2].className.includes(' nein'),'Umlaut zählt im Deutschen');
+  h.document.getElementById('btn-neu').click();klick(h,'.lz-fach[data-fach="Deutsch"]');klick(h,'.lz-art[data-x="luecken"]');await h.flush();
+  felder=$$(h,'.lz-lu');tippe(h,felder[0],',');tippe(h,felder[1],'!');klick(h,'[data-wa="l-pruefen"]');assert.match(verlauf(h),/2 von 2 richtig/);
+  h.document.getElementById('btn-neu').click();klick(h,'.lz-fach[data-fach="Mathematik"]');klick(h,'.lz-art[data-x="aufgabe"]');await h.flush();
+  const feld=$(h,'.lz-antwort input');assert.equal(feld.getAttribute('autocapitalize'),'off');assert.equal(feld.getAttribute('spellcheck'),'false');
+  tippe(h,feld,'16');klick(h,'[data-wa="a-pruefen"]');assert.ok($(h,'.lz-rueck.ok'),'Zahl ohne Einheit');
+});
+
+test('Quiz answers may come with the correct one first; the page mixes them and also accepts letters as index',async()=>{
+  const ohneR={titel:'Erste richtig',fragen:[{f:'F1',a:['richtig A','falsch B','falsch C','falsch D']},{f:'F2',a:['richtig E','falsch F','falsch G','falsch H']},{f:'F3',a:['richtig I','falsch J','falsch K','falsch L']},{f:'F4',a:['falsch M','richtig N','falsch O'],r:'B'}]};
+  const h=verbunden({antworten:[block('quiz',ohneR)]});await h.login('LCAB12CD34');
+  await h.send('Mach mir ein Quiz');
+  const erste=[];
+  for(let k=0;k<4;k++){
+    const opts=$$(h,'.lz-opt');erste.push(opts[0].getAttribute('data-x'));
+    klick(h,k===3?'[data-wa="q-wahl"][data-x="1"]':'[data-wa="q-wahl"][data-x="0"]');assert.ok($(h,'.lz-rueck.ok'),'Frage '+(k+1));klick(h,'[data-wa="q-weiter"]');
+  }
+  assert.ok(erste.some(x=>x!=='0'),'die richtige Antwort steht nicht immer oben');
+  assert.match(verlauf(h),/4 von 4 richtig/);
+});
+
+test('Complete but slightly broken JSON is repaired: raw line breaks and text after the object',async()=>{
+  const roh='Hier:\n```aufgabe\n{"titel":"Mit Umbruch","aufgabe":"Zeile eins\nZeile zwei","tipps":["T"],"loesung":"A\nB","antwort":"2"}\nViel Erfolg!\n```';
+  const h=verbunden({antworten:[roh]});await h.login('LCAB12CD34');
+  await h.send('Gib mir eine Übung');
+  assert.equal(!!$(h,'.lz-kaputt'),false);assert.match($(h,'.lz-aufgabe').textContent,/Zeile eins\nZeile zwei/);
+});
+
+test('Format hint triggers on practice wishes only, not on «Rüben», «drüben» or «ich frag mich»',async()=>{
+  const h=verbunden();await h.login('LCAB12CD34');
+  for(const t of ['Wie viele Rüben braucht ein Hase?','Was ist da drüben los?','Ich frag mich, warum der Himmel blau ist.'])await h.send(t);
+  for(const t of ['Frag mich die Wörter ab','Ich will Brüche üben','Gib mir ein Übungsblatt'])await h.send(t);
+  const texte=chatCalls(h).map(c=>c.payload.nachrichten.at(-1).text);
+  assert.deepEqual(texte.map(t=>t.includes('Hinweis der Lernapp')),[false,false,false,true,true,true]);
+});
+
+test('Blitzrechnen accepts a trailing comma; its announcements are cleared at logout; teacher announcements stay raw',async()=>{
+  const h=verbunden({stufe:'5. Klasse'});await h.login('LCAB12CD34');
+  klick(h,'[data-lz="blitz"]');klick(h,'[data-bz="modus"][data-x="einmaleins"]');klick(h,'[data-bz="reihe"][data-x="5"]');klick(h,'[data-bz="start"]');
+  const [a,b]=$(h,'#blitz-aufgabe').textContent.replace(' =','').split(' · ').map(Number);
+  for(const z of String(a*b))klick(h,`[data-bz="taste"][data-x="${z}"]`);klick(h,'[data-bz="taste"][data-x=","]');klick(h,'[data-bz="taste"][data-x="ok"]');
+  assert.match($(h,'#blitz-inhalt').textContent,/✅ 1/);assert.equal(h.document.getElementById('blitz-ansage').textContent,'Richtig.');
+  h.coach.abmelden(false);assert.equal(h.document.getElementById('blitz-ansage').textContent,'');
+  const lp=verbunden({rolle:'Lehrperson',antworten:[block('quiz',QUIZ)]});await lp.login('LCAB12CD34');await lp.send('Erfundene Lehrfrage');
+  assert.match(lp.document.getElementById('ansage').textContent,/```quiz/);
 });

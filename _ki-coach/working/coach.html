@@ -217,48 +217,50 @@
   .lz-hero h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.5rem;line-height:1;margin:0 0 .45rem;position:relative;z-index:1;}
   .lz-hero h2 .unter{color:var(--teal);display:block;}
   .lz-hero p{color:#33475F;font-size:.95rem;margin:0;position:relative;z-index:1;}
-  .lz-stats{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;position:relative;z-index:1;}
-  .lz-stat{display:inline-flex;align-items:center;gap:.3rem;background:#fff;border:1px solid var(--border);border-radius:99px;padding:.28rem .7rem;font-size:.8rem;font-weight:600;color:var(--navy);}
+  .lz-stats{display:flex;flex-wrap:wrap;margin:.8rem 0 -.4rem;position:relative;z-index:1;}
+  .lz-stat{display:inline-flex;align-items:center;margin:0 .4rem .4rem 0;background:#fff;border:1px solid var(--border);border-radius:99px;padding:.28rem .7rem;font-size:.8rem;font-weight:600;color:var(--navy);}
   .lz-stufe{display:inline-block;background:var(--navy);color:#fff;border-radius:99px;padding:.2rem .65rem;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.04em;line-height:1.3;margin-left:.5rem;vertical-align:middle;white-space:nowrap;}
-  .lz-heute{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;border-radius:18px;padding:1rem 1.1rem;background:linear-gradient(120deg,#0B2244 0%,#12386B 100%);color:#fff;box-shadow:0 12px 30px rgba(11,34,68,0.22);margin-bottom:.4rem;transition:transform .15s,box-shadow .15s;}
+  .lz-heute{display:flex;align-items:center;width:100%;text-align:left;border-radius:18px;padding:1rem 1.1rem;background:linear-gradient(120deg,#0B2244 0%,#12386B 100%);color:#fff;box-shadow:0 12px 30px rgba(11,34,68,0.22);margin-bottom:.4rem;transition:transform .15s,box-shadow .15s;}
   .lz-heute:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(11,34,68,0.28);}
-  .lz-heute-icon{flex:0 0 auto;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:1.7rem;}
+  .lz-heute-icon{flex:0 0 auto;margin-right:1rem;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:1.7rem;}
   .lz-heute-text{flex:1 1 auto;min-width:0;}
   .lz-heute small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8FE3C5;}
   .lz-heute b{display:block;font-size:1.08rem;margin:.1rem 0;}
   .lz-heute em{display:block;font-style:normal;font-size:.84rem;color:#C9D6E6;}
-  .lz-los{flex:0 0 auto;background:var(--teal);color:#fff;border-radius:12px;padding:.55rem .9rem;font-weight:700;font-size:.9rem;white-space:nowrap;}
-  .lz-faecher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
-  .lz-fach{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;min-height:118px;padding:.9rem .9rem .8rem;border-radius:18px;text-align:left;background:linear-gradient(150deg,var(--c1) 0%,var(--c2) 60%,#fff 100%);border:1px solid var(--c3);color:var(--navy);transition:transform .15s,box-shadow .15s,border-color .15s;}
+  .lz-los{flex:0 0 auto;margin-left:1rem;background:var(--teal);color:#fff;border-radius:12px;padding:.55rem .9rem;font-weight:700;font-size:.9rem;white-space:nowrap;}
+  .lz-faecher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.65rem;gap:.65rem;}
+  .lz-fach{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:118px;padding:.9rem .9rem .8rem;border-radius:18px;text-align:left;background:linear-gradient(150deg,var(--c1) 0%,var(--c2) 60%,#fff 100%);border:1px solid var(--c3);color:var(--navy);transition:transform .15s,box-shadow .15s,border-color .15s;}
   .lz-fach:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,34,68,0.12);border-color:var(--c);}
   .lz-ficon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;font-weight:700;font-size:1.25rem;margin-bottom:.45rem;box-shadow:0 6px 14px var(--c3);}
   .lz-fach b{font-size:1.02rem;}
   .lz-fach span.t{font-size:.78rem;color:var(--muted);line-height:1.35;}
   .lz-fach .lz-badge{position:absolute;top:.6rem;right:.6rem;}
   .lz-faecher.klein{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.65rem;}
-  .lz-faecher.klein .lz-fach{min-height:0;flex-direction:row;align-items:center;gap:.65rem;padding:.6rem .7rem;}
-  .lz-faecher.klein .lz-ficon{width:36px;height:36px;font-size:1rem;margin:0;border-radius:11px;flex:0 0 auto;}
+  .lz-faecher.klein .lz-fach{min-height:0;flex-direction:row;align-items:center;padding:.6rem .7rem;}
+  .lz-faecher.klein .lz-ficon{width:36px;height:36px;font-size:1rem;margin:0 .65rem 0 0;border-radius:11px;flex:0 0 auto;}
   .lz-faecher.klein .lz-fach b{font-size:.9rem;display:block;line-height:1.25;}
   .lz-faecher.klein .lz-fach span.t{display:none;}
   .lz-badge{display:inline-block;border-radius:99px;padding:.08rem .45rem;font-size:.68rem;font-weight:700;background:#fff;border:1px solid var(--border);color:var(--muted);white-space:nowrap;}
   .lz-badge.warn{background:#FFF1E6;border-color:#F5C9A3;color:#9A4A00;}
   .lz-badge.gut{background:var(--teal-light);border-color:rgba(29,158,117,0.3);color:var(--teal-mid);}
-  .lz-schnell{display:flex;flex-wrap:wrap;gap:.5rem;}
-  .lz-schnell button{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-weight:600;font-size:.88rem;color:var(--navy);}
+  .lz-schnell{display:flex;flex-wrap:wrap;margin-bottom:-.5rem;}
+  .lz-schnell button{display:inline-flex;align-items:center;margin:0 .5rem .5rem 0;padding:.55rem .9rem;border-radius:12px;border:1.5px solid var(--border);background:#fff;font-weight:600;font-size:.88rem;color:var(--navy);}
   .lz-schnell button:hover{border-color:var(--teal);}
+  .lz-schnell .lz-badge{margin-left:.4rem;}
   .lz-zurueck{font-weight:700;font-size:.88rem;color:var(--teal-mid);padding:.3rem 0;margin-bottom:.4rem;}
-  .lz-fachkopf{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border-radius:20px;background:linear-gradient(140deg,var(--c1) 0%,var(--c2) 70%,#fff 100%);border:1px solid var(--c3);margin-bottom:.4rem;}
-  .lz-fachkopf .lz-ficon{width:56px;height:56px;font-size:1.5rem;margin:0;flex:0 0 auto;}
+  .lz-fachkopf{display:flex;align-items:center;padding:1rem 1.1rem;border-radius:20px;background:linear-gradient(140deg,var(--c1) 0%,var(--c2) 70%,#fff 100%);border:1px solid var(--c3);margin-bottom:.4rem;}
+  .lz-fachkopf .lz-ficon{width:56px;height:56px;font-size:1.5rem;margin:0 .9rem 0 0;flex:0 0 auto;}
   .lz-fachkopf h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.2rem;line-height:1;margin:0;}
   .lz-fachkopf p{margin:.15rem 0 0;color:#33475F;font-size:.88rem;}
-  .lz-themen{display:flex;flex-wrap:wrap;gap:.45rem;}
-  .lz-themen .chip{margin:0;display:inline-flex;align-items:center;gap:.35rem;}
+  .lz-themen{display:flex;flex-wrap:wrap;margin-bottom:-.45rem;}
+  .lz-themen .chip{margin:0 .45rem .45rem 0;display:inline-flex;align-items:center;}
+  .lz-themen .chip .lz-badge{margin-left:.35rem;}
   .lz-themen .chip.an{background:var(--c,var(--navy));border-color:var(--c,var(--navy));}
   .lz-themen .chip.an .lz-badge{background:rgba(255,255,255,0.9);}
-  .lz-eigen{display:flex;gap:.5rem;margin-top:.6rem;}
+  .lz-eigen{display:flex;margin-top:.6rem;}
   .lz-eigen input{flex:1 1 auto;min-width:0;}
-  .lz-arten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;}
-  .lz-art{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;padding:.85rem .9rem;border-radius:16px;border:1px solid var(--border);background:#fff;text-align:left;color:var(--navy);box-shadow:0 4px 14px rgba(11,34,68,0.05);transition:transform .15s,box-shadow .15s,border-color .15s;}
+  .lz-arten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:.6rem;gap:.6rem;}
+  .lz-art{display:flex;flex-direction:column;align-items:flex-start;padding:.85rem .9rem;border-radius:16px;border:1px solid var(--border);background:#fff;text-align:left;color:var(--navy);box-shadow:0 4px 14px rgba(11,34,68,0.05);transition:transform .15s,box-shadow .15s,border-color .15s;}
   .lz-art:hover{transform:translateY(-2px);border-color:var(--c,var(--teal));box-shadow:0 10px 22px rgba(11,34,68,0.1);}
   .lz-art .i{font-size:1.55rem;line-height:1;margin-bottom:.3rem;}
   .lz-art b{font-size:.95rem;}
@@ -267,7 +269,8 @@
   .lz-art[disabled]{opacity:.55;cursor:default;transform:none;}
   .lz-plan-form{margin-top:.7rem;padding:.9rem 1rem;border-radius:14px;background:var(--gelb-bg);border:1px solid #F1DFA9;}
   .lz-plan-form label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.35rem;}
-  .lz-plan-form .zeile{display:flex;gap:.5rem;flex-wrap:wrap;}
+  .lz-plan-form .zeile{display:flex;flex-wrap:wrap;margin-bottom:-.5rem;}
+  .lz-plan-form .zeile > *{margin:0 .5rem .5rem 0;}
   .lz-plan-form input{flex:1 1 160px;min-width:0;}
   .lz-fehler{color:var(--rot);font-size:.85rem;font-weight:600;margin-top:.5rem;}
   .lz-unten{margin-top:1rem;font-size:.85rem;color:var(--muted);}
@@ -277,18 +280,18 @@
   /* Interaktive Übungen */
   .lz-w{display:block;width:100%;margin:.5rem 0 0;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 8px 24px rgba(11,34,68,0.08);overflow:hidden;text-align:left;}
   .msg-ai .lz-w + .bubble{margin-top:.5rem;}
-  .lz-w-kopf{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;border-bottom:1px solid var(--border);background:linear-gradient(120deg,var(--c1,#E1F5EE),#fff 80%);}
-  .lz-w-kopf .i{font-size:1.3rem;}
+  .lz-w-kopf{display:flex;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--border);background:linear-gradient(120deg,var(--c1,#E1F5EE),#fff 80%);}
+  .lz-w-kopf .i{font-size:1.3rem;margin-right:.6rem;}
   .lz-w-kopf b{font-size:.98rem;flex:1 1 auto;min-width:0;}
-  .lz-w-kopf small{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+  .lz-w-kopf small{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;margin-left:.6rem;}
   .lz-w-inhalt{padding:1rem;}
   .lz-fort{height:6px;background:#E3E9F0;}
   .lz-fort span{display:block;height:100%;background:var(--c,var(--teal));transition:width .3s;}
   .lz-frage{font-size:1.05rem;font-weight:600;margin:0 0 .8rem;line-height:1.5;}
   .lz-nr{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;}
-  .lz-opt{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.65rem .8rem;margin-bottom:.5rem;border-radius:12px;border:1.5px solid rgba(11,34,68,0.14);background:#fff;font-size:.95rem;color:var(--navy);transition:border-color .15s,background .15s;}
+  .lz-opt{display:flex;align-items:center;width:100%;text-align:left;padding:.65rem .8rem;margin-bottom:.5rem;border-radius:12px;border:1.5px solid rgba(11,34,68,0.14);background:#fff;font-size:.95rem;color:var(--navy);transition:border-color .15s,background .15s;}
   .lz-opt:hover{border-color:var(--teal);}
-  .lz-opt .bst{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--bg);font-weight:700;font-size:.85rem;}
+  .lz-opt .bst{flex:0 0 auto;margin-right:.7rem;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--bg);font-weight:700;font-size:.85rem;}
   .lz-opt.richtig{border-color:var(--teal);background:#E7F7EF;}
   .lz-opt.richtig .bst{background:var(--teal);color:#fff;}
   .lz-opt.falsch{border-color:var(--rot);background:var(--rot-bg);}
@@ -298,8 +301,9 @@
   .lz-rueck{border-radius:12px;padding:.7rem .85rem;font-size:.92rem;margin:.3rem 0 .8rem;}
   .lz-rueck.ok{background:#E7F7EF;color:#0B5A45;}
   .lz-rueck.nein{background:var(--rot-bg);color:#8C1D13;}
-  .lz-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem;}
-  .lz-k{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:42px;padding:.5rem .95rem;border-radius:11px;font-weight:700;font-size:.9rem;background:var(--teal);color:#fff;}
+  .lz-knoepfe{display:flex;flex-wrap:wrap;margin-top:.4rem;}
+  .lz-knoepfe > *{margin:0 .5rem .5rem 0;}
+  .lz-k{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:.5rem .95rem;border-radius:11px;font-weight:700;font-size:.9rem;background:var(--teal);color:#fff;}
   .lz-k:hover{background:var(--teal-mid);}
   .lz-k.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--border);}
   .lz-k.ghost:hover{border-color:var(--teal);color:var(--teal-mid);}
@@ -310,10 +314,16 @@
   .lz-ende h3{font-size:1.15rem;margin:0 0 .25rem;}
   .lz-ende p{color:var(--muted);font-size:.9rem;margin:0 0 .6rem;}
   .lz-ende .lz-knoepfe{justify-content:center;}
+  .lz-knoepfe.mitte{justify-content:center;}
+  .lz-ende .lz-knoepfe > *,.lz-knoepfe.mitte > *{margin:0 .25rem .5rem;}
   @keyframes lz-pop{0%{transform:scale(.7);opacity:0;}70%{transform:scale(1.06);}100%{transform:scale(1);opacity:1;}}
   .lz-karte-box{perspective:1000px;margin:.2rem 0 .8rem;}
   .lz-karte{position:relative;display:block;width:100%;height:190px;border:0;background:none;padding:0;transform-style:preserve-3d;transition:transform .45s;}
   .lz-karte.gedreht{transform:rotateY(180deg);}
+  .lz-karte.lang{height:250px;}
+  .lz-karte.lang .lz-seite{font-size:1.05rem;}
+  .lz-karte.sehrlang{height:330px;}
+  .lz-karte.sehrlang .lz-seite{font-size:.95rem;font-weight:600;}
   .lz-seite{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.3rem;font-weight:700;text-align:center;line-height:1.35;overflow:auto;}
   .lz-seite small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.5rem;opacity:.7;}
   .lz-seite.vorne{background:linear-gradient(140deg,var(--c1,#E1F5EE),#fff);border:1.5px solid var(--c3,rgba(29,158,117,0.3));color:var(--navy);}
@@ -326,24 +336,25 @@
   .lz-lu.ok{background:#E7F7EF;border-bottom-color:var(--teal);color:#0B5A45;}
   .lz-lu.nein{background:var(--rot-bg);border-bottom-color:var(--rot);color:#8C1D13;}
   .lz-loes{display:inline-block;font-size:.85rem;font-weight:600;color:var(--teal-mid);margin-left:.3rem;}
-  .lz-tippk{font-size:.8rem;font-weight:700;color:var(--muted);text-decoration:underline;margin-left:.35rem;}
+  .lz-tippk{display:inline-block;min-height:34px;padding:.35rem .55rem;font-size:.82rem;font-weight:700;color:var(--muted);text-decoration:underline;margin-left:.2rem;border-radius:8px;}
+  .lz-tippk:hover{background:var(--bg);color:var(--teal-mid);}
   .lz-tipp{display:block;background:var(--gelb-bg);color:var(--gelb);border-radius:10px;padding:.45rem .7rem;font-size:.88rem;line-height:1.5;margin:.35rem 0 0;}
   .lz-aufgabe{background:var(--bg);border-radius:14px;padding:.9rem 1rem;font-size:1rem;line-height:1.6;margin-bottom:.8rem;white-space:pre-wrap;}
-  .lz-antwort{display:flex;gap:.5rem;margin:.3rem 0 .6rem;}
-  .lz-antwort input{flex:1 1 auto;min-width:0;}
+  .lz-antwort{display:flex;margin:.3rem 0 .6rem;}
+  .lz-antwort input{flex:1 1 auto;min-width:0;margin-right:.5rem;}
   .lz-loesung{background:var(--teal-light);border-radius:12px;padding:.8rem .95rem;font-size:.95rem;margin-top:.6rem;white-space:pre-wrap;}
   .lz-tag{margin-bottom:.8rem;}
   .lz-tag h4{font-size:.9rem;margin:0 0 .35rem;color:var(--teal-mid);}
-  .lz-check{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:left;padding:.5rem .6rem;border-radius:10px;font-size:.93rem;color:var(--navy);}
+  .lz-check{display:flex;align-items:flex-start;width:100%;text-align:left;padding:.5rem .6rem;border-radius:10px;font-size:.93rem;color:var(--navy);}
   .lz-check:hover{background:var(--bg);}
-  .lz-check .box{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:2px solid rgba(11,34,68,0.25);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;margin-top:.1rem;}
+  .lz-check .box{flex:0 0 auto;margin-right:.6rem;width:22px;height:22px;border-radius:7px;border:2px solid rgba(11,34,68,0.25);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;margin-top:.1rem;}
   .lz-check.an .box{background:var(--teal);border-color:var(--teal);}
   .lz-check.an span.t{text-decoration:line-through;color:var(--muted);}
   .lz-kaputt{background:var(--gelb-bg);color:var(--gelb);border-radius:14px;padding:.8rem 1rem;font-size:.9rem;margin-top:.5rem;}
   /* Blitzrechnen (läuft ohne KI) */
   .lz-blitz-box{max-width:460px;}
-  .lz-blitz-modi{display:flex;flex-wrap:wrap;gap:.45rem;margin:.3rem 0 1rem;}
-  .lz-blitz-modi .chip{margin:0;}
+  .lz-blitz-modi{display:flex;flex-wrap:wrap;margin:.3rem 0 .55rem;}
+  .lz-blitz-modi .chip{margin:0 .45rem .45rem 0;}
   .lz-blitz-kopf{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem;margin-bottom:.4rem;}
   .lz-blitz-zeit{height:8px;border-radius:99px;background:#E3E9F0;overflow:hidden;margin-bottom:1rem;}
   .lz-blitz-zeit span{display:block;height:100%;background:linear-gradient(90deg,#E0A21B,var(--teal));transition:width .25s linear;}
@@ -352,7 +363,7 @@
   .lz-blitz-eingabe.ok{border-color:var(--teal);background:#E7F7EF;}
   .lz-blitz-eingabe.nein{border-color:var(--rot);background:var(--rot-bg);animation:lz-wackeln .3s;}
   @keyframes lz-wackeln{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
-  .lz-tasten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;}
+  .lz-tasten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:.45rem;gap:.45rem;}
   .lz-tasten button{min-height:52px;border-radius:12px;background:#fff;border:1.5px solid var(--border);font-size:1.25rem;font-weight:700;color:var(--navy);}
   .lz-tasten button:hover{border-color:var(--teal);}
   .lz-tasten button.ok{background:var(--teal);border-color:var(--teal);color:#fff;font-size:1rem;}
@@ -367,13 +378,22 @@
     .lz-hero h2{font-size:2.1rem;}
     .lz-heute{flex-wrap:wrap;}
     .lz-heute-text{flex:1 1 calc(100% - 74px);}
-    .lz-los{width:100%;text-align:center;}
+    .lz-los{width:100%;text-align:center;margin:.8rem 0 0;}
     .lz-fach{min-height:108px;}
     .lz-karte{height:170px;}
   }
   @media (max-width:360px){
     .lz-faecher.klein{grid-template-columns:1fr;}
-    .meter-bar{width:60px;}
+    .meter .meter-bar{width:60px;}
+  }
+  /* Blitzrechnen auf kleinen Handys: Tasten bleiben im Bild */
+  @media (max-height:720px){
+    .lz-blitz-box{margin:.3rem auto;padding:1.1rem 1rem .9rem;}
+    .lz-blitz-box h2{font-size:1.6rem;margin-bottom:.5rem;}
+    .lz-blitz-aufgabe{font-size:2.5rem;margin:.1rem 0 .35rem;}
+    .lz-blitz-eingabe{min-height:46px;line-height:42px;font-size:1.5rem;margin-bottom:.5rem;}
+    .lz-tasten button{min-height:44px;}
+    .lz-blitz-zeit{margin-bottom:.6rem;}
   }
   @media (prefers-reduced-motion:reduce){
     .lz-karte,.lz-fach,.lz-art,.lz-heute,.lz-fort span{transition:none;}
@@ -557,7 +577,7 @@
       <li>Bei Lerncoaching ZH hinterlegt: Name, Rolle, Stufe und persönlicher Code.</li>
       <li>Was du in der App eingibst: Nachrichten, Fotos und PDFs, das gewählte Fach und deine Projekte, dazu die Antworten der KI.</li>
       <li>Nutzungsdaten: Zeitpunkt, Anzahl Nachrichten und Verbrauch für die Limits.</li>
-      <li>Übungsergebnisse (zum Beispiel «4 von 5 richtig»): nur auf deinem Gerät, damit die Startseite zeigen kann, was du schon kannst. Sie gehen nicht an den Server, ausser du schickst sie selbst, zum Beispiel mit «Fehler besprechen».</li>
+      <li>Übungsergebnisse (zum Beispiel «4 von 5 richtig»): nur auf deinem Gerät, damit die Startseite zeigen kann, was du schon kannst. Für die nächste Übung zum gleichen Thema schickt die App höchstens einen kurzen Hinweis wie «einfacher anfangen» mit. Deine Antworten aus einer Übung gehen nur an den Server, wenn du «Fehler besprechen» wählst.</li>
     </ul>
     <h3>Wofür wir sie verwenden</h3>
     <ul>
@@ -759,7 +779,7 @@
     var alt = offeneAnfragen.slice(); offeneAnfragen = [];
     alt.forEach(function (abbrechen) { abbrechen(); });
     S.letzteAnfrage = null; S.meldenIdx = -1; S.meldeKontext = null; S.laeuft = false;
-    S.widgets = {}; lzReg = Object.create(null); lzBlitz = null; $('blitz-inhalt').innerHTML = '';
+    S.widgets = {}; lzReg = Object.create(null); lzBlitz = null; $('blitz-inhalt').innerHTML = ''; $('blitz-ansage').textContent = '';
     chatAnhaenge = Object.create(null);
     renderAnhangKontext(null);
     $('eingabe').value = ''; passeHoeheAn();
@@ -1237,6 +1257,7 @@
     c.geaendert = Date.now();
     var verlauf = verlaufFuerServer(c);
     // Der Auftrag an die KI gilt nur für diese Anfrage. Im Chat bleibt die kurze Zeile.
+    if (auftrag && auftrag.sendeText && verlauf.length) verlauf[verlauf.length - 1].text = auftrag.sendeText;
     var zusatz = auftrag ? (auftrag.anweisung || '') : (istLp() ? '' : lzFormatHinweis(text));
     if (zusatz && verlauf.length) verlauf[verlauf.length - 1].text += zusatz;
     var anfrage = { aktion: 'chat', anfrageId: nachricht.anfrageId, code: S.code, fach: c.fach, nachrichten: verlauf };
@@ -1268,7 +1289,7 @@
       if (d && d.ok) {
         if (d.anfrageId !== anfrage.anfrageId) { renderChat(); zeigeHinweis('Die Antwort konnte dieser Anfrage nicht zugeordnet werden. Bitte nochmals versuchen.', '', true); return; }
         c.nachrichten.push({ rolle: 'assistant', text: d.antwort, zeit: Date.now(), gekuerzt: !!d.abgeschnitten });
-        $('ansage').textContent = 'Antwort vom KI-Coach: ' + lzAnsage(d.antwort);
+        $('ansage').textContent = 'Antwort vom KI-Coach: ' + (istLp() ? String(d.antwort || '').slice(0, 300) : lzAnsage(d.antwort));
         c.geaendert = Date.now();
         S.letzteAnfrage = null;
         if (d.verbrauch) { S.verbrauch = d.verbrauch; speichereSitzung(); renderMeter(); }
@@ -1841,7 +1862,7 @@
           renderChat();
           if (!istLp()) {
             if (c.fach === 'Allgemein') { try { $('eingabe').focus(); } catch (e) {} }
-            else $('verlauf').scrollTop = 0;
+            else { $('verlauf').scrollTop = 0; var zurueck = document.querySelector('#verlauf-in [data-lz="home"]'); if (zurueck) { try { zurueck.focus(); } catch (e) {} } }
           }
         }
         return;
@@ -1905,11 +1926,11 @@
       while (el && el !== blitzInhalt && !(el.getAttribute && el.hasAttribute('data-bz'))) el = el.parentNode;
       if (!el || el === blitzInhalt || !lzBlitz) return;
       var a = el.getAttribute('data-bz'), x = el.getAttribute('data-x');
-      if (a === 'modus') { lzBlitz.modus = x; lzBlitz.reihe = 0; lzBlitzZeigen(); }
-      else if (a === 'reihe') { lzBlitz.reihe = +x; lzBlitzZeigen(); }
+      if (a === 'modus') { lzBlitz.modus = x; lzBlitz.reihe = 0; lzBlitzZeigen({ bz: 'modus', x: x }); }
+      else if (a === 'reihe') { lzBlitz.reihe = +x; lzBlitzZeigen({ bz: 'reihe', x: x }); }
       else if (a === 'start') lzBlitzStart();
-      else if (a === 'wahl') { lzBlitz.status = 'wahl'; lzBlitzZeigen(); }
-      else if (a === 'taste') lzBlitzTaste(x);
+      else if (a === 'wahl') { lzBlitz.status = 'wahl'; lzBlitzZeigen({ bz: 'modus', x: lzBlitz.modus }); }
+      else if (a === 'taste') lzBlitzTaste(x, x);
     });
     document.addEventListener('keydown', function (ev) {
       if (!lzBlitz || lzBlitz.status !== 'laeuft' || $('m-blitz').hidden || ev.ctrlKey || ev.metaKey || ev.altKey) return;
@@ -2046,17 +2067,19 @@
   var LZ_STUFEN_FOLGE = { p4: ['p4', 'p56', 's1'], p56: ['p56', 'p4', 's1'], s1: ['s1', 's2', 'p56'], s2: ['s2', 's1', 's3'], s3: ['s3', 's2', 's1'], sek2: ['sek2', 's3', 'lehre'], lehre: ['lehre', 'sek2', 's3'], '': ['s1', 'p56', 's2'] };
 
   var LZ_MUSTER = {
-    quiz: '{"titel":"…","fragen":[{"f":"Frage","a":["Antwort 1","Antwort 2","Antwort 3","Antwort 4"],"r":0,"e":"kurze Erklärung"}]}',
+    quiz: '{"titel":"…","fragen":[{"f":"Frage","a":["richtige Antwort","falsche Antwort","falsche Antwort","falsche Antwort"],"e":"kurze Erklärung"}]}',
     karten: '{"titel":"…","karten":[{"v":"Vorderseite","h":"Rückseite"}]}',
     luecken: '{"titel":"…","saetze":[{"t":"Satz mit ___ als Lücke","l":["Lösung","andere richtige Schreibweise"],"tipp":"kurzer Tipp"}]}',
-    aufgabe: '{"titel":"…","aufgabe":"Aufgabentext","tipps":["Tipp 1","Tipp 2"],"loesung":"Lösungsweg Schritt für Schritt","antwort":"kurzes Endergebnis"}',
+    aufgabe: '{"titel":"…","aufgabe":"Aufgabentext","tipps":["Tipp 1","Tipp 2"],"loesung":"Lösungsweg Schritt für Schritt","antwort":"Endergebnis"}',
     plan: '{"titel":"…","tage":[{"tag":"Mo 21.12.","aufgaben":["Aufgabe 1","Aufgabe 2"]}]}'
   };
   // Nur wenn jemand in einer eigenen Nachricht üben oder abgefragt werden möchte.
-  var LZ_FORMATE = '\n\n---\nHinweis der Lernapp: Möchte die Person üben, abgefragt oder getestet werden, kannst du statt einer Liste genau einen interaktiven Block mit gültigem JSON ausgeben (nur gerade Anführungszeichen " als JSON-Zeichen). Mögliche Formate:\n' +
+  var LZ_FORMATE = '\n\n---\nHinweis der Lernapp: Möchte die Person üben, abgefragt oder getestet werden, kannst du statt einer Liste genau einen interaktiven Block mit gültigem JSON ausgeben (nur gerade Anführungszeichen " als JSON-Zeichen, im Text «», Zeilenumbrüche als \\n). Mögliche Formate:\n' +
     '```quiz\n' + LZ_MUSTER.quiz + '\n```\n```karten\n' + LZ_MUSTER.karten + '\n```\n```luecken\n' + LZ_MUSTER.luecken + '\n```\n' +
-    'Höchstens 6 Fragen, 10 Karten oder 6 Sätze. «r» ist die Nummer der richtigen Antwort, ab 0 gezählt. Die Lücke ist ___.';
-  var LZ_WUNSCH = ['quiz', 'abfrag', 'frag mich', 'teste mich', 'test mich', 'prüf mich', 'karteikart', 'lernkart', 'lückentext', 'übung', 'üben', 'trainier', 'vokabel', 'wörtli', 'voci'];
+    'Höchstens 6 Fragen, 10 Karten oder 6 Sätze. Im Quiz steht die richtige Antwort in «a» immer an erster Stelle, die Lernapp mischt selbst. Die Lücke ist ___.';
+  // Auslöser für den Formathinweis bei eigenen Nachrichten (nicht «Rüben», «drüben» oder «ich frag mich»).
+  var LZ_WUNSCH = [/quiz/, /abfrag/, /karteikart/, /lernkart/, /l[üu]ckentext/, /vokabel/, /wörtli/, /(^|[^a-zäöüß])voci/,
+    /(^|[^a-zäöüß])(üben|übe|übung[a-zäöüß]*|trainier[a-zäöüß]*)(?=$|[^a-zäöüß])/, /(teste?|prüfe?) mich/, /frag\S* mich [^.?!]{0,60}(^|[^a-zäöüß])ab(?=$|[^a-zäöüß])/];
   var LZ_TYPEN = ['quiz', 'karten', 'luecken', 'aufgabe', 'plan'];
 
   var lzReg = Object.create(null); // Übungen in der aktuellen Ansicht: Kennung → Art, Daten, Chat, Fach, Thema
@@ -2067,9 +2090,13 @@
     var roh = String((S.nutzer && S.nutzer.stufe) || '').trim(), s = roh.toLowerCase();
     var m = s.match(/(\d{1,2})\s*\./) || s.match(/(\d{1,2})/), n = m ? +m[1] : 0;
     var info;
-    if (/passerelle|bms|(^|[^a-z])bm([^a-z]|$)|berufsmatur|gymn|gymi|kanti|mittelschul|fms|hms|matur/.test(s)) info = { stufe: 'sek2', gruppe: 'sek2' };
+    if (/vorbereit/.test(s) && !/sek|oberstufe/.test(s) && n >= 1 && n <= 6) info = { stufe: n <= 4 ? 'p4' : 'p56', gruppe: 'primar' };
+    else if (/passerelle|bms|(^|[^a-z])bm([^a-z]|$)|berufsmatur|fms|hms|matur|mittelschul/.test(s)) info = { stufe: 'sek2', gruppe: 'sek2' };
+    // Langgymnasium: 1. und 2. Klasse entsprechen dem Alter der Sek, Stoff wie Sek 2 und 3.
+    else if (/gymn|gymi|kanti/.test(s)) info = n >= 1 && n <= 2 ? { stufe: 's' + (n + 1), gruppe: 'sek' } : { stufe: 'sek2', gruppe: 'sek2' };
     else if (/lehr|efz|eba|(^|[^a-z])kv([^a-z]|$)|berufsschul/.test(s)) info = { stufe: 'lehre', gruppe: 'sek2' };
-    else if (/sek/.test(s)) info = { stufe: 's' + Math.min(3, Math.max(1, n || 2)), gruppe: 'sek' };
+    else if (/sek|oberstufe/.test(s)) info = { stufe: 's' + Math.min(3, Math.max(1, n || 2)), gruppe: 'sek' };
+    else if (n >= 7 && n <= 9) info = { stufe: 's' + (n - 6), gruppe: 'sek' };
     else if (/prim|klasse|kl\./.test(s) || (n >= 1 && n <= 6)) info = { stufe: (n && n <= 4) ? 'p4' : 'p56', gruppe: 'primar' };
     else info = { stufe: '', gruppe: '' };
     info.label = roh;
@@ -2136,7 +2163,8 @@
     while (l.tage.indexOf(lzTag(d)) >= 0) { serie++; d.setDate(d.getDate() - 1); }
     var grenze = Date.now() - 7 * 864e5, woche = 0, r = 0, n = 0;
     l.erg.forEach(function (e) { if (e.z > grenze) woche++; });
-    l.erg.slice(-20).forEach(function (e) { r += e.r; n += e.n; });
+    // Die Trefferquote zählt nur Übungen; Blitzrechnen würde sie sonst überwiegen.
+    l.erg.filter(function (e) { return e.a !== 'blitz'; }).slice(-20).forEach(function (e) { r += e.r; n += e.n; });
     return { serie: serie, woche: woche, quote: n ? Math.round(r / n * 100) : null, anzahl: l.erg.length };
   }
   function lzThemenStand(fach) {
@@ -2146,7 +2174,8 @@
   }
   function lzLetztesErgebnis(fach, thema) {
     var erg = lernstand().erg;
-    for (var i = erg.length - 1; i >= 0; i--) if (erg[i].f === fach && erg[i].t === thema && erg[i].n) return erg[i];
+    thema = String(thema || '').slice(0, 60);
+    for (var i = erg.length - 1; i >= 0; i--) if (erg[i].f === fach && erg[i].t === thema && erg[i].n && erg[i].a !== 'blitz') return erg[i];
     return null;
   }
   function lzEmpfehlung(info) {
@@ -2211,7 +2240,7 @@
       '<button type="button" data-lz="blitz">⚡ Blitzrechnen <span class="lz-badge gut">ohne KI</span></button>' +
       '<button type="button" data-fach="Allgemein">💬 Freie Frage</button></div>' +
       '<p class="leer-tipp">Ich gebe dir Tipps und Leitfragen, damit du selbst auf die Lösung kommst. So bleibt es auch in der Prüfung hängen.</p>' +
-      (S.server ? '<p class="leer-hinweis">Deine Chats werden gespeichert und sind für das Team von Lerncoaching ZH einsehbar. Deine Übungsergebnisse bleiben auf diesem Gerät.</p>' : '') +
+      (S.server ? '<p class="leer-hinweis">Deine Chats werden gespeichert und sind für das Team von Lerncoaching ZH einsehbar. Deine Übungsergebnisse speichert die App nur auf diesem Gerät.</p>' : '') +
       '</div>';
   }
   function lzVorschlagThema(fach, info) {
@@ -2252,6 +2281,10 @@
     renderChat();
   }
   function lzFokus(id) { var el = $(id); if (el) { try { el.focus(); } catch (e) {} } }
+  function lzFokusAttr(auswahl, attr, wert) {
+    var liste = alle(auswahl);
+    for (var i = 0; i < liste.length; i++) if (liste[i].getAttribute(attr) === wert) { try { liste[i].focus(); } catch (e) {} return; }
+  }
   function lzThemaWahl() {
     if (S.startThema !== '__eigen') return S.startThema;
     var t = String(S.eigenesThema || '').replace(/\s+/g, ' ').trim();
@@ -2269,8 +2302,8 @@
     if (a === 'blitz') { lzBlitzOeffnen(); return; }
     if (a === 'foto') { lzVorschlagFeld('Ich verstehe diese Aufgabe nicht. Kannst du mir einen Tipp geben?', true); return; }
     if (c.nachrichten.length) return;
-    if (a === 'home') { S.startSeite = 'home'; S.planOffen = false; renderChat(); $('verlauf').scrollTop = 0; return; }
-    if (a === 'thema') { S.startThema = x; renderChat(); if (x === '__eigen') lzFokus('lz-eigen'); return; }
+    if (a === 'home') { var vorher = c.fach; S.startSeite = 'home'; S.planOffen = false; renderChat(); $('verlauf').scrollTop = 0; lzFokusAttr('#verlauf-in .lz-fach', 'data-fach', vorher); return; }
+    if (a === 'thema') { S.startThema = x; renderChat(); if (x === '__eigen') lzFokus('lz-eigen'); else lzFokusAttr('#verlauf-in .lz-themen .chip', 'data-x', x); return; }
     if (a === 'heute') {
       var e = S.lzEmpfehlung;
       if (!e) return;
@@ -2282,7 +2315,7 @@
       if (x === 'blitz') { lzBlitzOeffnen(); return; }
       if (x === 'foto') { lzVorschlagFeld('Ich verstehe diese Aufgabe nicht. Kannst du mir einen Tipp geben?', true); return; }
       if (x === 'text') { lzVorschlagFeld('Kannst du meinen Text anschauen? Gib mir Tipps, ohne alles umzuschreiben:\n\n', false); return; }
-      if (x === 'plan') { S.planOffen = !S.planOffen; renderChat(); if (S.planOffen) lzFokus('lz-datum'); return; }
+      if (x === 'plan') { S.planOffen = !S.planOffen; renderChat(); if (S.planOffen) lzFokus('lz-datum'); else lzFokusAttr('#verlauf-in .lz-art', 'data-x', 'plan'); return; }
       var thema = lzThemaWahl();
       if (thema) lzSende(x, thema);
       return;
@@ -2302,42 +2335,43 @@
     var info = lzStufe(), z = [];
     z.push('\n\n---\nAuftrag der Lernapp für diese Antwort. Fach: ' + fach + '. Stufe: ' + (info.label || 'nicht angegeben') + '. Thema: «' + thema + '».');
     if (info.gruppe === 'primar') z.push(' Sprache einfach und kindgerecht.');
-    var vorher = lzLetztesErgebnis(fach, thema);
+    // Nur eine grobe Richtung, keine Punktzahlen: Die Ergebnisse selbst bleiben auf dem Gerät.
+    var vorher = art === 'fehler' ? null : lzLetztesErgebnis(fach, thema);
     if (opt.schwerer) z.push(' Mach es deutlich anspruchsvoller als die letzte Übung in diesem Chat, mit neuen Beispielen.');
     else if (opt.neu) z.push(' Nimm neue Beispiele, nicht dieselben wie vorher in diesem Chat.');
-    else if (vorher && art !== 'fehler') z.push(' Beim letzten Mal hatte ich bei diesem Thema ' + vorher.r + ' von ' + vorher.n + ' richtig.' +
-      (vorher.r / vorher.n < 0.7 ? ' Fang einfacher an und steigere dich langsam.' : (vorher.r / vorher.n >= 0.85 ? ' Es darf etwas anspruchsvoller sein.' : '')));
+    else if (vorher && vorher.r / vorher.n < 0.7) z.push(' Dieses Thema fiel mir beim letzten Mal noch schwer. Fang einfacher an und steigere dich langsam.');
+    else if (vorher && vorher.r / vorher.n >= 0.85) z.push(' Dieses Thema lief beim letzten Mal gut. Es darf etwas anspruchsvoller sein.');
     var viel = opt.kurz ? { quiz: 3, karten: 6, luecken: 4 } : { quiz: 5, karten: 10, luecken: 6 };
-    var json = ' Antworte mit höchstens einem kurzen Satz und danach genau einem Codeblock mit gültigem JSON (nur gerade Anführungszeichen " als JSON-Zeichen). Schweizer Rechtschreibung (ss), kein LaTeX.';
+    var json = ' Antworte mit höchstens einem kurzen Satz und danach genau einem Codeblock mit gültigem JSON. Gerade Anführungszeichen " nur als JSON-Zeichen, im Text «» verwenden. Zeilenumbrüche im Text als \\n. Schweizer Rechtschreibung (ss), kein LaTeX.';
     var sprache = fach === 'Englisch' || fach === 'Französisch';
     if (art === 'quiz') {
-      z.push(' Erstelle sofort, ohne Rückfrage, ein Quiz mit ' + viel.quiz + ' Fragen, von leicht zu etwas schwieriger. Je 3 oder 4 kurze Antworten, genau eine richtig, die Position der richtigen Antwort gemischt.' + json +
-        '\n```quiz\n' + LZ_MUSTER.quiz + '\n```\n«r» ist die Nummer der richtigen Antwort, ab 0 gezählt. «e» erklärt in höchstens 15 Wörtern, warum.');
+      z.push(' Erstelle sofort, ohne Rückfrage, ein Quiz mit ' + viel.quiz + ' Fragen, von leicht zu etwas schwieriger. Je 3 oder 4 kurze Antworten, genau eine richtig. In «a» steht die richtige Antwort immer an erster Stelle, die Lernapp mischt die Reihenfolge selbst.' + json +
+        '\n```quiz\n' + LZ_MUSTER.quiz + '\n```\n«e» erklärt in höchstens 15 Wörtern, warum die richtige Antwort stimmt.');
     } else if (art === 'karten') {
       z.push(' Erstelle sofort, ohne Rückfrage, ' + viel.karten + ' Karteikarten. ' + (sprache ? 'Vorderseite auf Deutsch, Rückseite auf ' + fach + ' (Nomen mit Artikel, Verben in der Grundform).' : 'Vorderseite ein Begriff oder eine kurze Frage, Rückseite die Antwort in höchstens 12 Wörtern.') + json +
         '\n```karten\n' + LZ_MUSTER.karten + '\n```');
     } else if (art === 'luecken') {
       z.push(' Erstelle sofort, ohne Rückfrage, einen Lückentext mit ' + viel.luecken + ' Sätzen, in jedem Satz genau eine Lücke ___. ' +
-        (fach === 'Mathematik' ? 'Jeder Satz ist eine Rechnung oder kurze Sachaufgabe, die Lücke ist das Ergebnis (nur die Zahl).' : (sprache ? 'Die Lücke ist ein Wort oder eine Verbform auf ' + fach + '. «tipp» nennt auf Deutsch die Grundform oder einen Hinweis.' : (fach === 'Deutsch' ? 'Die Lücke ist ein Wort, eine Endung oder eine Verbform.' : 'Die Lücke ist ein Fachbegriff.'))) + json +
+        (fach === 'Mathematik' ? 'Jeder Satz ist eine Rechnung oder kurze Sachaufgabe, die Lücke ist das Ergebnis (nur die Zahl).' : (sprache ? 'Die Lücke ist ein Wort oder eine Verbform auf ' + fach + '. «tipp» nennt auf Deutsch die Grundform oder einen Hinweis.' : (fach === 'Deutsch' ? 'Die Lücke ist ein Wort, eine Endung, eine Verbform oder ein Satzzeichen.' : 'Die Lücke ist ein Fachbegriff.'))) + json +
         '\n```luecken\n' + LZ_MUSTER.luecken + '\n```\n«l» enthält alle richtigen Lösungen.');
     } else if (art === 'aufgabe') {
-      z.push(' Stell sofort, ohne Rückfrage, eine passende Knobelaufgabe (eine einzige Aufgabe, in etwa 5 Minuten lösbar). Gib zwei Tipps, die Schritt für Schritt helfen, ohne die Lösung zu verraten, und einen kurzen Lösungsweg. «antwort» ist das kurze Endergebnis (zum Beispiel eine Zahl), sonst leer.' + json +
+      z.push(' Stell sofort, ohne Rückfrage, eine passende Knobelaufgabe (eine einzige Aufgabe, in etwa 5 Minuten lösbar). Gib zwei Tipps, die Schritt für Schritt helfen, ohne die Lösung zu verraten, und einen kurzen Lösungsweg. «antwort» ist nur das Endergebnis: eine Zahl ohne Einheit oder ein einzelnes Wort, sonst leer.' + json +
         '\n```aufgabe\n' + LZ_MUSTER.aufgabe + '\n```');
     } else if (art === 'erklaeren') {
-      z.push(' Erklär mir das Thema einfach und kurz (höchstens 90 Wörter) mit einem Beispiel aus dem Alltag. Prüf danach mein Verständnis mit genau 2 Kontrollfragen in diesem Format (gültiges JSON, nur gerade Anführungszeichen " als JSON-Zeichen):' +
-        '\n```quiz\n' + LZ_MUSTER.quiz + '\n```\n«r» ist die Nummer der richtigen Antwort, ab 0 gezählt.');
+      z.push(' Erklär mir das Thema sofort, ohne Rückfrage, einfach und kurz (höchstens 90 Wörter) mit einem Beispiel aus dem Alltag. Prüf danach mein Verständnis mit genau 2 Kontrollfragen in diesem Format (gültiges JSON, im Text «», in «a» die richtige Antwort immer an erster Stelle):' +
+        '\n```quiz\n' + LZ_MUSTER.quiz + '\n```');
     } else if (art === 'plan') {
       z.push(' Erstelle sofort einen Lernplan bis zur Prüfung' + (opt.datum ? ' am ' + opt.datum : ' in einer Woche') + ' (heute ist ' + lzTag().split('-').reverse().join('.') + '). Höchstens 6 Lerntage, pro Tag 2 bis 3 kurze, konkrete Aufgaben (je 10 bis 20 Minuten), am letzten Tag Repetition. «tag» mit Wochentag und Datum.' + json +
         '\n```plan\n' + LZ_MUSTER.plan + '\n```');
     } else if (art === 'fehler') {
-      z.push(' Erklär mir kurz und freundlich, wo meine Denkfehler liegen (höchstens 120 Wörter, nur das Wichtigste). Stell mir danach eine ähnliche Übung als Knobelaufgabe in diesem Format, damit ich es nochmals probieren kann (gültiges JSON, nur gerade Anführungszeichen " als JSON-Zeichen):' +
+      z.push(' Die Übung steht weiter oben in diesem Chat. Erklär mir kurz und freundlich, wo meine Denkfehler liegen (höchstens 120 Wörter, nur das Wichtigste). Stell mir danach eine ähnliche Übung als Knobelaufgabe in diesem Format, damit ich es nochmals probieren kann (gültiges JSON, im Text «», Zeilenumbrüche als \\n):' +
         '\n```aufgabe\n' + LZ_MUSTER.aufgabe + '\n```');
     }
     return z.join('');
   }
   function lzFormatHinweis(text) {
     var t = String(text || '').toLowerCase();
-    for (var i = 0; i < LZ_WUNSCH.length; i++) if (t.indexOf(LZ_WUNSCH[i]) >= 0) return LZ_FORMATE;
+    for (var i = 0; i < LZ_WUNSCH.length; i++) if (LZ_WUNSCH[i].test(t)) return LZ_FORMATE;
     return '';
   }
   function lzSende(art, thema, opt) {
@@ -2345,7 +2379,9 @@
     var c = aktuellerChat(), d = LZ_ART[art];
     if (!c || !d || S.laeuft || S.anhaengeLaden) return;
     var zeile = d.icon + ' ' + d.name + ': ' + thema + (opt.zusatzTitel ? ' (' + opt.zusatzTitel + ')' : '');
-    senden({ text: zeile + (opt.details ? '\n' + opt.details : ''), titel: d.name + ': ' + thema, anweisung: lzAnweisung(art, c.fach, thema, opt) });
+    // details: was im Chat steht; detailsSenden: was nur in dieser Anfrage an die KI geht (ohne Texte aus der Übung).
+    senden({ text: zeile + (opt.details ? '\n' + opt.details : ''), sendeText: opt.detailsSenden ? zeile + '\n' + opt.detailsSenden : '',
+      titel: d.name + ': ' + thema, anweisung: lzAnweisung(art, c.fach, thema, opt) });
   }
   function lzAuftragAus(text) {
     var erste = String(text || '').split('\n')[0], m = erste.match(/^(\S+) ([^:]{2,40}): (.+)$/);
@@ -2357,10 +2393,33 @@
   }
 
   /* --- Übungen in KI-Antworten erkennen --- */
+  // Häufige Fehler der KI ausbessern: Text vor oder nach dem JSON, echte Zeilenumbrüche in Texten, Komma am Schluss.
+  function lzJsonReparatur(s) {
+    var a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a < 0 || b <= a) return s;
+    s = s.slice(a, b + 1);
+    var aus = '', imText = false, flucht = false;
+    for (var i = 0; i < s.length; i++) {
+      var z = s.charAt(i);
+      if (imText) {
+        if (flucht) { flucht = false; aus += z; continue; }
+        if (z === '\\') { flucht = true; aus += z; continue; }
+        if (z === '"') { imText = false; aus += z; continue; }
+        if (z === '\n') { aus += '\\n'; continue; }
+        if (z === '\r') continue;
+        if (z === '\t') { aus += '\\t'; continue; }
+        aus += z;
+      } else {
+        if (z === '"') imText = true;
+        aus += z;
+      }
+    }
+    return aus.replace(/,\s*([\]}])/g, '$1');
+  }
   function lzJson(s) {
     s = String(s || '').trim();
     try { return JSON.parse(s); } catch (e) {}
-    try { return JSON.parse(s.replace(/,\s*([\]}])/g, '$1')); } catch (e) {}
+    try { return JSON.parse(lzJsonReparatur(s)); } catch (e) {}
     return null;
   }
   function lzText(v, max) { return String(v == null ? '' : v).replace(/[ \t]+/g, ' ').trim().slice(0, max || 300); }
@@ -2368,15 +2427,25 @@
     if (typeof v === 'string') v = [v];
     return (Array.isArray(v) ? v : []).slice(0, max).map(function (x) { return lzText(x, laenge); }).filter(function (x) { return !!x; });
   }
+  // Nummer der richtigen Antwort: fehlt sie, steht die richtige Antwort an erster Stelle. Auch «B» oder der Antworttext.
+  function lzIndex(r, liste) {
+    if (r == null || r === '') return 0;
+    if (typeof r === 'number') return Math.round(r);
+    var s = String(r).trim();
+    if (/^\d+$/.test(s)) return +s;
+    if (/^[A-Fa-f]$/.test(s)) return 'abcdef'.indexOf(s.toLowerCase());
+    for (var i = 0; i < liste.length; i++) if (lzText(liste[i], 160) === lzText(s, 160)) return i;
+    return -1;
+  }
   function lzPruefe(art, d) {
     var titel = lzText(d.titel, 80);
     if (art === 'quiz') {
       var fragen = (Array.isArray(d.fragen) ? d.fragen : []).slice(0, 10).map(function (q) {
-        if (!q || typeof q !== 'object') return null;
-        var a = lzListe(q.a, 5, 160), r = q.r;
-        if (typeof r === 'string' && !/^\d+$/.test(r.trim())) r = a.indexOf(lzText(r, 160));
-        r = Math.round(Number(r));
-        if (!lzText(q.f) || a.length < 2 || !(r >= 0 && r < a.length)) return null;
+        if (!q || typeof q !== 'object' || !lzText(q.f)) return null;
+        var roh = Array.isArray(q.a) ? q.a.slice(0, 6) : [], ri = lzIndex(q.r, roh);
+        if (!(ri >= 0 && ri < roh.length)) return null;
+        var richtig = lzText(roh[ri], 160), a = lzListe(roh, 6, 160), r = a.indexOf(richtig);
+        if (!richtig || a.length < 2 || r < 0) return null;
         return { f: lzText(q.f, 400), a: a, r: r, e: lzText(q.e, 300) };
       }).filter(function (q) { return !!q; });
       return fragen.length ? { titel: titel, fragen: fragen } : null;
@@ -2432,7 +2501,7 @@
     var rest = t.slice(letzte), offen = rest.match(/```[ \t]*(quiz|karten|luecken|aufgabe|plan)[ \t]*\r?\n?[\s\S]*$/i);
     if (offen) {
       if (offen.index > 0) teile.push({ typ: 'text', text: rest.slice(0, offen.index) });
-      teile.push({ typ: 'kaputt', art: offen[1].toLowerCase() });
+      teile.push({ typ: 'kaputt', art: offen[1].toLowerCase(), offen: true });
     } else if (rest) teile.push({ typ: 'text', text: rest });
     return teile;
   }
@@ -2451,22 +2520,25 @@
     var gekuerzt = m.gekuerzt ? '<span class="gekuerzt">Die Antwort wurde gekürzt. Schreib «weiter», wenn du mehr willst.</span>' : '';
     var teile = istLp() ? [] : lzBloecke(m.text);
     if (!teile.some(function (t) { return t.typ !== 'text'; })) return '<div class="bubble md">' + md(m.text) + gekuerzt + '</div>';
-    var thema = lzThemaVor(c, i), html = '';
+    var thema = lzThemaVor(c, i), html = '', kaputt = false;
     teile.forEach(function (t, j) {
       var id = c.id + ':' + i + ':' + j;
       if (t.typ === 'text') { if (/\S/.test(t.text)) html += '<div class="bubble md">' + md(t.text) + '</div>'; return; }
-      lzReg[id] = { art: t.art, daten: t.daten || null, chatId: c.id, fach: c.fach, thema: thema || (t.daten && t.daten.titel) || c.titel || c.fach, index: i, kaputt: t.typ === 'kaputt' };
+      if (t.typ === 'kaputt') kaputt = true;
+      lzReg[id] = { id: id, art: t.art, daten: t.daten || null, chatId: c.id, fach: c.fach, thema: thema || (t.daten && t.daten.titel) || c.titel || c.fach, index: i,
+        kaputt: t.typ === 'kaputt', abgeschnitten: t.typ === 'kaputt' && (!!t.offen || !!m.gekuerzt) };
       html += lzWidgetHtml(id);
     });
-    return html + (gekuerzt ? '<div>' + gekuerzt + '</div>' : '');
+    // Bei einer kaputten Übung hilft «weiter» nicht; dafür gibt es den Knopf in der Übung.
+    return html + (gekuerzt && !kaputt ? '<div>' + gekuerzt + '</div>' : '');
   }
   function lzWidgetHtml(id) {
     var reg = lzReg[id];
     if (!reg) return '';
     var st = lzZustand(id), inhalt;
     if (reg.kaputt) {
-      return '<div class="lz-kaputt" data-w="' + esc(id) + '" role="status">⚠️ Diese Übung ist zu lang geworden und wurde abgeschnitten. ' +
-        '<button type="button" class="lz-k ghost" data-wa="kaputt"' + (S.laeuft ? ' disabled' : '') + '>Nochmals kürzer erstellen</button></div>';
+      return '<div class="lz-kaputt" data-w="' + esc(id) + '" role="status">⚠️ ' + (reg.abgeschnitten ? 'Diese Übung ist zu lang geworden und wurde abgeschnitten. ' : 'Diese Übung konnte nicht angezeigt werden. ') +
+        '<button type="button" class="lz-k ghost" data-wa="kaputt"' + (S.laeuft ? ' disabled' : '') + '>' + (reg.abgeschnitten ? 'Nochmals kürzer erstellen' : 'Nochmals erstellen') + '</button></div>';
     }
     if (reg.art === 'quiz') inhalt = lzQuiz(id, reg, st);
     else if (reg.art === 'karten') inhalt = lzKarten(id, reg, st);
@@ -2487,6 +2559,18 @@
     return '<div class="lz-ende" role="status"><div class="lz-ring" style="--p:' + p + '" aria-hidden="true"><span>' + r + '/' + n + '</span></div>' +
       '<h3>' + titel + '</h3><p>' + r + ' von ' + n + ' richtig. ' + text + '</p><div class="lz-knoepfe">' + knoepfe + '</div></div>';
   }
+  // Feste, aber gemischte Reihenfolge der Antworten pro Übung und Frage.
+  function lzMischung(id, k, n) {
+    var reihe = [], i, s = parseInt(fnv(id + ':' + k), 16) % 2147483646 + 1;
+    for (i = 0; i < n; i++) reihe.push(i);
+    for (i = n - 1; i > 0; i--) {
+      s = (s * 16807) % 2147483647;
+      var j = s % (i + 1), t = reihe[i];
+      reihe[i] = reihe[j]; reihe[j] = t;
+    }
+    return reihe;
+  }
+  function lzBuchstabe(id, k, q, original) { return 'ABCDEF'.charAt(lzMischung(id, k, q.a.length).indexOf(original)); }
   function lzQuiz(id, reg, st) {
     var d = reg.daten, n = d.fragen.length;
     if (!st.antw) { st.antw = []; st.pos = 0; }
@@ -2498,9 +2582,9 @@
       return '<div class="lz-fort"><span style="width:100%"></span></div><div class="lz-w-inhalt">' + lzEnde(r, n, knoepfe) + '</div>';
     }
     var q = d.fragen[st.pos], gew = st.antw[st.pos], beantwortet = gew !== undefined;
-    var optionen = q.a.map(function (a, k) {
+    var optionen = lzMischung(id, st.pos, q.a.length).map(function (k, platz) {
       var kl = beantwortet ? (k === q.r ? ' richtig' : (k === gew ? ' falsch' : '')) : '';
-      return '<button type="button" class="lz-opt' + kl + '" data-wa="q-wahl" data-x="' + k + '"' + (beantwortet ? ' disabled' : '') + '><span class="bst" aria-hidden="true">' + 'ABCDE'.charAt(k) + '</span><span>' + esc(a) + '</span></button>';
+      return '<button type="button" class="lz-opt' + kl + '" data-wa="q-wahl" data-x="' + k + '"' + (beantwortet ? ' disabled' : '') + '><span class="bst" aria-hidden="true">' + 'ABCDEF'.charAt(platz) + '</span><span>' + esc(q.a[k]) + '</span></button>';
     }).join('');
     var lob = ['Richtig! 🎉', 'Genau!', 'Super!', 'Stark!', 'Bravo!'][st.pos % 5];
     var rueck = !beantwortet ? '' : '<div class="lz-rueck ' + (gew === q.r ? 'ok' : 'nein') + '" role="status"><b>' + (gew === q.r ? lob : 'Nicht ganz. Richtig ist «' + esc(q.a[q.r]) + '».') + '</b>' + (q.e ? ' ' + esc(q.e) : '') + '</div>' +
@@ -2520,34 +2604,52 @@
       return '<div class="lz-fort"><span style="width:100%"></span></div><div class="lz-w-inhalt">' + lzEnde(r, n, knoepfe) + '</div>';
     }
     var k = d.karten[st.reihe[st.pos]], vorne = st.andersrum ? k.h : k.v, hinten = st.andersrum ? k.v : k.h;
+    var laenge = Math.max(vorne.length, hinten.length), groesse = laenge > 140 ? ' sehrlang' : (laenge > 60 ? ' lang' : '');
     var knopf = st.gedreht ? '<button type="button" class="lz-k ghost" data-wa="k-nein">🔁 Nochmal</button><button type="button" class="lz-k" data-wa="k-ja">✓ Gewusst</button>'
       : '<button type="button" class="lz-k" data-wa="k-dreh">Umdrehen</button>';
     return '<div class="lz-fort" aria-hidden="true"><span style="width:' + Math.round(st.pos / st.reihe.length * 100) + '%"></span></div><div class="lz-w-inhalt">' +
       '<p class="lz-nr">Karte ' + (st.pos + 1) + ' von ' + st.reihe.length + ' · ✓ ' + st.gewusst + '</p>' +
-      '<div class="lz-karte-box"><button type="button" class="lz-karte' + (st.gedreht ? ' gedreht' : '') + '" data-wa="k-dreh" aria-label="' + (st.gedreht ? 'Karte zurückdrehen' : 'Karte umdrehen') + '">' +
+      '<div class="lz-karte-box"><button type="button" class="lz-karte' + groesse + (st.gedreht ? ' gedreht' : '') + '" data-wa="k-dreh">' +
+      '<span class="sr">' + (st.gedreht ? 'Rückseite. Antippen zum Zurückdrehen: ' : 'Vorderseite. Antippen zum Umdrehen: ') + '</span>' +
       '<span class="lz-seite vorne"' + (st.gedreht ? ' aria-hidden="true"' : '') + '><small>Vorderseite</small>' + esc(vorne) + '</span>' +
       '<span class="lz-seite hinten"' + (st.gedreht ? '' : ' aria-hidden="true"') + '><small>Rückseite</small>' + esc(hinten) + '</span></button></div>' +
-      '<p class="lz-hinweis-klein">' + (st.gedreht ? 'Wusstest du es?' : 'Überleg zuerst, dann tippe auf die Karte.') + '</p><div class="lz-knoepfe" style="justify-content:center">' + knopf + '</div></div>';
+      '<p class="lz-hinweis-klein">' + (st.gedreht ? 'Wusstest du es?' : 'Überleg zuerst, dann tippe auf die Karte.') + '</p><div class="lz-knoepfe mitte">' + knopf + '</div></div>';
   }
   function lzEingabeId(id, k) { return 'lz' + fnv(id) + '-' + k; }
-  function lzNorm(s) { return String(s == null ? '' : s).replace(/[’`´]/g, '\'').replace(/\s+/g, ' ').replace(/^[\s.,;:!?«»"]+|[\s.,;:!?«»"]+$/g, ''); }
+  function lzRoh(s) { return String(s == null ? '' : s).replace(/[’`´]/g, '\'').replace(/\s+/g, ' ').trim(); }
+  function lzNorm(s) { return lzRoh(s).replace(/^[\s.,;:!?«»"]+|[\s.,;:!?«»"]+$/g, ''); }
   function lzOhneAkzent(s) { return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s; }
   function lzZahl(s) {
     var t = String(s).replace(/[\s'’]/g, '').replace(/,/g, '.').replace(/^[−–]/, '-');
     return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : null;
   }
   // Ergebnis: 'ok', 'akzent' (zählt als richtig, mit Hinweis), 'gross' (nur Gross-/Kleinschreibung falsch) oder ''.
+  // Ergebnis: 'ok', 'akzent' (Französisch/Englisch, zählt als richtig, mit Hinweis), 'gross' (nur Gross-/Kleinschreibung falsch, Deutsch) oder ''.
   function lzVergleich(eingabe, loesungen, fach) {
-    var e = lzNorm(eingabe);
-    if (!e) return '';
-    for (var i = 0; i < loesungen.length; i++) {
-      var l = lzNorm(loesungen[i]), ez = lzZahl(e), lzz = lzZahl(l);
-      if (e === l || e.replace(/\s/g, '') === l.replace(/\s/g, '')) return 'ok';
-      if (ez !== null && lzz !== null && Math.abs(ez - lzz) < 1e-9) return 'ok';
-      if (e.toLowerCase() === l.toLowerCase()) return fach === 'Deutsch' ? 'gross' : 'ok';
+    var roh = lzRoh(eingabe), e = lzNorm(roh), i;
+    if (!roh) return '';
+    var liste = loesungen.map(function (l) { return { roh: lzRoh(l), norm: lzNorm(l) }; });
+    // 1. Genau gleich (mit oder ohne Satzzeichen am Rand, ohne Leerschläge) oder dieselbe Zahl, über alle Lösungen.
+    for (i = 0; i < liste.length; i++) {
+      var l = liste[i], ez = lzZahl(roh), lz = lzZahl(l.roh);
+      if (roh === l.roh || (e && e === l.norm) || roh.replace(/\s/g, '') === l.roh.replace(/\s/g, '')) return 'ok';
+      if (ez !== null && lz !== null && Math.abs(ez - lz) < 1e-9) return 'ok';
     }
-    for (var j = 0; j < loesungen.length; j++) if (lzOhneAkzent(e.toLowerCase()) === lzOhneAkzent(lzNorm(loesungen[j]).toLowerCase())) return 'akzent';
+    // 2. Nur Gross- und Kleinschreibung anders: im Deutschen falsch, sonst richtig.
+    for (i = 0; i < liste.length; i++) {
+      if (roh.toLowerCase() === liste[i].roh.toLowerCase() || (e && e.toLowerCase() === liste[i].norm.toLowerCase())) return fach === 'Deutsch' ? 'gross' : 'ok';
+    }
+    // 3. Akzente nur in den Fremdsprachen; Umlaute sind im Deutschen eigene Buchstaben.
+    if (fach === 'Französisch' || fach === 'Englisch') {
+      for (i = 0; i < liste.length; i++) if (e && lzOhneAkzent(e.toLowerCase()) === lzOhneAkzent(liste[i].norm.toLowerCase())) return 'akzent';
+    }
     return '';
+  }
+  // Genau eine Zahl im Text, z. B. «16 Murmeln», «x = 4», «24 cm²»; sonst null.
+  function lzEinzigeZahl(s) {
+    var t = String(s == null ? '' : s).replace(/(\d)['’ ](?=\d{3}(\D|$))/g, '$1').replace(/[−–]/g, '-');
+    var treffer = t.match(/-?\d+(?:[.,]\d+)?/g);
+    return treffer && treffer.length === 1 ? parseFloat(treffer[0].replace(',', '.')) : null;
   }
   function lzLuecken(id, reg, st) {
     var d = reg.daten, n = d.saetze.length;
@@ -2558,7 +2660,7 @@
       if (st.geprueft && (e === 'ok' || e === 'akzent')) r++;
       var kl = st.geprueft ? (e === 'ok' || e === 'akzent' ? ' ok' : ' nein') : '';
       var feldId = lzEingabeId(id, k);
-      var feld = '<label class="sr" for="' + feldId + '">Lücke ' + (k + 1) + '</label><input class="lz-lu' + kl + '" id="' + feldId + '" data-wl="' + k + '" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + esc(st.ein[k] || '') + '"' + (st.geprueft ? ' readonly' : '') + '>';
+      var feld = '<label class="sr" for="' + feldId + '">Lücke in Satz ' + (k + 1) + '</label><input class="lz-lu' + kl + '" id="' + feldId + '" data-wl="' + k + '" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + esc(st.ein[k] || '') + '"' + (st.geprueft ? ' readonly' : '') + '>';
       var hinweis = '';
       if (st.geprueft && e === 'akzent') hinweis = '<span class="lz-loes">Achte auf die Akzente: ' + esc(s.l[0]) + '</span>';
       else if (st.geprueft && e === 'gross') hinweis = '<span class="lz-loes">Gross- oder Kleinschreibung: ' + esc(s.l[0]) + '</span>';
@@ -2582,9 +2684,9 @@
     for (var k = 0; k < st.tipps && k < d.tipps.length; k++) html += '<span class="lz-tipp">💡 Tipp ' + (k + 1) + ': ' + esc(d.tipps[k]) + '</span>';
     if (d.antwort) {
       var feldId = lzEingabeId(id, 'a');
-      html += '<div class="lz-antwort" style="margin-top:.7rem"><label class="sr" for="' + feldId + '">Deine Antwort</label><input class="text-input" id="' + feldId + '" data-wl="a" type="text" autocomplete="off" placeholder="Deine Antwort" value="' + esc(st.ein) + '"' + (st.richtig ? ' readonly' : '') + '>' +
+      html += '<div class="lz-antwort" style="margin-top:.7rem"><label class="sr" for="' + feldId + '">Deine Antwort</label><input class="text-input" id="' + feldId + '" data-wl="a" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Deine Antwort" value="' + esc(st.ein) + '"' + (st.richtig ? ' readonly' : '') + '>' +
         (st.richtig ? '' : '<button type="button" class="lz-k" data-wa="a-pruefen">Prüfen</button>') + '</div>';
-      if (st.geprueft) html += st.richtig ? '<div class="lz-rueck ok" role="status"><b>Richtig! 🎉</b> ' + (st.tipps ? 'Mit Tipps geschafft, stark.' : 'Ganz ohne Tipps, super!') + '</div>'
+      if (st.geprueft) html += st.richtig ? '<div class="lz-rueck ok" role="status"><b>Richtig! 🎉</b> ' + (st.loesungZuerst ? 'Probier die nächste zuerst ohne Lösungsweg.' : (st.tipps ? 'Mit Tipps geschafft, stark.' : 'Ganz ohne Tipps, super!')) + '</div>'
         : '<div class="lz-rueck nein" role="status"><b>Noch nicht.</b> Prüf deinen Rechenweg' + (st.tipps < d.tipps.length ? ' oder hol dir einen Tipp.' : '.') + '</div>';
     }
     var darfLoesung = !d.antwort || st.versuche > 0 || st.tipps >= d.tipps.length;
@@ -2625,31 +2727,38 @@
     var ziel = fokus ? neu.querySelector(fokus) : null;
     if (ziel) { try { ziel.focus(); } catch (e) {} }
   }
-  function lzFehlerText(reg, st) {
-    var d = reg.daten, zeilen = [];
+  // anzeige: was im Chat steht. senden: was an die KI geht, nur mit Nummern statt Texten aus der Übung,
+  // damit Fragen wie «Atombombe» im Geschichtsquiz keine Sicherheitsmeldung auf dem Server auslösen.
+  function lzFehlerText(id, reg, st) {
+    var d = reg.daten, zeilen = [], nummern = [], r = 0, n = 0;
     function kurz(s) { s = String(s); return s.length > 120 ? s.slice(0, 117) + '…' : s; }
     if (reg.art === 'quiz') {
-      var r = 0;
+      n = d.fragen.length;
       d.fragen.forEach(function (q, k) {
         if (st.antw[k] === q.r) { r++; return; }
         zeilen.push('• «' + kurz(q.f) + '» – ich: «' + kurz(q.a[st.antw[k]] || '–') + '», richtig: «' + kurz(q.a[q.r]) + '»');
+        nummern.push('Frage ' + (k + 1) + ': meine Antwort Nr. ' + (st.antw[k] === undefined ? '–' : st.antw[k] + 1) + ', richtig Nr. ' + (q.r + 1));
       });
-      return 'Ich hatte ' + r + ' von ' + d.fragen.length + ' richtig. Falsch waren:\n' + zeilen.slice(0, 10).join('\n');
+      return { anzeige: 'Ich hatte ' + r + ' von ' + n + ' richtig. Falsch waren:\n' + zeilen.slice(0, 10).join('\n'),
+        senden: 'Ich hatte ' + r + ' von ' + n + ' richtig. Falsch waren (Nummern wie in deiner Liste «a», ab 1 gezählt): ' + nummern.slice(0, 10).join('; ') + '.' };
     }
     if (reg.art === 'luecken') {
-      var rl = 0;
+      n = d.saetze.length;
       d.saetze.forEach(function (s, k) {
         var e = st.erg[k];
-        if (e === 'ok' || e === 'akzent') { rl++; return; }
+        if (e === 'ok' || e === 'akzent') { r++; return; }
         zeilen.push('• «' + kurz(s.t) + '» – ich: «' + kurz(st.ein[k] || '–') + '», richtig: «' + kurz(s.l[0]) + '»');
+        nummern.push('Satz ' + (k + 1) + ': ich schrieb «' + kurz(st.ein[k] || '–') + '»');
       });
-      return 'Ich hatte ' + rl + ' von ' + d.saetze.length + ' richtig. Falsch waren:\n' + zeilen.slice(0, 10).join('\n');
+      return { anzeige: 'Ich hatte ' + r + ' von ' + n + ' richtig. Falsch waren:\n' + zeilen.slice(0, 10).join('\n'),
+        senden: 'Ich hatte ' + r + ' von ' + n + ' richtig. Falsch waren: ' + nummern.slice(0, 10).join('; ') + '.' };
     }
     if (reg.art === 'karten') {
-      st.nicht.forEach(function (k) { zeilen.push('• ' + kurz(d.karten[k].v) + ' → ' + kurz(d.karten[k].h)); });
-      return 'Diese Karten wusste ich noch nicht:\n' + zeilen.slice(0, 12).join('\n');
+      st.nicht.forEach(function (k) { zeilen.push('• ' + kurz(d.karten[k].v) + ' → ' + kurz(d.karten[k].h)); nummern.push(k + 1); });
+      return { anzeige: 'Diese Karten wusste ich noch nicht:\n' + zeilen.slice(0, 12).join('\n'),
+        senden: 'Diese Karten wusste ich noch nicht (Nummern in deiner Liste, ab 1 gezählt): ' + nummern.slice(0, 12).join(', ') + '. Übe sie mit mir.' };
     }
-    return '';
+    return { anzeige: '', senden: '' };
   }
   function lzErgebnis(reg, r, n) { notiereErgebnis({ fach: reg.fach, thema: reg.thema, art: reg.art, r: r, n: n }); }
   function lzWidgetAktion(knopf) {
@@ -2662,10 +2771,12 @@
     if (a === 'mehr' || a === 'schwerer' || a === 'fehler' || a === 'kaputt') {
       if (S.laeuft || !c || c.id !== reg.chatId) return;
       if (a === 'fehler') {
-        var details = lzFehlerText(reg, st);
-        lzSende('fehler', reg.thema, { details: details });
+        var fehler = lzFehlerText(id, reg, st);
+        lzSende('fehler', reg.thema, { details: fehler.anzeige, detailsSenden: fehler.senden });
+      } else if (a === 'kaputt') {
+        lzSende(reg.art, reg.thema, reg.abgeschnitten ? { zusatzTitel: 'kürzer', kurz: true } : { zusatzTitel: 'nochmals', neu: true });
       } else {
-        lzSende(reg.art, reg.thema, a === 'mehr' ? { zusatzTitel: 'neue Runde', neu: true } : (a === 'schwerer' ? { zusatzTitel: 'schwieriger', schwerer: true } : { zusatzTitel: 'kürzer', kurz: true }));
+        lzSende(reg.art, reg.thema, a === 'mehr' ? { zusatzTitel: 'neue Runde', neu: true } : { zusatzTitel: 'schwieriger', schwerer: true });
       }
       return;
     }
@@ -2679,6 +2790,7 @@
         st.fertig = true;
         var r = 0; d.fragen.forEach(function (q, k) { if (st.antw[k] === q.r) r++; });
         lzErgebnis(reg, r, d.fragen.length);
+        $('ansage').textContent = 'Auswertung: ' + r + ' von ' + d.fragen.length + ' richtig.';
         lzNeu(id, '.lz-k');
       }
     } else if (a === 'q-nochmal') { S.widgets[id] = {}; lzNeu(id, '[data-wa="q-wahl"]'); }
@@ -2692,6 +2804,7 @@
       }
       st.pos++; st.gedreht = false;
       if (st.pos >= st.reihe.length && !st.notiert) { st.notiert = true; lzErgebnis(reg, d.karten.length - st.nicht.length, d.karten.length); }
+      if (st.pos >= st.reihe.length) $('ansage').textContent = 'Fertig: ' + (st.runde - st.nicht.length) + ' von ' + st.runde + ' Karten auf Anhieb gewusst.';
       lzNeu(id, st.pos >= st.reihe.length ? '.lz-k' : '[data-wa="k-dreh"]');
     } else if (a === 'k-schwer') {
       st.reihe = st.nicht.slice(); st.runde = st.reihe.length; st.pos = 0; st.gewusst = 0; st.gedreht = false; st.nicht = [];
@@ -2702,19 +2815,22 @@
       lzNeu(id, '[data-wa="k-dreh"]');
     } else if (a === 'l-tipp') { st.tipps[x] = true; lzNeu(id, '#' + lzEingabeId(id, x)); }
     else if (a === 'l-pruefen') {
-      if (!d.saetze.some(function (s, k) { return lzNorm(st.ein[k]); })) { lzNeu(id, '#' + lzEingabeId(id, 0)); return; }
+      if (!d.saetze.some(function (s, k) { return lzRoh(st.ein[k]); })) { lzNeu(id, '#' + lzEingabeId(id, 0)); return; }
       st.erg = d.saetze.map(function (s, k) { return lzVergleich(st.ein[k], s.l, reg.fach); });
       st.geprueft = true;
       var rl = st.erg.filter(function (e) { return e === 'ok' || e === 'akzent'; }).length;
       lzErgebnis(reg, rl, d.saetze.length);
+      $('ansage').textContent = rl + ' von ' + d.saetze.length + ' richtig.';
       lzNeu(id, '.lz-k');
     } else if (a === 'l-nochmal') { S.widgets[id] = {}; lzNeu(id, '#' + lzEingabeId(id, 0)); }
     else if (a === 'a-tipp') { st.tipps++; lzNeu(id, '[data-wa="a-tipp"]') ; }
     else if (a === 'a-pruefen') {
-      if (!lzNorm(st.ein)) { lzNeu(id, '#' + lzEingabeId(id, 'a')); return; }
+      if (!lzRoh(st.ein)) { lzNeu(id, '#' + lzEingabeId(id, 'a')); return; }
       st.versuche++; st.geprueft = true;
-      var ergebnis = lzVergleich(st.ein, [d.antwort], reg.fach);
-      st.richtig = ergebnis === 'ok' || ergebnis === 'akzent';
+      var ergebnis = lzVergleich(st.ein, [d.antwort], reg.fach), ze = lzEinzigeZahl(st.ein), za = lzEinzigeZahl(d.antwort);
+      st.richtig = ergebnis === 'ok' || ergebnis === 'akzent' || (ze !== null && za !== null && Math.abs(ze - za) < 1e-9);
+      if (st.richtig && st.loesung) st.loesungZuerst = true;
+      $('ansage').textContent = st.richtig ? 'Richtig.' : 'Noch nicht richtig.';
       if (st.richtig && !st.notiert) { st.notiert = true; lzErgebnis(reg, 1, 1); }
       lzNeu(id, st.richtig ? '.lz-k' : '#' + lzEingabeId(id, 'a'));
     } else if (a === 'a-loesung') {
@@ -2811,9 +2927,17 @@
   }
   function lzBlitzSchluessel(b) { return b.modus + (b.reihe && (b.modus === 'einmaleins' || b.modus === 'teilen') ? '-' + b.reihe : ''); }
   function lzBlitzName(b) { return LZ_BLITZ_NAMEN[b.modus] + (b.reihe && (b.modus === 'einmaleins' || b.modus === 'teilen') ? ' (' + b.reihe + 'er)' : ''); }
-  function lzBlitzZeigen() {
+  function lzBlitzZeigen(fokus) {
     var b = lzBlitz, box = $('blitz-inhalt');
     if (!b) { box.innerHTML = ''; return; }
+    lzBlitzBauen(b, box);
+    // Nach jedem Neuaufbau bleibt der Fokus im Fenster.
+    var ziel = null, knoepfe = alle('[data-bz]', box);
+    for (var i = 0; fokus && i < knoepfe.length; i++) if (knoepfe[i].getAttribute('data-bz') === fokus.bz && (fokus.x === undefined || knoepfe[i].getAttribute('data-x') === String(fokus.x))) { ziel = knoepfe[i]; break; }
+    if (!ziel) ziel = box.querySelector('[data-bz="start"]') || box.querySelector('[data-x="ok"]');
+    if (ziel) { try { ziel.focus(); } catch (e) {} }
+  }
+  function lzBlitzBauen(b, box) {
     if (b.status === 'wahl') {
       var info = lzStufe(), rekord = lernstand().rekord;
       var modi = lzBlitzModi(info).map(function (m) {
@@ -2822,7 +2946,7 @@
       var reihen = b.modus === 'einmaleins' || b.modus === 'teilen' ? '<p class="leer-label">Reihe</p><div class="lz-blitz-modi">' + [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (r) {
         return '<button type="button" class="chip' + (r === b.reihe ? ' an' : '') + '" data-bz="reihe" data-x="' + r + '" aria-pressed="' + (r === b.reihe) + '">' + (r ? r + 'er' : 'Alle') + '</button>';
       }).join('') + '</div>' : '';
-      var bester = rekord[lzBlitzSchluessel(b)];
+      var bester = Number(rekord[lzBlitzSchluessel(b)]) || 0;
       box.innerHTML = '<p>60 Sekunden, so viele Aufgaben wie möglich. Das läuft ohne KI und braucht kein Guthaben.</p>' +
         '<p class="leer-label">Training</p><div class="lz-blitz-modi">' + modi + '</div>' + reihen +
         (bester ? '<p class="lz-blitz-fehler">Dein Rekord: <b>' + bester + '</b> richtig</p>' : '') +
@@ -2842,20 +2966,20 @@
         (b.letzterFehler ? '<p class="lz-blitz-fehler">Vorher: ' + esc(b.letzterFehler) + '</p>' : '<p class="lz-blitz-fehler">Tipp: Du kannst auch mit der Tastatur tippen.</p>');
       return;
     }
-    var rek = lernstand().rekord[lzBlitzSchluessel(b)] || 0;
+    var rek = Number(lernstand().rekord[lzBlitzSchluessel(b)]) || 0;
     var fehler = b.fehler.slice(0, 6).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
     box.innerHTML = '<div class="lz-ende"><div class="lz-ring" style="--p:' + (b.richtig + b.falsch ? Math.round(b.richtig / (b.richtig + b.falsch) * 100) : 0) + '"><span>' + b.richtig + '</span></div>' +
       '<h3>' + (b.neuerRekord ? 'Neuer Rekord! 🏆' : (b.richtig >= 15 ? 'Blitzschnell! ⚡' : 'Gut gemacht! 💪')) + '</h3>' +
       '<p>' + b.richtig + ' richtig, ' + b.falsch + ' falsch · ' + esc(lzBlitzName(b)) + (rek ? ' · Rekord ' + rek : '') + '</p></div>' +
       (fehler ? '<p class="leer-label">Nochmals anschauen</p><ul style="margin:0 0 .8rem 1.2rem">' + fehler + '</ul>' : '') +
-      '<div class="lz-knoepfe" style="justify-content:center"><button type="button" class="lz-k" data-bz="start">↻ Nochmals</button><button type="button" class="lz-k ghost" data-bz="wahl">Anderes Training</button></div>';
+      '<div class="lz-knoepfe mitte"><button type="button" class="lz-k" data-bz="start">↻ Nochmals</button><button type="button" class="lz-k ghost" data-bz="wahl">Anderes Training</button></div>';
   }
   function lzBlitzStart() {
     var b = lzBlitz;
     b.status = 'laeuft'; b.ende = Date.now() + 60000; b.richtig = 0; b.falsch = 0; b.serie = 0; b.eingabe = ''; b.rueck = ''; b.letzterFehler = ''; b.fehler = []; b.neuerRekord = false;
     b.aufgabe = lzBlitzAufgabe(b.modus, b.reihe);
     b.lauf = (b.lauf || 0) + 1;
-    lzBlitzZeigen();
+    lzBlitzZeigen({ bz: 'taste', x: 'ok' });
     lzBlitzUhr(b.lauf);
   }
   function lzBlitzUhr(lauf) {
@@ -2877,16 +3001,16 @@
       if (b.neuerRekord) { l.rekord[key] = b.richtig; speichereLernstand(l); }
       notiereErgebnis({ fach: 'Mathematik', thema: 'Blitzrechnen: ' + lzBlitzName(b), art: 'blitz', r: b.richtig, n: b.richtig + b.falsch });
     }
-    lzBlitzZeigen();
+    lzBlitzZeigen({ bz: 'start' });
     $('blitz-ansage').textContent = 'Zeit um. ' + b.richtig + ' richtig.';
   }
-  function lzBlitzTaste(t) {
+  function lzBlitzTaste(t, fokusTaste) {
     var b = lzBlitz;
     if (!b || b.status !== 'laeuft') return;
     if (Date.now() >= b.ende) { lzBlitzEnde(); return; }
     if (t === 'ok') {
       if (!b.eingabe || b.eingabe === '−') return;
-      var wert = lzZahl(b.eingabe), richtig = wert !== null && Math.abs(wert - b.aufgabe.l) < 1e-9;
+      var wert = lzZahl(b.eingabe.replace(/,$/, '')), richtig = wert !== null && Math.abs(wert - b.aufgabe.l) < 1e-9;
       if (richtig) { b.richtig++; b.serie++; b.rueck = 'ok'; b.letzterFehler = ''; }
       else {
         b.falsch++; b.serie = 0; b.rueck = 'nein';
@@ -2902,7 +3026,7 @@
       else if (t === ',') { if (b.eingabe.indexOf(',') < 0) b.eingabe += (b.eingabe && b.eingabe !== '−' ? '' : '0') + ','; }
       else if (/^\d$/.test(t) && b.eingabe.replace(/\D/g, '').length < 8) b.eingabe += t;
     }
-    lzBlitzZeigen();
+    lzBlitzZeigen({ bz: 'taste', x: fokusTaste || 'ok' });
   }
 
   /* --- Vorschau ohne Server: Beispielübungen (erfunden) --- */
