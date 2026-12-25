@@ -1,5 +1,9 @@
 # KI-Coach: unveränderte Claude-Originalversion
 
+## Folgeauftrag vom 20.12.2026: Lernzentrale
+
+Josef hat beauftragt, die Lernapp für Schüler:innen interaktiver zu machen (Startseite mit Fach-Kacheln, Übungen nach Fach, Stufe und Schwächen). Umgesetzt nur in `coach.html` und `working/coach.html` (synchron), Server und Systemanweisungen unverändert, Lehrpersonen-Modus unverändert. Veröffentlichung (Merge nach `main`) nur nach Josefs ausdrücklichem Ja. Details: README, Abschnitt «Änderung vom 20.12.2026».
+
 ## Aktueller Folgeauftrag vom 17.11.2026: Anhänge
 
 Die untenstehenden Einschränkungen dokumentieren frühere Entwurfsaufträge. Für den ausdrücklich freigegebenen PDF-/Anhangsauftrag erlaubt Josef Umsetzung, regulären PR-Merge und Veröffentlichung des Coach am bestehenden Deployment mit unveränderter URL. Ausgangspunkt ist root `coach.html` aus PR #16; `working/coach.html` wird damit synchron gehalten. Originaldateien weiterhin bytegleich. PDFs bis 3.5 MiB/20 Seiten/60’000 Eingabe-Tokens, bis fünf Bilder, kostenlose Tokenzählung vor verbindlicher Reservierung und Anhänge nur im Seitenspeicher für Folgefragen sind freigegeben. Keine andere Website-/Formular-/Portaländerung. Vor Google-Übertragung sichern und danach Code zurücklesen; keine Ausführung von `einrichten()`. Höchstens zwei echte erfundene Testanfragen (einseitiges PDF, Folgefrage) mit zusammen weniger als 0.10 USD, ohne automatische Wiederholung. Browser nur isoliert und kostenlos in der Cloud. Diese Freigabe erweitert keinen anderen Auftrag.
