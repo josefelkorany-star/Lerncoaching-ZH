@@ -309,3 +309,14 @@ test('Blitzrechnen accepts a trailing comma; its announcements are cleared at lo
   const lp=verbunden({rolle:'Lehrperson',antworten:[block('quiz',QUIZ)]});await lp.login('LCAB12CD34');await lp.send('Erfundene Lehrfrage');
   assert.match(lp.document.getElementById('ansage').textContent,/```quiz/);
 });
+
+test('A long level entry is shortened on screen, while the request keeps the full level',async()=>{
+  const stufe='Berufsmaturität TAL, 2. Semester (Erfundene Prüfungen im Januar)';
+  const h=verbunden({stufe,antworten:[block('quiz',QUIZ)]});await h.login('LCAB12CD34');
+  assert.equal($(h,'.lz-stufe').textContent,'Berufsmaturität TAL');
+  klick(h,'.lz-fach[data-fach="Mathematik"]');assert.match($(h,'.lz-fachkopf').textContent,/Berufsmaturität TAL · Rechnen/);assert.doesNotMatch($(h,'.lz-fachkopf').textContent,/Semester/);
+  klick(h,'.lz-art[data-x="quiz"]');await h.flush();
+  assert.ok(chatCalls(h)[0].payload.nachrichten.at(-1).text.includes('Stufe: '+stufe));
+  const lang=verbunden({stufe:'Gymnasium mit einem sehr langen erfundenen Zusatz'});await lang.login('LCAB12CD34');
+  assert.ok($(lang,'.lz-stufe').textContent.length<=25);assert.match($(lang,'.lz-stufe').textContent,/ …$/);
+});

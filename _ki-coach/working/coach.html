@@ -219,7 +219,7 @@
   .lz-hero p{color:#33475F;font-size:.95rem;margin:0;position:relative;z-index:1;}
   .lz-stats{display:flex;flex-wrap:wrap;margin:.8rem 0 -.4rem;position:relative;z-index:1;}
   .lz-stat{display:inline-flex;align-items:center;margin:0 .4rem .4rem 0;background:#fff;border:1px solid var(--border);border-radius:99px;padding:.28rem .7rem;font-size:.8rem;font-weight:600;color:var(--navy);}
-  .lz-stufe{display:inline-block;background:var(--navy);color:#fff;border-radius:99px;padding:.2rem .65rem;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.04em;line-height:1.3;margin-left:.5rem;vertical-align:middle;white-space:nowrap;}
+  .lz-stufe{display:inline-block;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;background:var(--navy);color:#fff;border-radius:99px;padding:.2rem .65rem;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.04em;line-height:1.3;vertical-align:middle;white-space:nowrap;}
   .lz-heute{display:flex;align-items:center;width:100%;text-align:left;border-radius:18px;padding:1rem 1.1rem;background:linear-gradient(120deg,#0B2244 0%,#12386B 100%);color:#fff;box-shadow:0 12px 30px rgba(11,34,68,0.22);margin-bottom:.4rem;transition:transform .15s,box-shadow .15s;}
   .lz-heute:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(11,34,68,0.28);}
   .lz-heute-icon{flex:0 0 auto;margin-right:1rem;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:1.7rem;}
@@ -2100,6 +2100,9 @@
     else if (/prim|klasse|kl\./.test(s) || (n >= 1 && n <= 6)) info = { stufe: (n && n <= 4) ? 'p4' : 'p56', gruppe: 'primar' };
     else info = { stufe: '', gruppe: '' };
     info.label = roh;
+    // Für Kacheln und Kopfzeile: ohne Klammern und Zusätze, z. B. «Berufsmaturität» statt des ganzen Eintrags.
+    info.kurz = roh.replace(/\s*\([^)]*\)/g, '').split(/[,;]/)[0].trim();
+    if (info.kurz.length > 24) info.kurz = info.kurz.slice(0, 23).replace(/\s+\S*$/, '') + ' …';
     return info;
   }
   function lzFaecher(info) {
@@ -2228,7 +2231,7 @@
     var faecher = lzFaecher(info), haupt = faecher.filter(function (f) { return ['Mathematik', 'Deutsch', 'Englisch', 'Französisch'].indexOf(f) >= 0; });
     var weitere = faecher.filter(function (f) { return haupt.indexOf(f) < 0; });
     return '<div class="lz">' +
-      '<section class="lz-hero"><h2>Hallo ' + esc(vorname) + '!' + (info.label ? '<span class="lz-stufe">' + esc(info.label) + '</span>' : '') + ' <span class="unter">Was lernst du heute?</span></h2>' +
+      '<section class="lz-hero"><h2>Hallo ' + esc(vorname) + '!' + (info.kurz ? ' <span class="lz-stufe">' + esc(info.kurz) + '</span>' : '') + ' <span class="unter">Was lernst du heute?</span></h2>' +
       '<p>Wähl zuerst dein Fach. Dann such dir eine Übung aus oder stell unten deine Frage.</p><div class="lz-stats">' + stats + '</div></section>' +
       '<button type="button" class="lz-heute" data-lz="heute"' + (S.laeuft ? ' disabled' : '') + '><span class="lz-heute-icon" aria-hidden="true">' + art.icon + '</span>' +
       '<span class="lz-heute-text"><small>Heute für dich</small><b>' + esc(art.name + ': ' + e.thema) + '</b><em>' + esc(lzFachName(e.fach, info).name + ' · ' + e.grund) + '</em></span>' +
@@ -2267,7 +2270,7 @@
       '<button type="button" class="lz-k" data-lz="plan-los"' + (S.laeuft ? ' disabled' : '') + '>Lernplan erstellen</button></div></div>' : '';
     return '<div class="lz" style="' + lzFarbe(c.fach) + '">' +
       '<button type="button" class="lz-zurueck" data-lz="home">← Alle Fächer</button>' +
-      '<div class="lz-fachkopf"><span class="lz-ficon" aria-hidden="true">' + esc(LZ_FACH[c.fach].icon) + '</span><div><h2>' + esc(n.name) + '</h2><p>' + esc((info.label ? info.label + ' · ' : '') + n.text) + '</p></div></div>' +
+      '<div class="lz-fachkopf"><span class="lz-ficon" aria-hidden="true">' + esc(LZ_FACH[c.fach].icon) + '</span><div><h2>' + esc(n.name) + '</h2><p>' + esc((info.kurz ? info.kurz + ' · ' : '') + n.text) + '</p></div></div>' +
       '<p class="leer-label">1. Thema wählen</p><div class="lz-themen" role="group" aria-label="Thema wählen">' + chips + '</div>' + eigen +
       '<p class="leer-label">2. Übung starten</p><div class="lz-arten">' + arten + '</div>' + plan +
       '<p class="lz-fehler" id="lz-fehler" role="alert"></p>' +

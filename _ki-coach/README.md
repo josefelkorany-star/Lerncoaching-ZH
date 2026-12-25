@@ -12,6 +12,7 @@ Von Josef beauftragt (Rückmeldung der Kinder: «es ist ja einfach ein Chat»). 
 - **Lernstand nur auf dem Gerät** (`lcCoach.v1.lernstand.<Hash des Codes>`): Ergebnisse, Lerntage, Rekorde und abgehakte Lernpläne, pro Code getrennt, beim «Abmelden und Kopie löschen» entfernt. Nichts davon geht an den Server, ausser die Person schickt es selbst («Fehler besprechen»).
 - **Blitzrechnen** läuft ohne KI und ohne Guthaben (Einmaleins inkl. 11er/12er, Teilen, Dezimalzahlen, Bruchteile, negative Zahlen, Prozent, Gleichungen, Potenzen je nach Stufe).
 - Lehrpersonen-Modus unverändert. Datenschutz- und Tipps-Text nachgeführt (Stand 20.12.2026).
+- **Stufentext** aus der Zugangsliste erscheint gekürzt (ohne Klammern und Zusätze nach dem Komma, höchstens 24 Zeichen); die Anfrage an die KI enthält den vollen Eintrag (25.12.2026).
 - Tests: `tests/lernzentrale.test.mjs` (Stufen, Auftrag pro Anfrage, Quiz, Karten, Lückentext, Knobelaufgabe, Lernplan, Maskierung, abgeschnittene Blöcke, Lernstand pro Code, Blitzrechnen ohne Serveranfrage).
 
 ## Änderung vom 2.12.2026: Projekte, dauerhafte Ablage, Verbrauch in Prozent
